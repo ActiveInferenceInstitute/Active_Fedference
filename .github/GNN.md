@@ -2,8 +2,8 @@
 
 `gnn conformance (pinned)` is the `gnn-shard` job in
 `.github/workflows/ci.yml`. It reads `.github/gnn-pin.json`, which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
-(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`). The shared importer reader first
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
+(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`). The shared importer reader first
 shipped in `v5.1.0` (`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`).
 
 ## Shared reader
