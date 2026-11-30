@@ -49,12 +49,11 @@ uv run --locked fedference verify \
   --require-nominal-solver
 ```
 
-This source carries the `1.1.0` release identity and reserved version DOI
-[`10.5281/zenodo.22149133`](https://doi.org/10.5281/zenodo.22149133).
-The intended UTC publication date is 2026-09-19. Check the
-[v1.1.0 release record](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
-for publication and the five verified assets; a source version or reserved DOI
-alone does not establish publication. See the
+Active Fedference v1.1.0 is published. The
+[GitHub release](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
+lists the five distribution assets, and the 2026-09-19 edition of the paper has
+version DOI [`10.5281/zenodo.22149133`](https://doi.org/10.5281/zenodo.22149133).
+Use the versioned assets to reproduce that edition. See the
 [release installation and checksum instructions](docs/development/application-guide.md#install-the-v110-release).
 The v1.0.4 release predates this application interface; its DOI applies only
 to that earlier release and PDF.
