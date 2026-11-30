@@ -12,7 +12,7 @@ by the test planner. The authoritative project documentation remains
 | --- | --- |
 | [`workflows/ci.yml`](workflows/ci.yml) | The `ci` workflow: fast source checks, the sharded native test suite, the pinned GNN conformance lane, Python 3.13 compatibility smoke, and the combined release gate. Every command sequence is a `scripts/gate.py` arm. |
 | [`dependabot.yml`](dependabot.yml) | Weekly Dependabot updates for the `uv` lock and pinned GitHub Actions, with a 7-day cooldown. |
-| [`gnn-pin.json`](gnn-pin.json) | Canonical GNN importer pin (`gnn-importer-pin/v1`): `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.3.0`, commit `8db7dab691a9707854f7aa9622b3e2c269383332`. |
+| [`gnn-pin.json`](gnn-pin.json) | Canonical GNN importer pin (`gnn-importer-pin/v1`): `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`, commit `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`. |
 | [`GNN.md`](GNN.md) | The pinned GNN conformance pointer: what the `gnn-shard` job parses, bootstraps, and runs. |
 | [`ci/module-times.json`](ci/module-times.json) | Baseline per-module durations that `scripts/ci_shards.py` uses to balance whole test modules across shards. Scheduling weights only — not a hosted speed guarantee. |
 
