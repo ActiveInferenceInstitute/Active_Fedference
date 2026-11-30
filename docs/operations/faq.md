@@ -48,21 +48,17 @@ defaults are not interchangeable configuration records.
 
 ## What is the current release status?
 
-The public source and reviewer snapshot are maintained at
-[`ActiveInferenceInstitute/Active_Fedference`](https://github.com/ActiveInferenceInstitute/Active_Fedference).
-The current public release is
-[v1.0.4](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.0.4)
-with [Zenodo record 21972644](https://zenodo.org/records/21972644) and DOI
-[`10.5281/zenodo.21972644`](https://doi.org/10.5281/zenodo.21972644). The
-v1.0.3 and older records remain available as prior versions. This checkout is
-the unreleased `1.1.0.dev0` application line; it has no version DOI/date, and
-the v1.0.4 DOI must not be associated with its post-release code.
+The latest published source and reviewer snapshot are
+[v1.1.0](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0).
+The [release guide](../reference/zenodo-release.md) links the manuscript DOI,
+explains how to verify the public record, and records the distinction between
+the published edition and subsequent checkout work.
 
 ## Can I commit this project to the public template repo?
 
 **No.** It is a standalone repository, not a subdirectory of the public
-template repository. The v1.0.4 release is published from the standalone
-target repository; future changes to this checkout require the explicit
+template repository. Releases are published from the standalone
+target repository. Future changes to this checkout require the explicit
 target-repository review/push and Zenodo versioning workflow. Do not push it into the public template
 repository. See
 [`../../STANDALONE.md`](../../STANDALONE.md).

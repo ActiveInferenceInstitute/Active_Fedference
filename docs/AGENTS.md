@@ -34,6 +34,7 @@ Technical index for `docs/`. Navigation hub:
 | `docs/manuscript/guides/tokens-and-labels.md` | Token groups; links to SYNTAX.md |
 | **operations/** | |
 | `operations/README.md` | Operations-document index and output/review routing |
+| `operations/gnn-model-exchange.md` | Sentinel exchange procedure and importer, parser-cache, and backend source ownership |
 | `operations/output-layout.md` | Producer-owned tracked reviewer snapshot; disposable review scratch under `.tmp/` |
 | `operations/troubleshooting.md` | Symptom → fix |
 | `operations/faq.md` | FAQ; link to STANDALONE |
