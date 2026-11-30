@@ -413,4 +413,24 @@ Experiment keys mirror keyword arguments of `fedference.experiments` functions.
 
 ## Additional opening diagrams
 
-`paper.frontmatter` in the source configuration declares model, robustness-owner and GNN execution/evidence pages in that order after the overview cover. Captions are owned by `docs/manuscript/00a_graphical_model.md`, `00b_graphical_robustness.md` and `00c_graphical_execution.md`. The sibling producer must consume this ordered list once, exclude its members from ordinary section discovery, insert one physical page per entry before the abstract, and preserve the same figure alternatives and order in HTML. Until that source extension and source-current rendering are admitted, complete-paper placement remains pending. A separately labeled FRONTMATTER PROOF validates only the candidate composition and physical order.
+`paper.frontmatter` declares the model, robustness, and GNN execution diagrams
+in that order. Each source owns its heading and caption. The pinned Template
+renderer consumes these files once and keeps them out of the ordinary body.
+It lays out one PDF page per diagram and uses the same order and figure
+alternatives in the combined HTML.
+[Template frontmatter contract](https://github.com/docxology/template/blob/7558ee58c624f7554d45b85dce1c9cc42f754610/infrastructure/rendering/README.md#ordered-paper-frontmatter)
+
+The tracked 93-page reviewer PDF places the three diagrams on physical pages
+2–4. The contents begin on page 5 and the abstract begins on page 9. The tracked
+HTML places the same three diagrams, with captions and figure alternatives,
+between its cover and contents. The historical v1.1.0 release PDF has 90 pages
+and its contents begin on page 2.
+[Tracked PDF](../../../output/pdf/active_fedference_combined.pdf) ·
+[Tracked HTML](../../../output/web/index.html) ·
+[Published v1.1.0](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
+
+The tracked render receipt binds the PDF and HTML hashes to the pinned Template
+commit. It predates the source commit, source tree state, and output byte counts
+required by current validation. For a current-source reviewer edition, run the
+[two-pass build](#source-current-two-pass-sequence), verify the combined PDF and
+HTML placement, and record a fresh render receipt.
