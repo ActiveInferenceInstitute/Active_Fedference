@@ -36,11 +36,11 @@ numbered-formalism / cross-reference conventions. The acceptance contract is
 | `SYNTAX.md` | Citation / equation / figure / table / theorem label registry |
 | `README.md` / `AGENTS.md` | Human quick-reference / this agent guide |
 
-The `paper.frontmatter` list in `config.yaml` declares the additional graphical
-abstract order. Complete-paper placement after the cover and before the abstract
-requires renderer support that consumes this list once and excludes these files
-from ordinary body discovery. Until that producer is integrated and verified,
-the standalone frontmatter proof supplies placement evidence only.
+The pinned Template renderer consumes the `paper.frontmatter` list in
+`config.yaml` once, placing the declared pages after the cover and before the
+contents. Keep the frontmatter files out of the ordinary body. For the checked
+reviewer snapshot and the full current-source acceptance sequence, see the
+[rendering guide](guides/rendering_pipeline.md#additional-opening-diagrams).
 
 ## {{VARIABLE}} Protocol — no hardcoded numbers
 
