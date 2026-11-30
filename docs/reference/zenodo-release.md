@@ -1,20 +1,17 @@
 # Zenodo release boundary
 
-Active Fedference v1.0.4 is the current public release. Its source-bound
-reviewer snapshot and release metadata are published:
+The latest published edition is v1.1.0. Its
+[GitHub release](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
+provides the wheel, source distribution, manuscript, manifest, and checksums.
+[Zenodo record 22149133](https://zenodo.org/records/22149133) identifies the
+2026-09-19 edition of the paper with DOI
+[`10.5281/zenodo.22149133`](https://doi.org/10.5281/zenodo.22149133) and lists
+`active_fedference_combined.pdf`. The edition's archived filename and SHA-256
+are recorded in the [historical PDF ledger](historical-release-pdfs.json).
 
-- public deposition: `21972644` (v1.0.4)
-- public DOI: [`10.5281/zenodo.21972644`](https://doi.org/10.5281/zenodo.21972644)
-- public GitHub release: [`v1.0.4`](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.0.4)
-- public PDF: `active_fedference_combined.pdf` (the same bytes as the local
-  top-level released manuscript PDF)
-- prior public deposition: `21969756` (v1.0.3)
-
-The v1.0.4 DOI is now publicly resolvable. Its PDF and the public GitHub repository
-([`ActiveInferenceInstitute/Active_Fedference`](https://github.com/ActiveInferenceInstitute/Active_Fedference))
-cross-reference each other through the release metadata. The v1.0.3 and older
-records remain available as prior versions. The official API boundary is
-documented in the [Zenodo REST API documentation](https://developers.zenodo.org/).
+The [prior v1.0.4 record](https://zenodo.org/records/21972644) retains its
+separate DOI and manuscript. The [Zenodo REST API documentation](https://developers.zenodo.org/)
+defines the public API.
 
 ## Source of truth
 
@@ -133,14 +130,14 @@ bearer token in a string key or value causes a generic fail-closed error. The
 client never rewrites server semantics and then treats the rewritten object as
 remote truth.
 
-Creating the v1.1 draft begins only after the development PR is merged, public
+Creating a draft begins only after the development PR is merged, public
 `main` is green, and separate release-start approval fixes the authors,
 title/abstract, license, attribution, confidentiality disposition, repository
 destination, target date, and authority to create the linked Zenodo draft.
 
 ```bash
 ENV_FILE="/absolute/path/outside/the/checkout/zenodo.env"
-SOURCE_ID="21972644"  # latest published deposition, not the global concept id
+: "${SOURCE_ID:?Set the approved published deposition ID for this release}"
 
 uv run --locked python scripts/zenodo_release.py \
   --env-file "$ENV_FILE" \
@@ -153,7 +150,7 @@ draft/record/concept identifiers, normalized UTC creation timestamp, validated
 file names/sizes/checksums, and the credential-variable name only. It never
 includes the bearer token or local env-file path. Confirm that the draft is
 `unsubmitted`, its purpose metadata are expected, and its file set agrees with
-the reported shape: exactly the inherited v1.0.4 PDF for `legacy_inherited` or
+the reported shape: exactly the inherited source PDF for `legacy_inherited` or
 `current_inherited_files`, or empty for `current_separate_record`. Any partial or unrelated file set blocks
 the operation. `created_utc` may be null only for `legacy_inherited`; it is
 mandatory for both current shapes. Then record the returned draft id and reserved DOI before
@@ -175,12 +172,12 @@ the exact configured API origin/path boundary.
 After the final identity and reproducible distributions are built, stage only
 the four approved non-checksum assets through the typed publication boundary.
 The destination must be absent, and every source is named explicitly; the
-operation performs no glob discovery. Replace the DOI below with the reserved
-v1.1.0 DOI and keep the wheel/sdist paths aligned with the certified build:
+operation performs no glob discovery. Set the approved final version and the
+reserved DOI, and use the wheel and source distribution from the certified build:
 
 ```bash
-VERSION="1.1.0"
-DOI="10.5281/zenodo.<reserved-record-id>"
+: "${VERSION:?Set the approved final version}"
+: "${DOI:?Set the approved reserved version DOI}"
 mkdir -p .tmp/github-release
 
 uv run --locked python - "$VERSION" "$DOI" <<'PY'
@@ -205,7 +202,7 @@ inputs = (
 )
 result = stage_release_assets(
     root,
-    Path(".tmp/github-release/v1.1.0-assets"),
+    Path(f".tmp/github-release/v{version}-assets"),
     inputs,
     version=version,
     doi=doi,
@@ -221,10 +218,10 @@ surfaces against the staged bytes:
 
 ```bash
 VERIFY_ROOT="$(mktemp -d .tmp/github-release-verify.XXXXXX)"
-gh api repos/ActiveInferenceInstitute/Active_Fedference/releases/tags/v1.1.0 \
+gh api "repos/ActiveInferenceInstitute/Active_Fedference/releases/tags/v$VERSION" \
   > "$VERIFY_ROOT/github-release.json"
 mkdir "$VERIFY_ROOT/downloaded"
-gh release download v1.1.0 \
+gh release download "v$VERSION" \
   --repo ActiveInferenceInstitute/Active_Fedference \
   --dir "$VERIFY_ROOT/downloaded"
 
@@ -238,7 +235,7 @@ from publication import load_github_release_assets, verify_github_release_downlo
 version, doi, verification_root = sys.argv[1:]
 verification = Path(verification_root)
 result = verify_github_release_downloads(
-    Path(".tmp/github-release/v1.1.0-assets"),
+    Path(f".tmp/github-release/v{version}-assets"),
     verification / "downloaded",
     load_github_release_assets(verification / "github-release.json"),
     version=version,
@@ -338,12 +335,19 @@ only an edit opened and verified by the same client. After publication, verify t
 public record metadata, including the GitHub related identifier and
 uploaded-PDF checksum.
 
-For the current public v1.0.4 record, the no-token checks are:
+For the published v1.1.0 edition, the no-token checks are:
 
 ```bash
-curl -fsSIL https://doi.org/10.5281/zenodo.21972644
-curl -fsSL https://zenodo.org/api/records/21972644 | jq \
+curl -fsSIL https://doi.org/10.5281/zenodo.22149133
+curl -fsSL https://zenodo.org/api/records/22149133 | jq \
   '{doi, version: .metadata.version, files: [.files[] | {key, size, checksum}], related_identifiers: .metadata.related_identifiers}'
+```
+
+The prior v1.0.4 record remains independently checkable:
+
+```bash
+curl -fsSL https://zenodo.org/api/records/21972644 | jq \
+  '{doi, version: .metadata.version, files: [.files[] | {key, size, checksum}]}'
 ```
 
 The prior v1.0.3 record remains independently checkable:
@@ -362,18 +366,15 @@ curl -fsSL https://zenodo.org/api/records/21864004 | jq \
 
 ## Invariants
 
-- The immutable v1.0.4 DOI, released PDF, README prior-published-release
-  section, live Zenodo record, and public GitHub release must agree. A pre-release
-  development revision must not claim the final v1.1.0 DOI; the final v1.1.0
-  identity binds its reserved DOI, release date, and exact version/DOI-named PDF.
+- Each historical DOI, released PDF, Zenodo record, and corresponding GitHub
+  release belongs to its own published edition. For a new final edition the
+  approved DOI, release date, and exact version/DOI-named PDF must agree.
 - Development identity requires matching PEP 440 development package/manuscript
   versions, no assigned DOI, and no release date. Final identity requires a
   matching final version, assigned DOI/date, an exactly equal manuscript date,
   and a new exact version/DOI-named top-level PDF. Clean-checkout validation
-  always requires all six immutable
-  top-level PDFs from v0.1.0 through v1.1.0 to remain tracked; a development
-  revision does not require a new v1.1 PDF, while a final v1.1.0 revision adds
-  its exact new PDF without replacing any historical file. The checked-in
+  requires the six immutable top-level PDFs from v0.1.0 through v1.1.0 to
+  remain tracked. A future final edition adds its own PDF. The checked-in
   [`historical-release-pdfs.json`](historical-release-pdfs.json) ledger binds
   each historical filename to its SHA-256; both clean-checkout validation and
   release-bundle preflight reject deleted, substituted, or modified bytes.

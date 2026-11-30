@@ -89,7 +89,9 @@ against the backend lock and verifies all declared source hashes. Pass
 The `gnn` arm uses the release checkout in `.tmp/gnn-upstream` or the path
 passed with `--importer-root` for the shared importer checks. It then runs the
 GNN profile shard using the qualified backend from the bootstrap environment.
-See [GNN conformance](../../.github/GNN.md).
+See [GNN conformance](../../.github/GNN.md) for the test lane and the
+[sentinel exchange guide](../operations/gnn-model-exchange.md) for the
+standalone export and comparison.
 
 Measured on this workstation (macOS arm64, Python 3.12.16) on 2026-11-12, one
 run per arm:
