@@ -80,6 +80,7 @@ Dated audits retain their stated observation dates; listing them does not certif
 - [manuscript/preamble.md](manuscript/preamble.md)
 - [operations/README.md](operations/README.md)
 - [operations/faq.md](operations/faq.md)
+- [operations/gnn-model-exchange.md](operations/gnn-model-exchange.md)
 - [operations/output-layout.md](operations/output-layout.md)
 - [operations/troubleshooting.md](operations/troubleshooting.md)
 - [reference/README.md](reference/README.md)

@@ -9,11 +9,13 @@ AESTHETIC table for what is gate-checked versus convention.
 
 **Contract & identity:** [`../ISA.md`](../ISA.md) · [`../README.md`](../README.md) · [`../STANDALONE.md`](../STANDALONE.md)
 
-**Current source and GitHub release:**
-[v1.1.0](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0).
-See the [2026-10-30 reconciliation](research/repository-reconciliation-2026-10-30.md)
-for local changes, GNN pin drift, interrupted work, and validation still required.
-GitHub publication does not establish Zenodo publication or current-source certification.
+**Published v1.1.0:**
+[GitHub release](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
+· [Zenodo DOI `10.5281/zenodo.22149133`](https://doi.org/10.5281/zenodo.22149133).
+The DOI identifies the released manuscript. Current checkout verification and
+future publication use the [release guide](reference/zenodo-release.md).
+The [2026-10-30 reconciliation](research/repository-reconciliation-2026-10-30.md)
+retains the earlier runtime and GNN pin observations.
 
 **Prior Zenodo version v1.0.4:** [DOI `10.5281/zenodo.21972644`](https://doi.org/10.5281/zenodo.21972644)
 · [GitHub release](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.0.4)
@@ -33,6 +35,7 @@ GitHub publication does not establish Zenodo publication or current-source certi
 | Contribute software or documentation | [`development/quickstart.md`](development/quickstart.md); [`development/modularity.md`](development/modularity.md) |
 | Reproduce the manuscript surfaces | [`docs/manuscript/guides/rendering_pipeline.md`](manuscript/guides/rendering_pipeline.md) |
 | Run or resume bounded analysis | [`development/staged-analysis.md`](development/staged-analysis.md) |
+| Export and verify the GNN sentinel model | [GNN model exchange](operations/gnn-model-exchange.md) |
 | Audit a release boundary | [`reference/verification-commands.md`](reference/verification-commands.md); [`reference/zenodo-release.md`](reference/zenodo-release.md) |
 
 ## Subfolders
@@ -75,8 +78,9 @@ For one entry per maintained documentation page, use the
 ## Reader paths
 
 - **Repository maintenance and GNN exchange:** use the
-  [2026-10-27 review and scopes](research/repository-review-2026-10-27.md) and
-  the [GNN example](../examples/README.md#6-exchange-the-canonical-sentinel-model-with-gnn).
+  [GNN model exchange guide](operations/gnn-model-exchange.md) for current
+  commands and the [2026-10-27 review](research/repository-review-2026-10-27.md)
+  for its dated evidence and scopes.
 - **Active-inference readers:** begin with the Friston belief-sharing mechanism
   and categorical recovery identity in
   [`core/conceptual-foundations.md`](core/conceptual-foundations.md), then follow
