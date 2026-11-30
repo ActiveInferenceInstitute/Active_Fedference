@@ -1,7 +1,8 @@
 # `active_fedference` — Manuscript package
 
-For publication compute, first complete the [bounded external stages](../development/staged-analysis.md) and set `WORKSPACE` to that frozen workspace. The import commands
-below consume validated completions; they do not start missing reports.
+For publication compute, complete the [bounded external stages](../development/staged-analysis.md)
+and set `WORKSPACE` to the frozen workspace. The rendering guide imports
+the validated stage completions from that workspace.
 
 This folder contains the manuscript source for Active Fedference and the
 manuscript-driven validation gates that bind every claim to generated outputs.
@@ -24,59 +25,16 @@ order remain part of the combined manuscript.
 
 ## Build sequence
 
-1. Run the locked-core numerical invariants gate from the project root:
+From the project root, run the locked numerical invariants gate.
 
 ```bash
-uv run python scripts/01_run_invariants.py
+uv run --locked python scripts/01_run_invariants.py
 ```
 
-2. Run analyses:
-
-```bash
-uv run --locked python scripts/analysis_stages.py import \
-  --workspace "$WORKSPACE" --project-root "$PWD" --stage figures
-```
-
-3. Complete the source-current token, render, and provenance sequence:
-
-~~~bash
-AF_REPO=/path/to/active_fedference
-TEMPLATE_REPO=/path/to/template
-export SOURCE_DATE_EPOCH="$(git -C "$AF_REPO" log -1 --format=%ct)"
-
-cd "$AF_REPO"
-uv run python scripts/z_generate_manuscript_variables.py --provisional-validation
-
-cd "$TEMPLATE_REPO"
-uv run python scripts/pipeline/stage_03_render.py \
-  --project working/active_fedference --skip-manuscript-hydration
-uv run python scripts/pipeline/stage_04_validate.py --project working/active_fedference
-uv run python scripts/pipeline/stage_05_copy.py --project working/active_fedference
-
-cd "$AF_REPO"
-uv run --extra dev python scripts/validate_test_coverage.py
-uv run python scripts/z_generate_manuscript_variables.py
-
-cd "$TEMPLATE_REPO"
-uv run python scripts/pipeline/stage_03_render.py \
-  --project working/active_fedference --skip-manuscript-hydration
-uv run python scripts/pipeline/stage_04_validate.py --project working/active_fedference
-uv run python scripts/pipeline/stage_05_copy.py --project working/active_fedference
-
-cd "$AF_REPO"
-uv run python scripts/prepare_web_package.py
-uv run python scripts/validate_web_package.py
-uv run python scripts/validate_rendered_surfaces.py
-uv run python scripts/record_pipeline_stage.py render \
-  --template-root "$TEMPLATE_REPO"
-uv run python scripts/validate_pipeline_freshness.py
-~~~
-
-The first template pass consumes only provisional hydration. The second consumes
-the full-suite receipt-backed hydration. Both explicitly skip automatic
-hydration, and web preparation precedes the final receipt because it writes
-`output/web/`. The canonical explanation, including release-bundle steps,
-is in [`../docs/manuscript/rendering_pipeline.md`](guides/rendering_pipeline.md).
+Follow the [source-current two-pass sequence](guides/rendering_pipeline.md#source-current-two-pass-sequence)
+for Template preflight, validated figure import, provisional rendering, and the
+final receipt-backed render. That guide also covers web validation, provenance,
+and the release bundle.
 
 The HTML manuscript is the canonical accessibility-enhanced surface. The
 source-current combined manuscript PDF is generated with tagged structure and
