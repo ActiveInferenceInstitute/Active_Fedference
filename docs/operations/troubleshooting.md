@@ -280,8 +280,10 @@ uv run --locked python scripts/validate_clean_checkout.py
 
 **Fix:**
 
-1. Check label in [`../../manuscript/SYNTAX.md`](../manuscript/SYNTAX.md).
-2. Ensure `![Caption](../output/figures/name.png){#fig:label}` matches `[@fig:label]`.
+1. See [figure references](../manuscript/SYNTAX.md#figure-references) for the caption and width rules.
+2. Match the citation to the figure identifier. For example, the [abstract](../manuscript/00_abstract.md)
+   uses `../../output/figures/graphical_abstract.png` from `docs/manuscript/`.
+   Its identifier `#fig:graphical-abstract` matches `[@fig:graphical-abstract]`.
 3. Re-run analysis + variables + render.
 
 ## `ReportSchemaError` during analysis
