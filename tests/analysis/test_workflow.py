@@ -323,7 +323,10 @@ def test_pipeline_writes_source_bound_validator_compatible_figure_registry(tmp_p
         "output/figures/belief_heatmap.slides.json"
     )
     assert figures["fig:belief-heatmap"]["generated_by"] == "belief_heatmap"
-    assert figures["fig:belief-heatmap"]["source_manuscript"] == "docs/manuscript/16_results_belief_sharing.md"
+    assert (
+        figures["fig:belief-heatmap"]["source_manuscript"]
+        == "docs/manuscript/16_results_belief_sharing.md"
+    )
     assert figures["fig:belief-heatmap"]["caption"] == (
         "Belief heatmap caption for {{BELIEF_SHARING_N_AGENTS}} agents."
     )

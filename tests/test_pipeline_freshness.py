@@ -239,7 +239,9 @@ def test_publication_analysis_receipt_rejects_input_drift_during_producer(tmp_pa
     """A receipt must attest the inputs present when analysis actually began."""
     _make_stage_tree(tmp_path)
     _write_analysis_execution(tmp_path, configured="publication", effective="publication")
-    (tmp_path / "docs" / "manuscript" / "config.yaml").write_text("changed after analysis began\n", encoding="utf-8")
+    (tmp_path / "docs" / "manuscript" / "config.yaml").write_text(
+        "changed after analysis began\n", encoding="utf-8"
+    )
 
     with pytest.raises(ValueError, match="inputs changed while the producer ran"):
         record_publication_analysis_stage(tmp_path)
