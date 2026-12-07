@@ -311,7 +311,9 @@ def test_package_metadata_and_source_manifest_are_release_complete() -> None:
     assert "recursive-include src *.md" in manifest
     assert "include src/fedference/py.typed" in manifest
     assert '"py.typed"' in pyproject
-    assert "recursive-include manuscript *.bib *.md *.png *.yaml *.yaml.example" in manifest
+    assert (
+        "recursive-include docs/manuscript *.bib *.md *.png *.yaml *.yaml.example *.tex" in manifest
+    )
     assert "recursive-include scripts *.py *.md" in manifest
     assert "recursive-include tests *.md *.py" in manifest
 
