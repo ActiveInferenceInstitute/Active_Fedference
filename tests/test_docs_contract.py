@@ -1035,10 +1035,24 @@ def test_ci_workflow_runs_publication_package_and_release_round_trip() -> None:
         "tar -tzf \"$sdist\"",
         "uv run --locked python scripts/build_release.py",
         "uv run --locked python scripts/build_release.py --verify",
-        "actions/upload-artifact@v7",
+        "actions/upload-artifact@",
     )
     for command in required_commands:
         assert command in workflow
+
+
+def test_workflow_actions_are_pinned_to_commit_shas() -> None:
+    uses = re.compile(r"^\s*(?:-\s*)?uses:\s*(\S+)(.*)$", re.MULTILINE)
+    pinned = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
+    offenders = []
+    for workflow in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        for match in uses.finditer(workflow.read_text(encoding="utf-8")):
+            action, comment = match.group(1), match.group(2).strip()
+            if action.startswith("./"):
+                continue
+            if not pinned.match(action) or not re.match(r"# v\d", comment):
+                offenders.append(f"{workflow.name}: {action} {comment}".strip())
+    assert offenders == []
 
 
 def test_scoped_todo_pages_are_complete() -> None:
