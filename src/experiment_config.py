@@ -489,7 +489,9 @@ def _power_alternative(stats: Mapping[str, Any], experiment: Mapping[str, Any]) 
     """Read the declared power direction without stringifying malformed YAML."""
     value = stats.get("power_alternative", experiment.get("power_alternative", "greater"))
     if not isinstance(value, str):
-        raise ValueError("docs/manuscript/config.yaml experiment.statistics.power_alternative must be a string")
+        raise ValueError(
+            "docs/manuscript/config.yaml experiment.statistics.power_alternative must be a string"
+        )
     return value
 
 

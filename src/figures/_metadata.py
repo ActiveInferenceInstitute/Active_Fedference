@@ -899,7 +899,9 @@ def _build_metadata() -> dict[str, dict[str, str]]:
     metadata['frontmatter_robustness'].update(
         status="explanatory conceptual frontmatter",
         source_relation="original source-inspired conceptual schematic",
-        source_citation='Mildner et al. (2025); docs/manuscript/06 and /07; fedference.fedgvi and aggregation',
+        source_citation=(
+            'Mildner et al. (2025); docs/manuscript/06 and /07; fedference.fedgvi and aggregation'
+        ),
         source_figure='',
         source_equation='',
         estimand="not applicable; no measured estimand",
