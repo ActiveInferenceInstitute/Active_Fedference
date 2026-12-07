@@ -43,7 +43,8 @@ Zenodo bytes.
 
 Adopted, not open: the GNN–FEP cutover (`c9d1c90`, #23) executes the estate's
 shared reader instead of the deleted interim pin reader. `.github/gnn-pin.json`
-now pins `v5.4.0` at `e2bba8ae2bb5c656558a59cfa5927229f3f4e436` (#50); the
+now pins `v6.0.0` at `574a43ed25670d52e1e6c0a8418ab25cb2f47041` (v5.4.0 in #50, v6.0.0 on
+2026-12-06); the
 packaged parser closures and offline caches remain independently qualified at
 `v5.1.0` (`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`).
 [`.github/GNN.md`](.github/GNN.md) carries the evidence.
