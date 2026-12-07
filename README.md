@@ -355,6 +355,10 @@ publication as adapters around the same core operation.
 
 ## How to run
 
+Hosted GitHub Actions is currently unavailable for the Institute's GitHub organization (billing lock), so workflows do not run on push or pull request. Run the gates locally on the exact commit
+(`uv run --locked python scripts/gate.py lint`, `types`, `metadata`, `docs`, and
+the native test profile below); that output is the merge evidence.
+
 From the project root:
 
 ```bash
