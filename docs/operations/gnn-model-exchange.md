@@ -9,7 +9,7 @@ uses the same `build_sentinel_world()` defaults as the native project.
 
 | Check | Authority |
 | --- | --- |
-| Released importer conformance and the external extraction example | [Importer pin](../../.github/gnn-pin.json) and [conformance contract](../../.github/GNN.md). The current pin is GNN v5.4.0. |
+| Released importer conformance and the external extraction example | [Importer pin](../../.github/gnn-pin.json) and [conformance contract](../../.github/GNN.md). The current pin is GNN v6.0.0. |
 | Packaged parser manifests and offline IR caches | [Parser compatibility constants](../../src/fedference/gnn/_documents.py) and the source-bound caches under [`src/fedference/models/`](../../src/fedference/models/). Their parser source is independently qualified at GNN v5.1.0. |
 | Scientific backend execution and the required GNN test shard | [Backend lock](../../src/fedference/config/gnn-backend-lock.json). It owns the checkout revision, file hashes, and dependency profiles used by the bootstrap. |
 
@@ -23,7 +23,7 @@ the run uses the importer checkout separately.
 
 Run from the Fedference root. Set `gnn_release` to a clean checkout of the
 reviewed importer commit and `gnn_python` to an external CPython 3.12, 3.13 or
-3.14 interpreter for GNN v5.4.0. The local exporter and verifier use the locked
+3.14 interpreter for GNN v6.0.0. The local exporter and verifier use the locked
 Fedference environment. Its package metadata requires Python 3.11 or later.
 
 ```bash
