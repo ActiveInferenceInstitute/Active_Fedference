@@ -71,7 +71,9 @@ def test_cooperative_cancel_retains_partial_attempt_and_completed_peer(
         with workspace_lock(workspace):
             pass
         assert run(workspace)["status"] == "reused"
-        resumed = run(workspace, "robustness_review_grid")
+        # The full smoke-profile grid takes ~30 s on a loaded 4-core host; the
+        # 20 s default budget is for the small stages, not for resuming this one.
+        resumed = run(workspace, "robustness_review_grid", seconds="180")
         assert resumed["status"] == "complete"
         assert attempt.exists() and (attempt / "stderr").exists()
     finally:
