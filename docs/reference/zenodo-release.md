@@ -373,8 +373,11 @@ curl -fsSL https://zenodo.org/api/records/21864004 | jq \
   versions, no assigned DOI, and no release date. Final identity requires a
   matching final version, assigned DOI/date, an exactly equal manuscript date,
   and a new exact version/DOI-named top-level PDF. Clean-checkout validation
-  requires the six immutable top-level PDFs from v0.1.0 through v1.1.0 to
-  remain tracked. A future final edition adds its own PDF. The checked-in
+  requires the six immutable top-level PDFs from v0.1.0 through v1.1.0 to be
+  present with their sealed bytes; they are assets of the `historical-manuscripts-v1`
+  GitHub release (fetched by `scripts/fetch_release_assets.sh`, listed in
+  `release-manifest.tsv`), not tracked files. A future final edition adds its own
+  tracked PDF. The checked-in
   [`historical-release-pdfs.json`](historical-release-pdfs.json) ledger binds
   each historical filename to its SHA-256; both clean-checkout validation and
   release-bundle preflight reject deleted, substituted, or modified bytes.
