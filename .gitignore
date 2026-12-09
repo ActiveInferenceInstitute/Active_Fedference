@@ -54,3 +54,6 @@ build/
 # macOS
 .DS_Store
 **/.DS_Store
+
+# Historical manuscript PDFs: GitHub release historical-manuscripts-v1 (scripts/fetch_release_assets.sh)
+/Active_Fedference_Research_Manuscript_v*_Zenodo_*.pdf
