@@ -13,10 +13,14 @@ import yaml
 from publication.clean_checkout import (
     HISTORICAL_RELEASE_PDF_LEDGER_PATH,
     IMMUTABLE_RELEASE_PDFS,
+    RELEASE_ASSET_BASE_URL,
+    RELEASE_ASSET_FETCH_SCRIPT,
+    RELEASE_ASSET_MANIFEST_PATH,
     REQUIRED_TRACKED_PATHS,
     TODO_TRACKED_PATHS,
     historical_release_pdf_findings,
     inspect_clean_checkout,
+    release_asset_manifest_findings,
 )
 from publication.metadata import write_metadata
 
@@ -74,7 +78,7 @@ def test_every_source_owned_todo_page_is_required_for_clean_checkout() -> None:
     assert todo_pages <= set(REQUIRED_TRACKED_PATHS)
 
 
-def test_all_immutable_release_pdfs_are_required_for_clean_checkout() -> None:
+def test_immutable_release_pdfs_are_release_assets_not_tracked_files() -> None:
     assert IMMUTABLE_RELEASE_PDFS == (
         "Active_Fedference_Research_Manuscript_v0.1.0_Zenodo_10.5281-zenodo.21864004.pdf",
         "Active_Fedference_Research_Manuscript_v1.0.1_Zenodo_10.5281-zenodo.21919307.pdf",
@@ -83,8 +87,50 @@ def test_all_immutable_release_pdfs_are_required_for_clean_checkout() -> None:
         "Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf",
         "Active_Fedference_Research_Manuscript_v1.1.0_Zenodo_10.5281-zenodo.22149133.pdf",
     )
-    assert set(IMMUTABLE_RELEASE_PDFS) <= set(REQUIRED_TRACKED_PATHS)
+    assert not set(IMMUTABLE_RELEASE_PDFS) & set(REQUIRED_TRACKED_PATHS)
     assert HISTORICAL_RELEASE_PDF_LEDGER_PATH in REQUIRED_TRACKED_PATHS
+    assert RELEASE_ASSET_MANIFEST_PATH in REQUIRED_TRACKED_PATHS
+    assert RELEASE_ASSET_FETCH_SCRIPT in REQUIRED_TRACKED_PATHS
+
+
+def test_real_release_asset_manifest_matches_the_sealed_ledger() -> None:
+    assert release_asset_manifest_findings(_PROJECT_ROOT) == ()
+
+
+def test_fetch_script_downloads_from_the_manifest_release_tag() -> None:
+    script = (_PROJECT_ROOT / RELEASE_ASSET_FETCH_SCRIPT).read_text(encoding="utf-8")
+    assert f"base={RELEASE_ASSET_BASE_URL}" in script
+    assert RELEASE_ASSET_MANIFEST_PATH in script
+    assert "sha256sum -c" in script
+
+
+def test_immutable_release_pdfs_are_gitignored_and_untracked() -> None:
+    tracked = subprocess.run(
+        ["git", "-C", str(_PROJECT_ROOT), "ls-files", "--", *IMMUTABLE_RELEASE_PDFS],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    assert tracked == ""
+    ignored = subprocess.run(
+        ["git", "-C", str(_PROJECT_ROOT), "check-ignore", "--no-index", *IMMUTABLE_RELEASE_PDFS],
+        check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    assert ignored == list(IMMUTABLE_RELEASE_PDFS)
+
+
+def test_release_asset_manifest_rejects_a_digest_that_disagrees_with_the_ledger(
+    tmp_path: Path,
+) -> None:
+    _write_historical_pdf_fixtures(tmp_path)
+    ledger = json.loads((tmp_path / HISTORICAL_RELEASE_PDF_LEDGER_PATH).read_text())["sha256"]
+    rows = ["asset\tbytes\tsha256\tpath"]
+    rows += [f"{name}\t1\t{digest}\t{name}" for name, digest in ledger.items()]
+    manifest = tmp_path / RELEASE_ASSET_MANIFEST_PATH
+    manifest.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    assert release_asset_manifest_findings(tmp_path) == ()
+    rows[1] = rows[1].replace(ledger[IMMUTABLE_RELEASE_PDFS[0]], "0" * 64)
+    manifest.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    findings = release_asset_manifest_findings(tmp_path)
+    assert any("disagrees with the ledger" in item for item in findings)
 
 
 def test_real_historical_release_pdf_ledger_matches_all_shipped_bytes() -> None:
@@ -113,7 +159,7 @@ def _init_clean_repo(root: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("tracked\n", encoding="utf-8")
     _write_historical_pdf_fixtures(root)
-    (root / "manuscript" / "config.yaml").write_text(
+    (root / "docs" / "manuscript" / "config.yaml").write_text(
         yaml.safe_dump(
             {
                 "paper": {"title": "Fixture paper", "version": "0.0.0.dev0"},
@@ -182,7 +228,7 @@ def _commit_publication_identity(
     doi_status: str | None = None,
 ) -> None:
     """Install and commit the minimum lifecycle sources for the checkout probe."""
-    config_path = root / "manuscript" / "config.yaml"
+    config_path = root / "docs" / "manuscript" / "config.yaml"
     config_path.parent.mkdir(parents=True, exist_ok=True)
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     config["paper"]["version"] = version
@@ -225,7 +271,7 @@ def _commit_publication_identity(
             "-C",
             str(root),
             "add",
-            "manuscript/config.yaml",
+            "docs/manuscript/config.yaml",
             "pyproject.toml",
             "uv.lock",
             *GENERATED_METADATA_PATHS,
@@ -425,7 +471,7 @@ def test_development_checkout_rejects_tampered_historical_pdf_ledger(
 
 def test_checkout_requires_the_authoritative_identity_sources(tmp_path: Path) -> None:
     _init_clean_repo(tmp_path)
-    config_path = tmp_path / "manuscript" / "config.yaml"
+    config_path = tmp_path / "docs" / "manuscript" / "config.yaml"
     config_path.unlink()
     subprocess.run(
         [*_HERMETIC_GIT, "-C", str(tmp_path), "add", "-u"],
@@ -454,7 +500,7 @@ def test_checkout_requires_the_authoritative_identity_sources(tmp_path: Path) ->
     report = inspect_clean_checkout(tmp_path, check_imports=False)
 
     assert not report.ok
-    assert any("manuscript/config.yaml" in item for item in report.findings)
+    assert any("docs/manuscript/config.yaml" in item for item in report.findings)
 
 
 def test_released_checkout_requires_its_version_doi_pdf(tmp_path: Path) -> None:
@@ -574,12 +620,12 @@ def test_checkout_rejects_package_manuscript_version_drift(tmp_path: Path) -> No
         date_released=None,
         doi_status="(forthcoming)",
     )
-    config_path = tmp_path / "manuscript" / "config.yaml"
+    config_path = tmp_path / "docs" / "manuscript" / "config.yaml"
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     config["paper"]["version"] = "1.1.1.dev0"
     config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
     subprocess.run(
-        [*_HERMETIC_GIT, "-C", str(tmp_path), "add", "manuscript/config.yaml"],
+        [*_HERMETIC_GIT, "-C", str(tmp_path), "add", "docs/manuscript/config.yaml"],
         check=True,
         capture_output=True,
         text=True,

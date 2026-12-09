@@ -21,6 +21,16 @@ IMMUTABLE_RELEASE_PDFS: tuple[str, ...] = (
     "Active_Fedference_Research_Manuscript_v1.1.0_Zenodo_10.5281-zenodo.22149133.pdf",
 )
 HISTORICAL_RELEASE_PDF_LEDGER_PATH = "docs/reference/historical-release-pdfs.json"
+#: The immutable PDFs are GitHub release assets, not tracked files. This manifest
+#: names each asset, its size, SHA-256 and checkout path; the fetch script
+#: downloads them and checks every digest.
+RELEASE_ASSET_MANIFEST_PATH = "release-manifest.tsv"
+RELEASE_ASSET_FETCH_SCRIPT = "scripts/fetch_release_assets.sh"
+RELEASE_ASSET_TAG = "historical-manuscripts-v1"
+RELEASE_ASSET_BASE_URL = (
+    "https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/download/"
+    + RELEASE_ASSET_TAG
+)
 TODO_TRACKED_PATHS: tuple[str, ...] = (
     "docs/todo/README.md",
     "docs/todo/adaptive-robustness-calibration.md",
@@ -39,7 +49,8 @@ TODO_TRACKED_PATHS: tuple[str, ...] = (
 )
 
 REQUIRED_TRACKED_PATHS: tuple[str, ...] = (
-    *IMMUTABLE_RELEASE_PDFS,
+    RELEASE_ASSET_MANIFEST_PATH,
+    RELEASE_ASSET_FETCH_SCRIPT,
     "AGENTS.md",
     "ISA.md",
     "README.md",
@@ -52,8 +63,8 @@ REQUIRED_TRACKED_PATHS: tuple[str, ...] = (
     "_fedference_build_backend.py",
     "pyproject.toml",
     "uv.lock",
-    "manuscript/config.yaml",
-    "manuscript/config.yaml.example",
+    "docs/manuscript/config.yaml",
+    "docs/manuscript/config.yaml.example",
     ".github/workflows/ci.yml",
     "src/analysis/artifacts.py",
     "src/analysis/figure_exact_values.py",
@@ -151,7 +162,7 @@ REQUIRED_TRACKED_PATHS: tuple[str, ...] = (
     "scripts/validate_test_coverage.py",
     "scripts/validate_web_package.py",
     "tests/test_clean_checkout.py",
-    "docs/application-guide.md",
+    "docs/development/application-guide.md",
     "examples/05_labeled_application.py",
     "examples/data/labeled_aggregation_request.json",
     "tests/test_build_backend.py",
@@ -202,11 +213,11 @@ REQUIRED_TRACKED_PATHS: tuple[str, ...] = (
     "tests/test_report_scale_guard.py",
     "docs/research/manuscript-claim-audit.md",
     "docs/research/visual-claim-audit.md",
-    "docs/manuscript/accessibility.md",
+    "docs/manuscript/guides/accessibility.md",
     "docs/reference/api-stability.md",
     HISTORICAL_RELEASE_PDF_LEDGER_PATH,
     "docs/reference/zenodo-release.md",
-    "manuscript/30_supplement_notation.md",
+    "docs/manuscript/30_supplement_notation.md",
     "docs/security/README.md",
     "docs/security/active_fedference-threat-model.md",
     *TODO_TRACKED_PATHS,
@@ -273,7 +284,10 @@ def historical_release_pdf_findings(project_root: Path) -> tuple[str, ...]:
             continue
         artifact = root / filename
         if not artifact.is_file() or artifact.is_symlink():
-            findings.append(f"historical release PDF is missing: {filename}")
+            findings.append(
+                f"historical release PDF is missing: {filename} "
+                f"(run {RELEASE_ASSET_FETCH_SCRIPT})"
+            )
             continue
         actual_digest = _sha256_file(artifact)
         if actual_digest != expected_digest:
@@ -281,6 +295,39 @@ def historical_release_pdf_findings(project_root: Path) -> tuple[str, ...]:
                 "historical release PDF SHA-256 mismatch: "
                 f"{filename} ({actual_digest} != {expected_digest})"
             )
+    return tuple(findings)
+
+
+def release_asset_manifest_findings(project_root: Path) -> tuple[str, ...]:
+    """Check that the release-asset manifest names exactly the sealed PDF digests."""
+    root = Path(project_root).resolve()
+    manifest_path = root / RELEASE_ASSET_MANIFEST_PATH
+    ledger_path = root / HISTORICAL_RELEASE_PDF_LEDGER_PATH
+    try:
+        lines = manifest_path.read_text(encoding="utf-8").splitlines()
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))["sha256"]
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError) as exc:
+        return (f"release asset manifest or ledger is unreadable: {exc}",)
+    if not lines or lines[0] != "asset\tbytes\tsha256\tpath":
+        return ("release asset manifest header must be: asset, bytes, sha256, path",)
+    findings: list[str] = []
+    seen: dict[str, str] = {}
+    for number, line in enumerate(lines[1:], start=2):
+        fields = line.split("\t")
+        if len(fields) != 4:
+            findings.append(f"release asset manifest line {number} must have 4 fields")
+            continue
+        asset, size, digest, path = fields
+        if asset != path or asset in seen:
+            findings.append(f"release asset manifest line {number}: asset must equal a unique path")
+        if not size.isdigit() or not _SHA256_RE.fullmatch(digest):
+            findings.append(f"release asset manifest line {number}: invalid bytes or sha256")
+        seen[asset] = digest
+    if set(seen) != set(IMMUTABLE_RELEASE_PDFS):
+        findings.append("release asset manifest must list exactly the immutable release PDFs")
+    for name, digest in seen.items():
+        if ledger.get(name) != digest:
+            findings.append(f"release asset manifest digest disagrees with the ledger: {name}")
     return tuple(findings)
 
 
@@ -423,8 +470,13 @@ __all__ = [
     "CleanCheckoutReport",
     "HISTORICAL_RELEASE_PDF_LEDGER_PATH",
     "IMMUTABLE_RELEASE_PDFS",
+    "RELEASE_ASSET_BASE_URL",
+    "RELEASE_ASSET_FETCH_SCRIPT",
+    "RELEASE_ASSET_MANIFEST_PATH",
+    "RELEASE_ASSET_TAG",
     "REQUIRED_TRACKED_PATHS",
     "TODO_TRACKED_PATHS",
     "historical_release_pdf_findings",
+    "release_asset_manifest_findings",
     "inspect_clean_checkout",
 ]

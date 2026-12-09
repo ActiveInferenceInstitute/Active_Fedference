@@ -26,7 +26,7 @@ the federated **belief-sharing** scenario of Friston et al.
 ## Start here
 
 The complete path for applying the software to your own categorical beliefs is
-the [`application guide`](docs/application-guide.md). It covers installation,
+the [`application guide`](docs/development/application-guide.md). It covers installation,
 the shared-state input contract, method selection, result diagnostics,
 recipient-specific sharing, local process/socket boundaries, CLI receipts, and
 troubleshooting.
@@ -49,13 +49,12 @@ uv run --locked fedference verify \
   --require-nominal-solver
 ```
 
-This source carries the `1.1.0` release identity and reserved version DOI
-[`10.5281/zenodo.22149133`](https://doi.org/10.5281/zenodo.22149133).
-The intended UTC publication date is 2026-09-19. Check the
-[v1.1.0 release record](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
-for publication and the five verified assets; a source version or reserved DOI
-alone does not establish publication. See the
-[release installation and checksum instructions](docs/application-guide.md#install-the-v110-release).
+Active Fedference v1.1.0 is published. The
+[GitHub release](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
+lists the five distribution assets, and the 2026-09-19 edition of the paper has
+version DOI [`10.5281/zenodo.22149133`](https://doi.org/10.5281/zenodo.22149133).
+Use the versioned assets to reproduce that edition. See the
+[release installation and checksum instructions](docs/development/application-guide.md#install-the-v110-release).
 The v1.0.4 release predates this application interface; its DOI applies only
 to that earlier release and PDF.
 
@@ -78,7 +77,7 @@ mass vector over the same ordered state labels. Caller masses are preserved in
 the canonical request and exposed separately as normalized rows in the result.
 For iterative rules, accept a result only under your application's explicit
 policy for `solver_status` and `fallback_events`; see the
-[`input and result contract`](docs/application-guide.md#the-labeled-request).
+[`input and result contract`](docs/development/application-guide.md#the-labeled-request).
 
 Choose the narrowest interface that matches the job:
 
@@ -114,7 +113,13 @@ and immutable research artifact now cross-reference the same version.
 - **Public source repository:**
   [`ActiveInferenceInstitute/Active_Fedference`](https://github.com/ActiveInferenceInstitute/Active_Fedference)
 - **Released manuscript PDF:**
-  [`Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf`](Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf)
+  [`Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf`](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/download/historical-manuscripts-v1/Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf)
+  (all six released PDFs, v0.1.0–v1.1.0, are assets of the
+  [`historical-manuscripts-v1`](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/historical-manuscripts-v1)
+  release; `scripts/fetch_release_assets.sh` downloads them into the checkout root and
+  checks each SHA-256 against `release-manifest.tsv` and the sealed
+  `docs/reference/historical-release-pdfs.json` ledger. The clean-checkout, release
+  and validation-receipt checks need them: run the script once after cloning)
 
 The released PDF embeds the published DOI and public repository URL as release
 metadata; both cross-references were rechecked after publication. The v1.0.3,
@@ -356,6 +361,10 @@ publication as adapters around the same core operation.
 
 ## How to run
 
+Hosted GitHub Actions is currently unavailable for the Institute's GitHub organization (billing lock), so workflows do not run on push or pull request. Run the gates locally on the exact commit
+(`uv run --locked python scripts/gate.py lint`, `types`, `metadata`, `docs`, and
+the native test profile below); that output is the merge evidence.
+
 From the project root:
 
 ```bash
@@ -428,7 +437,7 @@ uv pip install --python "$FEDFERENCE_PACKAGE_ROOT/sdist-env/bin/python" \
 
 The wheel contains the typed importable runtime, `fedference/py.typed`, CLI,
 and packaged compatibility inputs;
-the source distribution additionally carries the modular `docs/`, `manuscript/`,
+the source distribution additionally carries the modular `docs/`, `docs/manuscript/`,
 `scripts/`, `tests/`, and runnable `examples/` trees, including the application
 guide, all numbered examples, example data, and manuscript configuration
 template, for archival and source-level reproduction.
@@ -439,7 +448,7 @@ The runtime package is MIT-licensed; see [`LICENSE`](LICENSE).
 
 Experiment parameters (seed, per-study knobs, the robustness-sweep grid,
 divergence labels, statistical $\alpha$) all live in
-[`manuscript/config.yaml`](manuscript/config.yaml) → `experiment:`, mirroring the
+[`docs/manuscript/config.yaml`](docs/manuscript/config.yaml) → `experiment:`, mirroring the
 keyword arguments of the `fedference.experiments` study functions exactly.
 
 ## Installed CLI and evidence contracts
@@ -540,17 +549,17 @@ copy-pasteable workflows are documented in
 
 ## Manuscript
 
-The manuscript under [`manuscript/`](manuscript/) reports all nine studies. Every
+The manuscript under [`docs/manuscript/`](docs/manuscript/) reports all nine studies. Every
 number in the prose is a `{{TOKEN}}` hydrated from analysis outputs — never typed
 by hand (ISC-30/35/36). The "robust beats naive" verdict in particular is emitted
 by the statistics module after a paired Wilcoxon test deflated with
 Benjamini–Hochberg FDR, then injected into the robustness results sections
-(e.g. [`19_results_robustness.md`](manuscript/19_results_robustness.md)).
+(e.g. [`19_results_robustness.md`](docs/manuscript/19_results_robustness.md)).
 
 ## Cover image
 
-The manuscript cover is configured in `manuscript/config.yaml` and stored at
-`manuscript/cover_image.png` (regenerated by `src/figures/graphical_abstract.py`).
+The manuscript cover is configured in `docs/manuscript/config.yaml` and stored at
+`docs/manuscript/cover_image.png` (regenerated by `src/figures/graphical_abstract.py`).
 
 ## Reproducing outputs
 
@@ -595,7 +604,7 @@ source-bound language check passes. Some Poppler builds omit the language line
 from `pdfinfo` even when `/Lang` is present. Slide PDFs remain a separate
 Beamer surface. Tagged structure does not establish PDF/UA conformance; the
 exact automated and manual boundary is in
-[`docs/manuscript/accessibility.md`](docs/manuscript/accessibility.md).
+[`docs/manuscript/guides/accessibility.md`](docs/manuscript/guides/accessibility.md).
 
 ## Evidence status and active research
 
@@ -642,7 +651,7 @@ and [`docs/todo/scholarship-and-phase-plan.md`](docs/todo/scholarship-and-phase-
 
 | Entry | Purpose |
 | --- | --- |
-| [`docs/application-guide.md`](docs/application-guide.md) | Install, adapt, diagnose, and retain categorical aggregation results |
+| [`docs/development/application-guide.md`](docs/development/application-guide.md) | Install, adapt, diagnose, and retain categorical aggregation results |
 | [`docs/README.md`](docs/README.md) | Modular documentation hub (architecture, testing, pipeline, ops) |
 | [`examples/README.md`](examples/README.md) | Runnable API, method, federation, replay, and CLI ladder |
 | [`docs/development/modularity.md`](docs/development/modularity.md) | Software, orchestration, report, figure, and documentation extension contract |
@@ -652,9 +661,9 @@ and [`docs/todo/scholarship-and-phase-plan.md`](docs/todo/scholarship-and-phase-
 | [`docs/reference/api-stability.md`](docs/reference/api-stability.md) | Public API/schema compatibility and deprecation policy |
 | [`docs/research/README.md`](docs/research/README.md) | Research audits, evidence ladders, and claim boundaries |
 | [`docs/security/active_fedference-threat-model.md`](docs/security/active_fedference-threat-model.md) | Federation trust boundaries, abuse paths, and security no-claim rules |
-| [`docs/manuscript/accessibility.md`](docs/manuscript/accessibility.md) | HTML accessibility contract and tagged-PDF boundary |
+| [`docs/manuscript/guides/accessibility.md`](docs/manuscript/guides/accessibility.md) | HTML accessibility contract and tagged-PDF boundary |
 
-Start with the [`application guide`](docs/application-guide.md), continue with
+Start with the [`application guide`](docs/development/application-guide.md), continue with
 [`examples/README.md`](examples/README.md) for every supported boundary, then
 [`docs/development/quickstart.md`](docs/development/quickstart.md) for the full
 source-to-publication validation sequence.
