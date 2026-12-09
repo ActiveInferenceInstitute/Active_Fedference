@@ -603,9 +603,12 @@ It must be run from a checkout containing the committed required paths; a dirty
 tree is reported as a failure rather than silently promoted to release evidence.
 The probe also requires all six immutable top-level release PDFs (v0.1.0
 through v1.1.0) and verifies their bytes against
-[`historical-release-pdfs.json`](historical-release-pdfs.json). The release
-bundle preflight repeats that digest check, so tracking a substituted file does
-not satisfy the immutable-release boundary.
+[`historical-release-pdfs.json`](historical-release-pdfs.json). They are assets of
+the `historical-manuscripts-v1` GitHub release, not tracked files: run
+`scripts/fetch_release_assets.sh` once after cloning (it checks each SHA-256 against
+`release-manifest.tsv`, whose digests must equal the ledger). The release bundle
+preflight repeats the digest check, so a substituted file does not satisfy the
+immutable-release boundary.
 
 For repeated subprocess smoke checks, the same pipeline accepts an explicit
 bounded real-computation profile:

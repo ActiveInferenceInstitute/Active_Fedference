@@ -13,10 +13,14 @@ import yaml
 from publication.clean_checkout import (
     HISTORICAL_RELEASE_PDF_LEDGER_PATH,
     IMMUTABLE_RELEASE_PDFS,
+    RELEASE_ASSET_BASE_URL,
+    RELEASE_ASSET_FETCH_SCRIPT,
+    RELEASE_ASSET_MANIFEST_PATH,
     REQUIRED_TRACKED_PATHS,
     TODO_TRACKED_PATHS,
     historical_release_pdf_findings,
     inspect_clean_checkout,
+    release_asset_manifest_findings,
 )
 from publication.metadata import write_metadata
 
@@ -74,7 +78,7 @@ def test_every_source_owned_todo_page_is_required_for_clean_checkout() -> None:
     assert todo_pages <= set(REQUIRED_TRACKED_PATHS)
 
 
-def test_all_immutable_release_pdfs_are_required_for_clean_checkout() -> None:
+def test_immutable_release_pdfs_are_release_assets_not_tracked_files() -> None:
     assert IMMUTABLE_RELEASE_PDFS == (
         "Active_Fedference_Research_Manuscript_v0.1.0_Zenodo_10.5281-zenodo.21864004.pdf",
         "Active_Fedference_Research_Manuscript_v1.0.1_Zenodo_10.5281-zenodo.21919307.pdf",
@@ -83,8 +87,50 @@ def test_all_immutable_release_pdfs_are_required_for_clean_checkout() -> None:
         "Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf",
         "Active_Fedference_Research_Manuscript_v1.1.0_Zenodo_10.5281-zenodo.22149133.pdf",
     )
-    assert set(IMMUTABLE_RELEASE_PDFS) <= set(REQUIRED_TRACKED_PATHS)
+    assert not set(IMMUTABLE_RELEASE_PDFS) & set(REQUIRED_TRACKED_PATHS)
     assert HISTORICAL_RELEASE_PDF_LEDGER_PATH in REQUIRED_TRACKED_PATHS
+    assert RELEASE_ASSET_MANIFEST_PATH in REQUIRED_TRACKED_PATHS
+    assert RELEASE_ASSET_FETCH_SCRIPT in REQUIRED_TRACKED_PATHS
+
+
+def test_real_release_asset_manifest_matches_the_sealed_ledger() -> None:
+    assert release_asset_manifest_findings(_PROJECT_ROOT) == ()
+
+
+def test_fetch_script_downloads_from_the_manifest_release_tag() -> None:
+    script = (_PROJECT_ROOT / RELEASE_ASSET_FETCH_SCRIPT).read_text(encoding="utf-8")
+    assert f"base={RELEASE_ASSET_BASE_URL}" in script
+    assert RELEASE_ASSET_MANIFEST_PATH in script
+    assert "sha256sum -c" in script
+
+
+def test_immutable_release_pdfs_are_gitignored_and_untracked() -> None:
+    tracked = subprocess.run(
+        ["git", "-C", str(_PROJECT_ROOT), "ls-files", "--", *IMMUTABLE_RELEASE_PDFS],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    assert tracked == ""
+    ignored = subprocess.run(
+        ["git", "-C", str(_PROJECT_ROOT), "check-ignore", "--no-index", *IMMUTABLE_RELEASE_PDFS],
+        check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    assert ignored == list(IMMUTABLE_RELEASE_PDFS)
+
+
+def test_release_asset_manifest_rejects_a_digest_that_disagrees_with_the_ledger(
+    tmp_path: Path,
+) -> None:
+    _write_historical_pdf_fixtures(tmp_path)
+    ledger = json.loads((tmp_path / HISTORICAL_RELEASE_PDF_LEDGER_PATH).read_text())["sha256"]
+    rows = ["asset\tbytes\tsha256\tpath"]
+    rows += [f"{name}\t1\t{digest}\t{name}" for name, digest in ledger.items()]
+    manifest = tmp_path / RELEASE_ASSET_MANIFEST_PATH
+    manifest.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    assert release_asset_manifest_findings(tmp_path) == ()
+    rows[1] = rows[1].replace(ledger[IMMUTABLE_RELEASE_PDFS[0]], "0" * 64)
+    manifest.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    findings = release_asset_manifest_findings(tmp_path)
+    assert any("disagrees with the ledger" in item for item in findings)
 
 
 def test_real_historical_release_pdf_ledger_matches_all_shipped_bytes() -> None:

@@ -455,6 +455,7 @@ Generated from top-level public functions and classes under `src/` using AST par
 | `publication.clean_checkout` | `CleanCheckoutReport` | class | Results of the clean-checkout tracking and import probe. |
 | `publication.clean_checkout` | `historical_release_pdf_findings` | function | Validate the checked-in ledger and bytes of every immutable release PDF. |
 | `publication.clean_checkout` | `inspect_clean_checkout` | function | Inspect Git cleanliness, required tracking, and package imports. |
+| `publication.clean_checkout` | `release_asset_manifest_findings` | function | Check that the release-asset manifest names exactly the sealed PDF digests. |
 | `publication.identifiers` | `doi_url` | function | Return the canonical resolver URL for a DOI value. |
 | `publication.identifiers` | `manuscript_pdf_filename` | function | Return the canonical informative top-level manuscript PDF filename. |
 | `publication.identifiers` | `normalize_doi` | function | Return a bare DOI or ``None`` for an explicit unreleased placeholder. |

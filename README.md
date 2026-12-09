@@ -113,7 +113,13 @@ and immutable research artifact now cross-reference the same version.
 - **Public source repository:**
   [`ActiveInferenceInstitute/Active_Fedference`](https://github.com/ActiveInferenceInstitute/Active_Fedference)
 - **Released manuscript PDF:**
-  [`Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf`](Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf)
+  [`Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf`](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/download/historical-manuscripts-v1/Active_Fedference_Research_Manuscript_v1.0.4_Zenodo_10.5281-zenodo.21972644.pdf)
+  (all six released PDFs, v0.1.0–v1.1.0, are assets of the
+  [`historical-manuscripts-v1`](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/historical-manuscripts-v1)
+  release; `scripts/fetch_release_assets.sh` downloads them into the checkout root and
+  checks each SHA-256 against `release-manifest.tsv` and the sealed
+  `docs/reference/historical-release-pdfs.json` ledger. The clean-checkout, release
+  and validation-receipt checks need them: run the script once after cloning)
 
 The released PDF embeds the published DOI and public repository URL as release
 metadata; both cross-references were rechecked after publication. The v1.0.3,
