@@ -14,6 +14,7 @@ import os
 import secrets
 import signal
 import stat
+import threading
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
@@ -38,20 +39,42 @@ def serialize_json(payload: object) -> bytes:
 
 @contextmanager
 def _defer_python_signals() -> Iterator[None]:
-    """Defer calling-thread Python signal handlers through resource registration.
+    """Defer Python signal handlers through resource registration.
 
-    This uses the POSIX thread mask without installing process signal handlers.
-    It does not promise protection from arbitrary asynchronous Python exceptions.
+    The POSIX thread mask keeps signals with Python handlers pending for the
+    calling thread. A process-directed signal can still be taken by another
+    thread (native worker threads, e.g. BLAS pools, do not block it); CPython
+    then runs the Python handler in the main thread at its next check point,
+    which could fall between ``os.open`` and recording the descriptor. In the
+    main thread the region therefore also swaps each Python handler for one
+    that records the signal; after the mask and the original handlers are
+    restored, recorded signals are raised again, so ``KeyboardInterrupt``
+    surfaces only once the descriptor is owned. Python handlers never run in
+    other threads, so they need only the mask. It does not promise protection
+    from other asynchronous Python exceptions.
     """
     if not hasattr(signal, "pthread_sigmask"):
         raise OSError("descriptor ownership requires POSIX signal masking")
     previous = signal.pthread_sigmask(signal.SIG_BLOCK, set())
     handled = {item for item in signal.valid_signals() if callable(signal.getsignal(item))}
+    recorded: list[int] = []
+    replaced: dict[signal.Signals, object] = {}
+
+    def record(signum: int, _frame: object) -> None:
+        recorded.append(signum)
+
     try:
         signal.pthread_sigmask(signal.SIG_BLOCK, handled)
+        if threading.current_thread() is threading.main_thread():
+            for item in handled:
+                replaced[item] = signal.signal(item, record)
         yield
     finally:
+        for signum_restored, handler in replaced.items():
+            signal.signal(signum_restored, handler)  # type: ignore[arg-type]
         signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+        for signum in dict.fromkeys(recorded):
+            signal.raise_signal(signum)
 
 
 @contextmanager
