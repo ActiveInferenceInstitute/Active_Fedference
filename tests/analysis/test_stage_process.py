@@ -190,7 +190,11 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
             "--stage",
             "robustness_review_grid",
             "--max-seconds",
-            "5",
+            # Must outlast worker start-up (imports, workspace lock) on a loaded
+            # host, or the budget expires before producer-started.json exists;
+            # 5 s did on an 8-load x86 host (issue 011). The own_deadline case
+            # still requires expiry by this budget, observed below.
+            "20",
         ],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -217,7 +221,7 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
         if termination == "own_deadline":
             from analysis.stage_process import writer_held
 
-            deadline = time.monotonic() + 8
+            deadline = time.monotonic() + 30  # > the 20 s budget above
             while writer_held(workspace) and time.monotonic() < deadline:
                 time.sleep(0.02)
             assert not writer_held(workspace), "orphan outlived its independent resource budget"
@@ -265,3 +269,18 @@ def test_supervisor_reaps_its_term_ignoring_process_group(tmp_path: Path) -> Non
         if process.poll() is None:
             os.killpg(process.pid, signal.SIGKILL)
             process.wait(timeout=5)
+
+
+def test_smoke_allowance_scale_defaults_to_identity_and_is_bounded(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from tests.analysis.stage_fixtures import _scaled
+
+    monkeypatch.delenv("FEDFERENCE_TEST_TIME_SCALE", raising=False)
+    assert _scaled("20") == "20"
+    monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", "3")
+    assert _scaled("20") == "60" and _scaled("0.5") == "1.5"
+    for bad in ("0.5", "11", "nan", "inf"):
+        monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", bad)
+        with pytest.raises(ValueError, match="FEDFERENCE_TEST_TIME_SCALE"):
+            _scaled("20")

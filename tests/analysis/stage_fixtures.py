@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+import os
 import shutil
 import subprocess
 import sys
@@ -44,13 +46,30 @@ def cli(workspace: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
 
 
+def _scaled(seconds: str) -> str:
+    """Scale a smoke-test stage allowance by FEDFERENCE_TEST_TIME_SCALE.
+
+    The allowances in these tests are wall-clock smoke bounds, not scientific
+    budgets. On a heavily loaded shared host every stage runs near them (issue
+    011: robustness_onset, conditional_world and figures each timed out in turn
+    at load ~8), so such a host sets e.g. FEDFERENCE_TEST_TIME_SCALE=3. Unset,
+    the scale is 1 and the allowances are exactly as written. Only run() is
+    scaled; tests that pass --max-seconds themselves to exercise expiry are not.
+    """
+    raw = os.environ.get("FEDFERENCE_TEST_TIME_SCALE", "1")
+    scale = float(raw)
+    if not math.isfinite(scale) or not 1 <= scale <= 10:
+        raise ValueError(f"FEDFERENCE_TEST_TIME_SCALE must be in [1, 10], got {raw!r}")
+    return seconds if scale == 1 else f"{float(seconds) * scale:g}"
+
+
 def run(
     workspace: Path,
     stage: str = "belief_sharing",
     seconds: str = "20",
     max_rss_mb: str | None = None,
 ) -> dict:
-    arguments = ["run", "--stage", stage, "--max-seconds", seconds]
+    arguments = ["run", "--stage", stage, "--max-seconds", _scaled(seconds)]
     if max_rss_mb is not None:
         arguments += ["--max-rss-mb", max_rss_mb]
     result = cli(workspace, *arguments)
@@ -59,7 +78,9 @@ def run(
 
 
 def wait_for(path: Path, process: subprocess.Popen[str]) -> None:
-    deadline = time.monotonic() + 15
+    # A failure-latency bound only: the loop exits as soon as the path appears
+    # or the process ends. 15 s was too short for worker start-up under load.
+    deadline = time.monotonic() + 60
     while not path.exists() and process.poll() is None and time.monotonic() < deadline:
         time.sleep(0.02)
     assert path.exists(), f"real worker did not reach {path.name}"

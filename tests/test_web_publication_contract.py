@@ -462,8 +462,8 @@ def test_reader_surface_manuscript_links_use_canonical_public_repository_urls() 
     )
     references = (root / "docs" / "manuscript" / "99_references.md").read_text(encoding="utf-8")
 
-    assert f"]({repository_base}/manuscript/config.yaml)" in experimental_design
-    assert f"]({repository_base}/manuscript/references.bib)" in references
+    assert f"]({repository_base}/docs/manuscript/config.yaml)" in experimental_design
+    assert f"]({repository_base}/docs/manuscript/references.bib)" in references
 
 
 def test_validate_web_package_reports_leaked_figure_markdown(tmp_path: Path) -> None:
