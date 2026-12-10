@@ -15,7 +15,16 @@ uv run --locked pytest tests/ -m publication -q
 ```
 
 The profiles select real seeded tests; they do not replace the full coverage
-gate. Temporary PDF-review and local test artifacts under `.tmp/` are ignored
+gate.
+
+Host prerequisites for the publication tests (CI does both): run
+`scripts/fetch_release_assets.sh` once after cloning, since the historical
+release PDFs are release assets, not tracked files; and the rendered-browser
+check provisions Playwright and Chromium with `npm`. On a heavily loaded shared
+host, set `FEDFERENCE_TEST_TIME_SCALE` (1–10, default 1) to scale the
+wall-clock smoke allowances that `tests/analysis/stage_fixtures.py::run`
+passes to analysis stages; it never changes inputs, seeds, or tests that
+exercise expiry themselves. Temporary PDF-review and local test artifacts under `.tmp/` are ignored
 and never belong in a release snapshot.
 
 | Suite slice | Covers |
