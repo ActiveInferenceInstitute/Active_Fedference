@@ -190,11 +190,11 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
             "--stage",
             "robustness_review_grid",
             "--max-seconds",
-            # Must outlast worker start-up (imports, workspace lock) on a loaded
-            # host, or the budget expires before producer-started.json exists;
-            # 5 s did on an 8-load x86 host (issue 011). The own_deadline case
-            # still requires expiry by this budget, observed below.
-            "20",
+            # own_deadline needs the budget to expire mid-producer, so it keeps
+            # 5 s (robustness_review_grid completes its producer within 20 s).
+            # The signal case only needs the budget to outlast worker start-up,
+            # which exceeded 5 s on a load-8 x86 host (issue 011).
+            "5" if termination == "own_deadline" else "20",
         ],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -221,7 +221,7 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
         if termination == "own_deadline":
             from analysis.stage_process import writer_held
 
-            deadline = time.monotonic() + 30  # > the 20 s budget above
+            deadline = time.monotonic() + 8
             while writer_held(workspace) and time.monotonic() < deadline:
                 time.sleep(0.02)
             assert not writer_held(workspace), "orphan outlived its independent resource budget"
