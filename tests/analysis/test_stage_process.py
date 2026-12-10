@@ -190,7 +190,11 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
             "--stage",
             "robustness_review_grid",
             "--max-seconds",
-            "5",
+            # own_deadline needs the budget to expire mid-producer, so it keeps
+            # 5 s (robustness_review_grid completes its producer within 20 s).
+            # The signal case only needs the budget to outlast worker start-up,
+            # which exceeded 5 s on a load-8 x86 host (issue 011).
+            "5" if termination == "own_deadline" else "20",
         ],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -265,3 +269,18 @@ def test_supervisor_reaps_its_term_ignoring_process_group(tmp_path: Path) -> Non
         if process.poll() is None:
             os.killpg(process.pid, signal.SIGKILL)
             process.wait(timeout=5)
+
+
+def test_smoke_allowance_scale_defaults_to_identity_and_is_bounded(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from tests.analysis.stage_fixtures import _scaled
+
+    monkeypatch.delenv("FEDFERENCE_TEST_TIME_SCALE", raising=False)
+    assert _scaled("20") == "20"
+    monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", "3")
+    assert _scaled("20") == "60" and _scaled("0.5") == "1.5"
+    for bad in ("0.5", "11", "nan", "inf"):
+        monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", bad)
+        with pytest.raises(ValueError, match="FEDFERENCE_TEST_TIME_SCALE"):
+            _scaled("20")
