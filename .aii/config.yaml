@@ -48,9 +48,6 @@ artifacts:
 - path: docs
   kind: doc
   description: Documentation tree.
-- path: manuscript
-  kind: publication
-  description: Manuscript sources and artifacts.
 provenance:
   license: MIT
   citation:
