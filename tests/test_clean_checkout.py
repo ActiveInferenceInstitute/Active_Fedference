@@ -22,6 +22,7 @@ from publication.clean_checkout import (
     inspect_clean_checkout,
     release_asset_manifest_findings,
 )
+from publication.identifiers import manuscript_pdf_filename
 from publication.metadata import write_metadata
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -516,6 +517,36 @@ def test_released_checkout_requires_its_version_doi_pdf(tmp_path: Path) -> None:
 
     assert not report.ok
     assert any("Active_Fedference_Research_Manuscript_v1.1.0" in item for item in report.findings)
+
+
+def test_released_checkout_accepts_its_sealed_untracked_historical_pdf(tmp_path: Path) -> None:
+    _init_clean_repo(tmp_path)
+    version = "1.1.0"
+    doi = "10.5281/zenodo.22149133"
+    historical_pdf = manuscript_pdf_filename(version, doi)
+    exclude_path = tmp_path / ".git" / "info" / "exclude"
+    exclude_path.parent.mkdir(parents=True, exist_ok=True)
+    exclude_path.write_text(f"/{historical_pdf}\n", encoding="utf-8")
+    subprocess.run(
+        [*_HERMETIC_GIT, "-C", str(tmp_path), "rm", "--cached", "--quiet", "--", historical_pdf],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    _commit_publication_identity(
+        tmp_path,
+        version=version,
+        doi=doi,
+        date_released="2026-09-20",
+    )
+
+    report = inspect_clean_checkout(tmp_path, check_imports=False)
+    assert report.ok, report.findings
+
+    (tmp_path / historical_pdf).write_bytes(b"substituted historical PDF bytes\n")
+    findings = inspect_clean_checkout(tmp_path, check_imports=False).findings
+    assert len(findings) == 1
+    assert findings[0].startswith(f"historical release PDF SHA-256 mismatch: {historical_pdf} ")
 
 
 def test_released_checkout_accepts_new_exact_pdf_without_replacing_history(
