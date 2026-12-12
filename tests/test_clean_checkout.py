@@ -22,6 +22,7 @@ from publication.clean_checkout import (
     inspect_clean_checkout,
     release_asset_manifest_findings,
 )
+from publication.identifiers import manuscript_pdf_filename
 from publication.metadata import write_metadata
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -520,7 +521,9 @@ def test_released_checkout_requires_its_version_doi_pdf(tmp_path: Path) -> None:
 
 def test_released_checkout_accepts_its_sealed_untracked_historical_pdf(tmp_path: Path) -> None:
     _init_clean_repo(tmp_path)
-    historical_pdf = IMMUTABLE_RELEASE_PDFS[-1]
+    version = "1.1.0"
+    doi = "10.5281/zenodo.22149133"
+    historical_pdf = manuscript_pdf_filename(version, doi)
     exclude_path = tmp_path / ".git" / "info" / "exclude"
     exclude_path.parent.mkdir(parents=True, exist_ok=True)
     exclude_path.write_text(f"/{historical_pdf}\n", encoding="utf-8")
@@ -532,8 +535,8 @@ def test_released_checkout_accepts_its_sealed_untracked_historical_pdf(tmp_path:
     )
     _commit_publication_identity(
         tmp_path,
-        version="1.1.0",
-        doi="10.5281/zenodo.22149133",
+        version=version,
+        doi=doi,
         date_released="2026-09-20",
     )
 
