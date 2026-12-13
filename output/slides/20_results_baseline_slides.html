@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -482,14 +508,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 16"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="0d7872ee0e2eace274bc2ae7de9c988661f064f6cc83d54b9b455ba6b61583fc"
+data-slide-label-source-sha256="84fd1d4e536c9d93da0481511aaeb3e829b037ce7f66ffb43cc9685b0469270b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1487"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1613372"
 alt="nll / L2=0.05 (standard proxy): complete held-out accuracy curve and supplied interval band on shared axes." />
 </figure>
 </section>
@@ -504,14 +530,14 @@ src="../figures/bnn_robustness.slide-configuration-1-identity.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="442759196b94359e6b405814dfc9cb709dad02e6f8c524377986644f9798aad9"
+data-slide-label-source-sha256="7ee49787a625c875479060e7c892a72931ee9aafeee610f17db5b428b1fa40b2"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1047"
-data-slide-figure-intrinsic-height="101"
-data-slide-figure-intrinsic-aspect="10.366337"
+data-slide-figure-intrinsic-width="1046"
+data-slide-figure-intrinsic-height="102"
+data-slide-figure-intrinsic-aspect="10.254902"
 alt="nll / L2=0.05 (standard proxy)" />
 </figure>
 </section>
@@ -525,14 +551,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 18"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="78625fcf4ad0cc6a1982dbbe7e26e752d5ace501e18da19676475509cdcf040c"
+data-slide-label-source-sha256="8b1d009dd5fa0f10a764868f6f21e10bdaba5372ef9271192653345f1d58b158"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1487"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1613372"
 alt="rcce / L2=0.10 (exploratory proxy): complete held-out accuracy curve and supplied interval band on shared axes." />
 </figure>
 </section>
@@ -547,14 +573,14 @@ src="../figures/bnn_robustness.slide-configuration-2-identity.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="47e69f632f39fc8100691403910b264c07e8ffd732a6988962dc3f881a216ffb"
+data-slide-label-source-sha256="efd93fc6235437b5bb09e30d65d9c2f34d155c4e99628d6da21711d462f4a9c0"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1197"
-data-slide-figure-intrinsic-height="101"
-data-slide-figure-intrinsic-aspect="11.851485"
+data-slide-figure-intrinsic-width="1196"
+data-slide-figure-intrinsic-height="102"
+data-slide-figure-intrinsic-aspect="11.72549"
 alt="rcce / L2=0.10 (exploratory proxy)" />
 </figure>
 </section>
@@ -568,14 +594,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 20"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="6cd331300fd8bdbcca18e73ac6bbef7fdbc13ade5660e6ce747b8a4c16ab9e0f"
+data-slide-label-source-sha256="a46f0825fa24290ab1b698505322889ce34b33259656745d53e21053f976da57"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1257"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.8090909"
+data-slide-figure-intrinsic-width="1254"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.512605"
 alt="Composite NLL/L2=0.05 versus
 RCCE/L2=0.10 point-estimate proxy.
 The joint change cannot identify an
@@ -592,14 +618,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 21"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8c01a9743b9c955e2913bdd82927593cb4753a2afde2116f6a7bec73a95f74fd"
+data-slide-label-source-sha256="bb1d4b254fbfd180345dd7c254955e2956995018f6a5be912db0492cf8fd2dfd"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1220"
-data-slide-figure-intrinsic-height="332"
-data-slide-figure-intrinsic-aspect="3.6746988"
+data-slide-figure-intrinsic-width="1215"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4033613"
 alt="peak_margin_contamination is
 selected within the displayed
 contamination sweep by maximum
@@ -616,14 +642,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 22"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="59455de4a793b89a940f383c796725c25fcae41ad552b808f09cbeefa97c8c28"
+data-slide-label-source-sha256="760fc4997c97c533c4ed8286238613f173a39d365db6c37ba70f17e6be7198c6"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1270"
-data-slide-figure-intrinsic-height="258"
-data-slide-figure-intrinsic-aspect="4.9224806"
+data-slide-figure-intrinsic-width="1269"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.5812274"
 alt="accuracy margin; robust_loss_param
 and n_per are configured inputs, not
 selected by this report" />
@@ -639,14 +665,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 23"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="845637578fd3a39905a9d62baa34a7de6255416a9cf8568565275f1d7ff13568"
+data-slide-label-source-sha256="849feb91d52fe26f1f26f51aae93a23fee29a55ab12a9f986b56c1a5d636e3d1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1192"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="6.7344633"
+data-slide-figure-intrinsic-width="1190"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.0714286"
 alt="Largest displayed margin: 2.8% at
 35% contamination." />
 </figure>
@@ -661,14 +687,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 24"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="236afbc40cbd4219d68e241a0724a77cf60fa8e5079ecf5be1becde14b69f739"
+data-slide-label-source-sha256="bb87b188887a46e5153be1e0e78f6242981b83d77edbe0c98e05d026c57a5a95"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1193"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.6151515"
+data-slide-figure-intrinsic-width="1189"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3305322"
 alt="Shaded bands retain the
 source-supplied intervals. They do
 not represent FedGVI posterior
@@ -685,14 +711,14 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 25"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="77454bf8693ccdef77c0160174a127d7234d19a217f9ffc8d72ceb7ce6fae907"
+data-slide-label-source-sha256="0bb6a94986ff373814ae9019fa6f2dd557ff6b93da11042adda8424affd819b1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1184"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.5878788"
+data-slide-figure-intrinsic-width="1183"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3137255"
 alt="Exploratory proxy only: no
 Alpha-Renyi objective, calibration,
 universal robustness, or exact
@@ -735,7 +761,7 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 29"
 (part 29)</h2>
 <p>and per-test-point predictions are fused with
 <code>robust_aggregate</code> at <code>robustness = 0.5</code> under
-PyTorch 2.12.1.</p>
+PyTorch 2.15.0.</p>
 </section>
 <section class="slide level2 prose-slide"
 aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 30" role="group" aria-roledescription="slide" aria-labelledby="slide-heading-872da37b91cb">
@@ -745,7 +771,7 @@ aria-label="Exploratory generalized-Bayes logistic-regression baseline, part 30"
 <p>The executed consensus is a valid probability simplex, with maximum
 unit-mass deviation 2.22e-16, and repeated seeded runs are bit-identical
 (Yes). At contamination 0.40, held-out consensus accuracy is 0.558 for
-the <span class="math inline">\(\beta\to 0\)</span> client and 0.545 for
+the <span class="math inline">\(\beta\to 0\)</span> client and 0.548 for
 the <span class="math inline">\(\beta=0.5\)</span> client.</p>
 </section>
 <section class="slide level2 prose-slide"

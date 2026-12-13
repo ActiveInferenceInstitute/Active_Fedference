@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -334,14 +360,14 @@ distinct claim owners</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="25059c5ce2ace9803ad1f863c04b938c1e6d848d95c239521110d568fea8aa60"
+data-slide-label-source-sha256="b0f6143a38435a59607455f4ebcaf2f2e3bcc541448bc3c4237e2a9b120362b9"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1267"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.8393939"
+data-slide-figure-intrinsic-width="1263"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.5378151"
 alt="Client FedGVI: generalized
 variational updates combine a
 divergence and a loss. Bounded-loss
@@ -358,14 +384,14 @@ distinct… (part 2)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="2634766d98da9faa610ce35c8206cbc043ac1595246f455aa1f948902e5c0959"
+data-slide-label-source-sha256="fd0ddc93e4aa845d0556366bd8430d65da2d5e79c887f60d1ad82576a78ac86e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1243"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.7666667"
+data-slide-figure-intrinsic-width="1238"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4677871"
 alt="source&#39;s matching model and
 regularity assumptions. KL/NLL with
 beta zero recovers the project-local
@@ -382,14 +408,14 @@ distinct… (part 3)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="fc9d62815cb783bf46e3a07ca43bbe2a464a34f21f7aaa4a0d1f2327facf3111"
+data-slide-label-source-sha256="58beb6ff0441e0113ee38a1fcc9e6241fcd407f98e4c098d4b56a4b55ea4b774"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1208"
-data-slide-figure-intrinsic-height="332"
-data-slide-figure-intrinsic-aspect="3.6385542"
+data-slide-figure-intrinsic-width="1205"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3753501"
 alt="Heuristic server: robust_aggregate
 discounts reports by disagreement
 with the emerging consensus. At
@@ -406,14 +432,14 @@ distinct… (part 4)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1a7ff85f511a25794ad3f0947b00600375c7ba7b3891a1473157279f023d4a1f"
+data-slide-label-source-sha256="eec5d9b69ce3d1deb5b8c55ab205893d13dd3938e97c496e0e7896dca36c6a77"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1185"
-data-slide-figure-intrinsic-height="179"
-data-slide-figure-intrinsic-aspect="6.6201117"
+data-slide-figure-intrinsic-width="1184"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.0408163"
 alt="log_linear_pool. Recovery only; no
 transferred client theorem." />
 </figure>
@@ -428,14 +454,14 @@ distinct… (part 5)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="47e76b8c69b13d2d1c30aadcbac68f0b6460e34d26f3c9bedf5939354b6228b0"
+data-slide-label-source-sha256="1968b7e32d6888caf074805c1eba702d3583798bef5e963bef67a8e7f14ae3d2"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="332"
-data-slide-figure-intrinsic-aspect="3.753012" alt="Variational server:
+data-slide-figure-intrinsic-width="1239"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4705882" alt="Variational server:
 variational_aggregate alternates
 consensus and raw effective-weight
 updates on a stated objective." />
@@ -451,14 +477,14 @@ distinct… (part 6)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="af8cfa745134785c9d5350c82a09f2a9b7006adf835fcad5479f44f82b067433"
+data-slide-label-source-sha256="97cdd8bee85cc15e0f38101199fe50252ab267313d6e253989eccc04d1e7ee6a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1360"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="7.6836158"
+data-slide-figure-intrinsic-width="1353"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.9030612"
 alt="Descent and raw-weight bounds do not
 prove estimator B-robustness." />
 </figure>
@@ -473,14 +499,14 @@ distinct… (part 7)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f449655d1b636db476f4bc8da9951631346cf8394e00cea9b60867a485e7fc1a"
+data-slide-label-source-sha256="44d59351879ae0b6c8fc425fe2d6fdc7303f47adc2772d221993b1a42d0d4253"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1300"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.9393939"
+data-slide-figure-intrinsic-width="1292"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.6190476"
 alt="Choose one server rule after the
 client update. Guarantees stay with
 their own mathematical construction.
@@ -497,14 +523,14 @@ distinct… (part 8)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1540d03d598528809f6605572cd3e61ae919b84ba370df483b0bab4113d541ca"
+data-slide-label-source-sha256="85e7de6412d3c4a96e415e041c3ee331ded4d137910ca6db1c55742d9067e9df"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1117"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="6.3107345"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="5.6989796"
 alt="protocol replication follows from
 this diagram." />
 </figure>

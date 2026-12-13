@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -741,9 +767,9 @@ aria-label="A falsifiable research program, part 7" role="group" aria-roledescri
 <h2 class="prose-slide"
 aria-label="A falsifiable research program, part 7" id="slide-heading-4c7911f2fe60">A falsifiable
 research… (part 7)</h2>
-<p>Finally, move from local transport to multi-machine execution with
-explicit threat models, authentication, failure handling, and privacy
-claims; none should be inferred from the current bit-identity
+<p>Future work can extend local transport to multi-machine execution
+with explicit threat models, authentication, failure handling, and
+privacy claims; none should be inferred from the current bit-identity
 result.</p>
 </section>
 <section id="sec:conclusion-position" class="slide level2 prose-slide" role="group" aria-roledescription="slide" aria-labelledby="slide-heading-1ff145baaf18">

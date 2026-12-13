@@ -54,7 +54,7 @@ FedGVI theorem under its assumptions [@mildner2025fedgvi], not from this curve's
 gap. Source-dataset parity, leakage-free calibration, and posterior-uncertainty
 experiments remain open ([@sec:future-scale]).
 
-![Client-loss comparison under label contamination. Source relation: exploratory original-project point-estimate logistic-regression proxy; estimand: clean held-out accuracy for two joint loss-and-L2 configurations; uncertainty: seed-level percentile-bootstrap interval. The model uses one point-estimate weight vector for each of 5 clients with 200 points per class per client; no posterior covariance is computed. The x-axis is each client's label-contamination fraction. The y-axis is held-out accuracy on a clean synthetic test set, averaged over 64 independent seeds. Distinct markers and line styles identify NLL with L2 coefficient $0.05$ and RCCE with L2 coefficient $0.10$ at configured $q=1.00$; bands show 95% seed-bootstrap intervals. Only the peak contamination is selected within the displayed grid. Because loss and shrinkage change together, the contrast cannot identify an RCCE-only effect. It does not establish leakage-free calibration, universal robustness, posterior uncertainty, an Alpha-Rényi result, or source-protocol replication.](../output/figures/bnn_robustness.png){#fig:bnn-robustness width=80% data-slide-manifest="../output/figures/bnn_robustness.slides.json"}
+![Client-loss comparison under label contamination. Source relation: exploratory original-project point-estimate logistic-regression proxy; estimand: clean held-out accuracy for two joint loss-and-L2 configurations; uncertainty: seed-level percentile-bootstrap interval. The model uses one point-estimate weight vector for each of 5 clients with 200 points per class per client; no posterior covariance is computed. The x-axis is each client's label-contamination fraction. The y-axis is held-out accuracy on a clean synthetic test set, averaged over 64 independent seeds. Distinct markers and line styles identify NLL with L2 coefficient $0.05$ and RCCE with L2 coefficient $0.10$ at configured $q=1.00$; bands show 95% seed-bootstrap intervals. Only the peak contamination is selected within the displayed grid. Because loss and shrinkage change together, the contrast cannot identify an RCCE-only effect. It does not establish leakage-free calibration, universal robustness, posterior uncertainty, an Alpha-Rényi result, or source-protocol replication.](../../output/figures/bnn_robustness.png){#fig:bnn-robustness width=80% data-slide-manifest="../output/figures/bnn_robustness.slides.json"}
 
 [@fig:bnn-robustness] is exploratory per-client proxy evidence. Its loss-limit
 check, finite synthetic contrast, and the separate source-conditional theorem
@@ -68,13 +68,13 @@ Linear→ReLU→Linear→softmax with 16 hidden units. Clients use the
 density-power $\beta$-loss at $\beta = 0.5$ for
 200 Adam steps, and per-test-point predictions are fused with
 `robust_aggregate` at `robustness = 0.5` under PyTorch
-2.12.1.
+2.15.0.
 
 The executed consensus is a valid probability simplex, with maximum unit-mass
 deviation 2.22e-16, and repeated seeded runs are bit-identical
 (Yes). At contamination 0.40, held-out
 consensus accuracy is 0.558 for the $\beta\to 0$ client and
-0.545 for the $\beta=0.5$ client.
+0.548 for the $\beta=0.5$ client.
 
 This single-seed endpoint demonstrates API transfer and deterministic execution,
 not posterior-uncertainty inference, model-class universality, or a robust-loss

@@ -3,115 +3,115 @@
     {
       "alt": "log_linear_pool by agents: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "c3f23fded11653815eed4644b1822674929542f0881a8f68b764cdd946a14be7",
+      "sha256": "3ae870f62e81e37ffa02f60388fe10d9e54e6667cb187916c5ff785ffa7e85ca",
       "src": "../figures/complexity_scaling.slide-group-1-log-linear-pool.png"
     },
     {
-      "alt": "log pool by agents. Expected exponent: 1. Observed log-log slope: 0.944.",
+      "alt": "log pool by agents. Expected exponent: 1. Observed log-log slope: 0.953.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "c3e2b2ccba854b62a419249bb8f12785dec8b47b486e9ccc02ed03ef61287db6",
+      "sha256": "e19669936663026240d8952aa6e8d7c4a0f1a7dfaa00efbae3fcfbc20ec3d433",
       "src": "../figures/complexity_scaling.slide-group-1-log-linear-pool-guide.png"
     },
     {
       "alt": "robust_aggregate by agents: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "dc0fb7fde588efc520e72b9f91a39cec6d7dd68d62c2f0079126e5c2ce0a66ba",
+      "sha256": "51e54bbf0518e527507394eb7816c0d942d6d8761e1e5052709032c58b6f16a4",
       "src": "../figures/complexity_scaling.slide-group-1-robust-aggregate.png"
     },
     {
-      "alt": "heuristic robust by agents. Expected exponent: 1. Observed log-log slope: 0.9027.",
+      "alt": "heuristic robust by agents. Expected exponent: 1. Observed log-log slope: 0.937.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "ab024259cd9703b3fd6b8ef36904c3ac67c16b7d5170d687b4217fb679290acc",
+      "sha256": "ba760f68634a7fe2cdf0cd6f8afb6295d444972499a273c74969bbf84ee76bab",
       "src": "../figures/complexity_scaling.slide-group-1-robust-aggregate-guide.png"
     },
     {
       "alt": "variational_aggregate by agents: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "a227ece5a81755b44eab7c2001df38d69cc168351c004b652ae8053a36bab37d",
+      "sha256": "a3708e064708bb0dddaa0219fe3368e4bf6d0bc5075433cb38d8a2e7ca29a51e",
       "src": "../figures/complexity_scaling.slide-group-1-variational-aggregate.png"
     },
     {
-      "alt": "variational by agents. Expected exponent: 1. Observed log-log slope: 0.7848.",
+      "alt": "variational by agents. Expected exponent: 1. Observed log-log slope: 0.2561.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "1bd7863d0763e786dacc64fb4c226a8c7f5e5a36146f62dccf7f8b2c1e72f157",
+      "sha256": "d67a3a5c621bf091c6d6031cbe09ba953cdb21b5aff8feb9144205af500fad41",
       "src": "../figures/complexity_scaling.slide-group-1-variational-aggregate-guide.png"
     },
     {
       "alt": "share_round_naive by agents: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "a8525030ddd530209fc1a2bb522576580c3a4334de3eb0d9304c9e00c6829525",
+      "sha256": "9a64d492c1b4c2215c230d0d1ecd703c823b35969fb4ad8f514706c740e7a016",
       "src": "../figures/complexity_scaling.slide-group-2-share-round-naive.png"
     },
     {
-      "alt": "sharing: reference by agents. Expected exponent: 2. Observed log-log slope: 1.641.",
+      "alt": "sharing: reference by agents. Expected exponent: 2. Observed log-log slope: 1.627.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "02a894d4b1ab52486a18744340aafab81513059946347eb91977e36669b3581e",
+      "sha256": "12bc847d46747a18104309985ba738f735cdc5bb515c4de8c5d6dcc9efd19a6e",
       "src": "../figures/complexity_scaling.slide-group-2-share-round-naive-guide.png"
     },
     {
       "alt": "share_round_robust by agents: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "4c7d000083ab15e3b9f110f1e42047ced9efd37acde05a042a3ace4875e22411",
+      "sha256": "8175809b2cd527935554b4e72c9a6cc3f6c728479b8148ec1a61cc2a62258dd2",
       "src": "../figures/complexity_scaling.slide-group-2-share-round-robust.png"
     },
     {
-      "alt": "sharing: robust by agents. Expected exponent: 2. Observed log-log slope: 1.91.",
+      "alt": "sharing: robust by agents. Expected exponent: 2. Observed log-log slope: 1.915.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "47b5bdd2a051b07b81cbc0f0894c1c2117e95529ebdf18d1f14e25aacb9e4cc1",
+      "sha256": "8b54bef1befb91004720b5f14455116923565c9e6a35e9604e5cdbbb7048f64e",
       "src": "../figures/complexity_scaling.slide-group-2-share-round-robust-guide.png"
     },
     {
       "alt": "log_linear_pool by states: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "a5afad1ec903b8b83466d29e5af324f6be673504a95be9457160fc87b121b658",
+      "sha256": "6df2f036bad0a59df0db17891016b1712aa9bd9f51d4a709ab91d1494691da5e",
       "src": "../figures/complexity_scaling.slide-group-3-log-linear-pool.png"
     },
     {
-      "alt": "log pool by states. Expected exponent: 1. Observed log-log slope: 0.9762.",
+      "alt": "log pool by states. Expected exponent: 1. Observed log-log slope: 0.9375.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "640b27c18d087b297b9f3c708f68ec9dbd2ce094048b69a8d9b9fa937c84249c",
+      "sha256": "83098590046e6f05250844f25c03ac0dd80e0350b7b363e17e3670d93baf13a1",
       "src": "../figures/complexity_scaling.slide-group-3-log-linear-pool-guide.png"
     },
     {
       "alt": "robust_aggregate by states: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "c5f79fd48ee9ba60f4dc708c6ce578bbfc3c73c64aacbb926f36e8b99eae8766",
+      "sha256": "6df3c4671764ca26724284ce2a55f0949a42fa74dac265526aa38f4fe7278a7c",
       "src": "../figures/complexity_scaling.slide-group-3-robust-aggregate.png"
     },
     {
-      "alt": "heuristic robust by states. Expected exponent: 1. Observed log-log slope: 0.9599.",
+      "alt": "heuristic robust by states. Expected exponent: 1. Observed log-log slope: 0.9654.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "8106d7c0d1f0fd97959d1f251bfab09ce7e9ab07881d32be6aca2261eeb29301",
+      "sha256": "275ade3b6dff3e3a225be6b355bca3d8728925a0e52eae88ef319ad7093c583d",
       "src": "../figures/complexity_scaling.slide-group-3-robust-aggregate-guide.png"
     },
     {
       "alt": "variational_aggregate by states: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "4d4a00394db0066a23aae5e96d3f5a703f26ca8f6aa44480f93adc9c9e8befcc",
+      "sha256": "9b6e9cbbd862aabc20fe4091803100e308f9135a245417e6283537ad4c6e1a5b",
       "src": "../figures/complexity_scaling.slide-group-3-variational-aggregate.png"
     },
     {
-      "alt": "variational by states. Expected exponent: 1. Observed log-log slope: 0.9605.",
+      "alt": "variational by states. Expected exponent: 1. Observed log-log slope: 0.9455.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "14c2f4e71c01dd1f9e5ed138e1298aa2b3613a2e72a2d5d05748acc317d87ba2",
+      "sha256": "27c5f7de567e7766ee13fc601458ede4721092e42c00a94694bec715b3043199",
       "src": "../figures/complexity_scaling.slide-group-3-variational-aggregate-guide.png"
     },
     {
       "alt": "infer_states by modalities: all measured medians, observed min-max ranges and normalized expected-exponent guide on common group scales.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "9ab917e759fb7a77415133c40ba0b78ec7c9ba9d815cead97acbd2f99b0bc989",
+      "sha256": "5a95d9c67451461c11c540f8738f0c1eb989a1d66dfa9e151e45ae0475956ca0",
       "src": "../figures/complexity_scaling.slide-group-4-infer-states.png"
     },
     {
-      "alt": "state inference by modalities. Expected exponent: 1. Observed log-log slope: 0.7159.",
+      "alt": "state inference by modalities. Expected exponent: 1. Observed log-log slope: 0.7245.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "19d0a9e558d874f69ae1fc63b3de8f1de83a9523ce52ed6b05b87314c4d0feed",
+      "sha256": "404b7ff6494aa2d2edb54e87ca9a89e47567ee4eb4767746c32c44c49104fb7b",
       "src": "../figures/complexity_scaling.slide-group-4-infer-states-guide.png"
     },
     {
       "alt": "Medians over 5 timing repeats; min\u2013max bars are observed ranges, not confidence intervals. Normalized dotted guides are symbolic-order references. Seed 20260728.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "e3de38075813273102b7ae129fdd676a5e6c3abf50f213f87462f9b441ff559f",
+      "sha256": "92f3ae814b01d77c49587624a76badcff62229af8efb185ce97fed3eb1bf8c42",
       "src": "../figures/complexity_scaling.slide-scope.png"
     }
   ],

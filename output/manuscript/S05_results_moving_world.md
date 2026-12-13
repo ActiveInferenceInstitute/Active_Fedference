@@ -87,7 +87,7 @@ colony runs 6 steps over a 4-cell linear
 grid with 2 disjoint-FOV agents. No resampling interval
 applies to this deterministic seeded run. The finite reduced world does not
 establish a general communication benefit, an optimal movement policy, or
-source-protocol replication.](../output/figures/moving_world.png){#fig:moving-world width=80% data-slide-manifest="../output/figures/moving_world.slides.json"}
+source-protocol replication.](../../output/figures/moving_world.png){#fig:moving-world width=80% data-slide-manifest="../output/figures/moving_world.slides.json"}
 
 ### Disjoint field-of-view extension {#sec:results-disjoint-fov}
 
@@ -160,4 +160,4 @@ $p = 0.1046$ for Panel B. The first supports only the
 configured communication contrast; the second records the observed null rather
 than an EFE benefit. The panels do not establish universal communication
 necessity, movement-policy superiority, causal mechanism, or generalization
-beyond the declared worlds and seed schedule.](../output/figures/disjoint_fov_world.png){#fig:disjoint-fov-world width=80% data-slide-manifest="../output/figures/disjoint_fov_world.slides.json"}
+beyond the declared worlds and seed schedule.](../../output/figures/disjoint_fov_world.png){#fig:disjoint-fov-world width=80% data-slide-manifest="../output/figures/disjoint_fov_world.slides.json"}

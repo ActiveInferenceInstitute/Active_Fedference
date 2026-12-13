@@ -177,7 +177,7 @@ FedGVI study at source-comparable scale, and test whether the client-side
 bounded-loss behavior survives capacity, optimization, and posterior-family
 changes.
 
-Finally, move from local transport to multi-machine execution with
+Future work can extend local transport to multi-machine execution with
 explicit threat models, authentication, failure handling, and privacy claims;
 none should be inferred from the current bit-identity result.
 

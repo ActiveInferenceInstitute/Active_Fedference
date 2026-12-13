@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -422,14 +448,14 @@ aria-label="Hierarchical information-gating diagnostic, part 11" id="slide-headi
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="485af3aa8310b6983c8fc2f2846692ef8d68346f7d77ce3a3304c8e27a16b525"
+data-slide-label-source-sha256="3994173ef2b16c7aa23ede384d3a160af75e4beccb973c93583bc3604eb26d7b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1293"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8903509"
+data-slide-figure-intrinsic-width="1294"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.880814"
 alt="Paired Bayesian-surprise values: lower reference-world bar and upper informative-world bar, with the configured threshold." />
 </figure>
 </section>
@@ -443,14 +469,14 @@ aria-label="Hierarchical information-gating diagnostic, part 12" id="slide-headi
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="7d4f1264cf355693bf86c6c548621a1f9997db73026e64cfc2fccef806874056"
+data-slide-label-source-sha256="8ae98f63bd714d2a5f7f37de8e14ef64b0d9e2347c88b06183d43aa297ad9b19"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1131"
-data-slide-figure-intrinsic-height="256"
-data-slide-figure-intrinsic-aspect="4.4179688"
+data-slide-figure-intrinsic-width="1127"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.0685921"
 alt="non-gating world: L0 low_threat. Bayesian surprise 0 nats; source flag: prunable." />
 </figure>
 </section>
@@ -465,14 +491,14 @@ src="../figures/hierarchical_bmr.slide-level-1-informative.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="b917c8bfdfc3aff1c87be8c592bc79613ce114db744f6ed2cc48630f59621fb5"
+data-slide-label-source-sha256="5b9d090408442af0f42c4381f69b657d52185e843d277fcecc0d419f68fcab5a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1147"
-data-slide-figure-intrinsic-height="256"
-data-slide-figure-intrinsic-aspect="4.4804688"
+data-slide-figure-intrinsic-width="1144"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.1299639"
 alt="informative world: L0 low_threat. Bayesian surprise 0.3277 nats; source flag: kept." />
 </figure>
 </section>
@@ -486,14 +512,14 @@ aria-label="Hierarchical information-gating diagnostic, part 14" id="slide-headi
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="ccaf3c2724112f1458d239429813151159433cad3d43e4e0601a579f0ec7a45d"
+data-slide-label-source-sha256="b87ed23d91f059097814ae0562d5de21a882ba0df883dcd2fb37bb5a1835ba5f"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1293"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8903509"
+data-slide-figure-intrinsic-width="1294"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.880814"
 alt="Paired Bayesian-surprise values: lower reference-world bar and upper informative-world bar, with the configured threshold." />
 </figure>
 </section>
@@ -507,14 +533,14 @@ aria-label="Hierarchical information-gating diagnostic, part 15" id="slide-headi
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="2a78b82bbf409a3fe486749bb9556398099793e54cfcd9bfa2e493e127ea3864"
+data-slide-label-source-sha256="d40503b279104be748c6db94fd1d12595492f9cda63df2c8be51200c0efac6fc"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1272"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.007874"
+data-slide-figure-intrinsic-width="1268"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.5776173"
 alt="non-gating world: L1 quiet. Bayesian surprise 0.5796 nats; source flag: kept." />
 </figure>
 </section>
@@ -529,14 +555,14 @@ src="../figures/hierarchical_bmr.slide-level-2-informative.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1449eeab330ab6aa794972d598b83c094d5b34f62b35398194138981453b0f67"
+data-slide-label-source-sha256="458f879c896d27caae9766269e0fdb69fb6ae10f88ee573e743e2c8eea8ab354"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1281"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.0433071"
+data-slide-figure-intrinsic-width="1277"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.6101083"
 alt="informative world: L1 quiet. Bayesian surprise 0.138 nats; source flag: kept." />
 </figure>
 </section>
@@ -550,14 +576,14 @@ aria-label="Hierarchical information-gating diagnostic, part 17" id="slide-headi
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="64b50428a4ada1eed1f9cd621655d187ad45c6f97897f1f23f3207eb818aef49"
+data-slide-label-source-sha256="63c7a00df2f7456e9e8d3c4538b54ca0a3800fe4f6318a71fdbd28917908b372"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1238"
-data-slide-figure-intrinsic-height="334"
-data-slide-figure-intrinsic-aspect="3.7065868"
+data-slide-figure-intrinsic-width="1234"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4565826"
 alt="Declared surprise threshold: 0.001 nats. prunable iff bayesian_surprise &lt; surprise_tol; recommend the deepest prunable non-leaf level" />
 </figure>
 </section>
@@ -571,14 +597,14 @@ aria-label="Hierarchical information-gating diagnostic, part 18" id="slide-headi
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="665ac4a7a7a752e3f6de7cf775c54f047788f49ac9338c91191f377a120d8d3f"
+data-slide-label-source-sha256="c7197e4fc8113273ac1179f88fcd30b0a16bb44f81aa101f82a277baf3c59ae6"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1157"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.8497537"
+data-slide-figure-intrinsic-width="1153"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.6324201"
 alt="Lower bar: non-gating configured world. Upper hatched bar: informative configured world. All levels share the same surprise scale." />
 </figure>
 </section>
@@ -592,14 +618,14 @@ aria-label="Hierarchical information-gating diagnostic, part 19" id="slide-headi
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f2d405559dfcf2d873171b996c503962d2c515e87ffc2ec697f0b1091b29cb23"
+data-slide-label-source-sha256="e38b5c915292e34ec7e521e55a312abd7bac017d56fc157cbb67ba4a03cf6fba"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1274"
-data-slide-figure-intrinsic-height="408"
-data-slide-figure-intrinsic-aspect="3.122549"
+data-slide-figure-intrinsic-width="1270"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.8995434"
 alt="Bayesian surprise KL(posterior || empirical prior). This configured information-gating diagnostic has no stochastic interval and is distinct from exact BMR evidence gain." />
 </figure>
 </section>

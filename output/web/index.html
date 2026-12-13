@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Recovery-Tested Generalized-Variational Framework for Categorical Contamination-Aware Consensus" />
@@ -37,27 +37,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -165,6 +144,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -265,6 +250,26 @@
     }
     div.csl-indent {
       margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -3881,7 +3886,7 @@ sweep (Study 4).</p>
 <p>The shared configuration (seed budget, colony size, contamination
 rates, divergences, trial counts, and the statistics settings) is read
 from <code>experiment:</code> in <a
-href="https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/manuscript/config.yaml">manuscript
+href="https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/docs/manuscript/config.yaml">manuscript
 rendering configuration</a>; the remaining per-study parameters are
 tested code defaults in <code>src/fedference/experiments/</code>.</p>
 <p>No value is hard-coded in the manuscript, and each token below
@@ -4507,13 +4512,13 @@ with median time plotted and the observed repeat range shown as a
 min–max bar.</p>
 <p>The fixed input seed is <span class="math inline">\(20260728\)</span>
 on the <span class="math inline">\(arm64\)</span> machine using Python
-<span class="math inline">\(3.14.9\)</span> and NumPy <span
-class="math inline">\(2.4.2\)</span>.</p>
+<span class="math inline">\(3.12.15\)</span> and NumPy <span
+class="math inline">\(2.4.6\)</span>.</p>
 <p>The measured log–log slopes are descriptive checks of the expected
-orders, not performance guarantees: agent-axis slopes are 0.94
-(log-linear), 0.90 (iterative robust), 0.78 (variational), 1.64 (naive
+orders, not performance guarantees: agent-axis slopes are 0.95
+(log-linear), 0.94 (iterative robust), 0.26 (variational), 1.63 (naive
 self-excluding sharing), and 1.91 (robust self-excluding sharing);
-state-axis slopes are 0.98, 0.96, and 0.96; the modality-axis inference
+state-axis slopes are 0.94, 0.97, and 0.95; the modality-axis inference
 slope is 0.72.</p>
 <p>The slope fit is a timing diagnostic on this machine, not an
 inferential test and not evidence that the same constants hold under
@@ -4546,8 +4551,8 @@ timing spans around the median, not confidence intervals. Dark dotted
 lines are normalized <span class="math inline">\(\Theta\)</span>-order
 guides derived from implementation accounting, not fitted results. The
 fixed seeded benchmark ran on <span class="math inline">\(arm64\)</span>
-with Python <span class="math inline">\(3.14.9\)</span>, NumPy <span
-class="math inline">\(2.4.2\)</span>, seed <span
+with Python <span class="math inline">\(3.12.15\)</span>, NumPy <span
+class="math inline">\(2.4.6\)</span>, seed <span
 class="math inline">\(20260728\)</span>, and <span
 class="math inline">\(5\)</span> measured repeat(s) after <span
 class="math inline">\(1\)</span> warmup(s); timing repeats within each
@@ -5109,7 +5114,7 @@ href="#sec:results-robustness">10.5</a> and sec. <a
 href="#sec:results-baseline">10.6</a> rest on the per-agent axis without
 leaning on the heuristic.</p>
 <p>283 of 287 acceptance criteria are verified. The pure-NumPy/SciPy
-core carries project test coverage of 92.47% (gate <span
+core carries project test coverage of 92.41% (gate <span
 class="math inline">\(\ge 90\%\)</span>), with every stochastic step
 threaded through a single seeded <code>np.random.default_rng(0)</code>.
 sec. <a href="#sec:reproducibility">13</a> records the full environment
@@ -6210,8 +6215,8 @@ behavior at robustness 1.50.</p>
 <p>First, the descent. On a contaminated colony the free energy falls
 monotonically from 3.2458 to 2.3780 (a drop of 0.8678 over 11
 block-coordinate iterations, converged: Yes), with a largest single-step
-<em>increase</em> of 8.88e-16 — machine zero, the numerical witness of
-the descent theorem (sec. <a href="#sec:supp-theorem">15.3</a>).</p>
+<em>increase</em> of 0 — machine zero, the numerical witness of the
+descent theorem (sec. <a href="#sec:supp-theorem">15.3</a>).</p>
 <figure id="fig:aggregation-descent">
 <a class="figure-full-size-link" href="../figures/aggregation_descent.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, Variational free energy F(q, a) as a function of block-coordinate descent iteration."><img src="../figures/aggregation_descent.png" style="width:80.0%"
 data-slide-manifest="../figures/aggregation_descent.slides.json"
@@ -6232,8 +6237,8 @@ of the largest observed descent step, and a dark dotted horizontal rule
 marks the final stationary level; these shapes and line patterns
 duplicate color. The curve is monotone non-increasing across all
 recorded iterations (largest single-step increase: <span
-class="math inline">\(8.88 \times 10^{-16}\)</span> nats, at machine
-precision), and the implementation reports converged status Yes at <span
+class="math inline">\(0\)</span> nats, at machine precision), and the
+implementation reports converged status Yes at <span
 class="math inline">\(F=2.3780\)</span> nats. Iterations are ordered
 states of one deterministic run, not independent replicates, so no
 resampling interval applies. This trace verifies descent only for the
@@ -6396,11 +6401,11 @@ units. Clients use the density-power <span
 class="math inline">\(\beta\)</span>-loss at <span
 class="math inline">\(\beta = 0.5\)</span> for 200 Adam steps, and
 per-test-point predictions are fused with <code>robust_aggregate</code>
-at <code>robustness = 0.5</code> under PyTorch 2.12.1.</p>
+at <code>robustness = 0.5</code> under PyTorch 2.15.0.</p>
 <p>The executed consensus is a valid probability simplex, with maximum
 unit-mass deviation 2.22e-16, and repeated seeded runs are bit-identical
 (Yes). At contamination 0.40, held-out consensus accuracy is 0.558 for
-the <span class="math inline">\(\beta\to 0\)</span> client and 0.545 for
+the <span class="math inline">\(\beta\to 0\)</span> client and 0.548 for
 the <span class="math inline">\(\beta=0.5\)</span> client.</p>
 <p>This single-seed endpoint demonstrates API transfer and deterministic
 execution, not posterior-uncertainty inference, model-class
@@ -7566,9 +7571,9 @@ data-generating mechanism.</p>
 posterior-parameterized FedGVI study at source-comparable scale, and
 test whether the client-side bounded-loss behavior survives capacity,
 optimization, and posterior-family changes.</p>
-<p>Finally, move from local transport to multi-machine execution with
-explicit threat models, authentication, failure handling, and privacy
-claims; none should be inferred from the current bit-identity
+<p>Future work can extend local transport to multi-machine execution
+with explicit threat models, authentication, failure handling, and
+privacy claims; none should be inferred from the current bit-identity
 result.</p>
 <h2 data-number="12.6" id="sec:conclusion-position"><span
 class="header-section-number">12.6</span> Final position</h2>
@@ -7688,10 +7693,6 @@ configuration from which this manuscript was rendered.</p>
 hydrated manuscript. The build epoch is derived from
 <code>SOURCE_DATE_EPOCH</code>; an unreleased build records an explicit
 omitted sentinel rather than wall-clock time.</caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
 <thead>
 <tr>
 <th>Field</th>
@@ -7705,7 +7706,7 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>NumPy</td>
-<td>2.4.2</td>
+<td>2.4.6</td>
 </tr>
 <tr>
 <td>SciPy</td>
@@ -7713,7 +7714,7 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>PyTorch (MLP complement)</td>
-<td>2.12.1</td>
+<td>2.15.0</td>
 </tr>
 <tr>
 <td>Platform</td>
@@ -7721,11 +7722,11 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>Config hash (SHA-256, first 16)</td>
-<td>edc5644854c9e524</td>
+<td>b6f30ddce65c6a18</td>
 </tr>
 <tr>
 <td>Reproducible build epoch (UTC)</td>
-<td>omitted (unreleased reproducible build)</td>
+<td>2026-12-13T00:33:04Z</td>
 </tr>
 </tbody>
 </table></div>
@@ -7763,11 +7764,11 @@ extraction alone are insufficient.</p>
 class="header-section-number">13.5</span> Test and coverage evidence for
 the claim surface</h2>
 <p><strong>Acceptance criteria.</strong> 287 total, 283 passing.</p>
-<p><strong>Project test suite.</strong> 3998 collected cases; the bound
+<p><strong>Project test suite.</strong> 4156 collected cases; the bound
 successful receipt records zero failed cases. The project no-mocks
 policy remains a separately executable source contract.</p>
 <p><strong>Combined line and branch coverage on
-<code>src/</code>.</strong> 92.47%, achieved by the bound full gate with
+<code>src/</code>.</strong> 92.41%, achieved by the bound full gate with
 branch measurement enabled. The shared coverage threshold is <span
 class="math inline">\(\ge 90\%\)</span> on this combined measure.</p>
 <p>To regenerate this evidence from a clean checkout, run the project
@@ -8239,8 +8240,8 @@ The descent falls from <span class="math inline">\(F = 3.2458\)</span>
 to <span class="math inline">\(F = 2.3780\)</span> (a monotone drop of
 <span class="math inline">\(0.8678\)</span> over 11 iterations,
 converged: Yes); the largest single-step <em>increase</em> is <span
-class="math inline">\(8.88 \times 10^{-16}\)</span>, machine zero — the
-monotonicity of the theorem, witnessed numerically and drawn in fig. <a
+class="math inline">\(0\)</span>, machine zero — the monotonicity of the
+theorem, witnessed numerically and drawn in fig. <a
 href="#fig:aggregation-descent">19</a>.</p>
 <p>For the effective-weight diagnostic, one agent is drifted from
 healthy toward a confident-wrong delta and its normalized influence is
@@ -10485,7 +10486,7 @@ robustness.</figcaption>
 <h1 data-number="19" id="sec:references"><span
 class="header-section-number">19</span> References</h1>
 <p>The bibliography lives in <a
-href="https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/manuscript/references.bib">project
+href="https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/docs/manuscript/references.bib">project
 bibliography source</a> and is read by Pandoc during rendering. The
 combined PDF path invokes <code>--natbib</code>, so citation markers
 become LaTeX citation commands resolved against the bib file. HTML,

@@ -8,7 +8,7 @@ the contaminated-sentinel robustness sweep (Study 4).
 The shared configuration (seed budget, colony size,
 contamination rates, divergences, trial counts, and the statistics settings) is
 read from `experiment:` in
-[manuscript rendering configuration](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/manuscript/config.yaml);
+[manuscript rendering configuration](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/docs/manuscript/config.yaml);
 the remaining per-study parameters are tested code defaults in
 `src/fedference/experiments/`.
 

@@ -50,7 +50,7 @@ available, source equivalence. Requiring nominal solver health adds a numerical
 gate. None of those levels establishes calibration, domain suitability,
 scientific validity, decision correctness, or acceptance.
 
-![The labeled application path separates fail-closed request and destination checks from retained non-nominal results. Source relation: source-owned labeled-aggregation, solver-health, artifact, and receipt contracts; status: deterministic implementation map, not an experiment. Panel A follows labeled JSON or Python input through strict schema and one-dimensional shape validation, canonical semantic hashing, a destination-and-required-provenance safety gate, and one delegation to the shared aggregation result. Its two dashed rejection branches distinguish an invalid request from an unsafe destination or unavailable required provenance; both exit 2 before directory creation. Panel B classifies convergence and fallback state, then gives the exact two-by-two `solver_status` key: `nominal`, `converged_with_fallback`, `not_converged`, and `not_converged_with_fallback`. Panel C carries the canonical request and rich result into `request.json` and `result.json`, binds both into `receipt.json`, and enters verification. Solid arrows encode data dependency; the dotted sequence records atomic write order; dashed paths mark rejection or a retained warning. The x-axis is left-to-right execution within rows; rows order panels and verification levels. The estimand is validation, artifact, and solver state; the unit is one categorical software state per invocation. No sampling uncertainty or independent replication unit applies. Exit 1 retains non-nominal artifacts, and a mismatch reports its exact finding. Receipt integrity, source equivalence, and nominal health do not establish calibration, domain suitability, scientific validity, downstream decision correctness, or acceptance.](../output/figures/application_integrity_flow.png){#fig:application-integrity-flow data-slide-manifest="../output/figures/application_integrity_flow.slides.json" width=95%}
+![The labeled application path separates fail-closed request and destination checks from retained non-nominal results. Source relation: source-owned labeled-aggregation, solver-health, artifact, and receipt contracts; status: deterministic implementation map, not an experiment. Panel A follows labeled JSON or Python input through strict schema and one-dimensional shape validation, canonical semantic hashing, a destination-and-required-provenance safety gate, and one delegation to the shared aggregation result. Its two dashed rejection branches distinguish an invalid request from an unsafe destination or unavailable required provenance; both exit 2 before directory creation. Panel B classifies convergence and fallback state, then gives the exact two-by-two `solver_status` key: `nominal`, `converged_with_fallback`, `not_converged`, and `not_converged_with_fallback`. Panel C carries the canonical request and rich result into `request.json` and `result.json`, binds both into `receipt.json`, and enters verification. Solid arrows encode data dependency; the dotted sequence records atomic write order; dashed paths mark rejection or a retained warning. The x-axis is left-to-right execution within rows; rows order panels and verification levels. The estimand is validation, artifact, and solver state; the unit is one categorical software state per invocation. No sampling uncertainty or independent replication unit applies. Exit 1 retains non-nominal artifacts, and a mismatch reports its exact finding. Receipt integrity, source equivalence, and nominal health do not establish calibration, domain suitability, scientific validity, downstream decision correctness, or acceptance.](../../output/figures/application_integrity_flow.png){#fig:application-integrity-flow data-slide-manifest="../output/figures/application_integrity_flow.slides.json" width=95%}
 
 ## Environment fingerprint for the reported run {#sec:repro-environment}
 
@@ -69,12 +69,12 @@ rendered.
 | Field | Value |
 |---|---|
 | Python | 3.12.15 |
-| NumPy | 2.4.2 |
+| NumPy | 2.4.6 |
 | SciPy | 1.18.0 |
-| PyTorch (MLP complement) | 2.12.1 |
+| PyTorch (MLP complement) | 2.15.0 |
 | Platform | Darwin arm64 |
-| Config hash (SHA-256, first 16) | edc5644854c9e524 |
-| Reproducible build epoch (UTC) | omitted (unreleased reproducible build) |
+| Config hash (SHA-256, first 16) | b6f30ddce65c6a18 |
+| Reproducible build epoch (UTC) | 2026-12-13T00:33:04Z |
 
 : Software and configuration fingerprint for the hydrated manuscript. The build epoch is derived from `SOURCE_DATE_EPOCH`; an unreleased build records an explicit omitted sentinel rather than wall-clock time. {#tbl:repro_env}
 
@@ -116,11 +116,11 @@ insufficient.
 
 **Acceptance criteria.** 287 total, 283 passing.
 
-**Project test suite.** 3998 collected cases; the bound successful
+**Project test suite.** 4156 collected cases; the bound successful
 receipt records zero failed cases. The project no-mocks policy remains a
 separately executable source contract.
 
-**Combined line and branch coverage on `src/`.** 92.47%,
+**Combined line and branch coverage on `src/`.** 92.41%,
 achieved by the bound full gate with branch measurement enabled. The shared
 coverage threshold is $\ge 90\%$ on this combined measure.
 

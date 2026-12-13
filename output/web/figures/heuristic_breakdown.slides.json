@@ -3,91 +3,91 @@
     {
       "alt": "Complete numerical influence paths for the reference and heuristic with the equal-weight reference.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "1fc328e8969043c3eaaa6412f271af5cd694e40d69eb8bfc112118ef1efb9768",
+      "sha256": "0ba360120d7c43baa3eaa19a1e01add7a8cd63eaae8b9f23889388a2d2da9e3d",
       "src": "../figures/heuristic_breakdown.slide-influence.png"
     },
     {
       "alt": "Endpoint weight drop: reference minus heuristic = 0.1435. Empirical at these settings, not a guarantee.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "dea27478d20e748f6ad53cf2661a1817bf2e8688d37cf048a6311a8076b56367",
+      "sha256": "cf86ec324dc4a7980ab6e940f09bcc66cc81cbff4725b8c0bce9c639f7343bf4",
       "src": "../figures/heuristic_breakdown.slide-influence-drop.png"
     },
     {
       "alt": "Heuristic: observed finite-search argmax capture at k=2 adversaries.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "4fe6cdd88a0375b9ea6d11cba8bc8bf17efbbaffbbdbc05e8caf1bcb4708b702",
+      "sha256": "9eba010e471a5fb95fcaf72e87f4498005dc297425c1f57a66bb1dfa9ac99453",
       "src": "../figures/heuristic_breakdown.slide-heuristic.png"
     },
     {
       "alt": "Heuristic: argmax captured at k=2.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "51e48a9aedd55bd060f00ee54d1a74e6fea0521b35570c71c6d4e9b9564bb98e",
+      "sha256": "aa6df613d34745be5c3bb8725e8a11abb17a8827fa6f466b56ce9c2bf0a43788",
       "src": "../figures/heuristic_breakdown.slide-heuristic-capture.png"
     },
     {
       "alt": "Variational: observed finite-search argmax capture at k=4 adversaries.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "b45de17a3c40037bd25d56ff8ca1f88e07379f29140e73f516c22b9a982021a0",
+      "sha256": "4368ca790d30950d9aac659dff3cdac7ddbacfad1cc6cf8e1e4ea2cd51af01f9",
       "src": "../figures/heuristic_breakdown.slide-variational.png"
     },
     {
       "alt": "Variational: argmax captured at k=4.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "55fa6037d0e5d082048353ec2becf9de5766248ccc619df5751ad8b36398b5f7",
+      "sha256": "5a8b59f51843d0253f418572c2078f3dfe4bc4f117178f040dfafe1100624005",
       "src": "../figures/heuristic_breakdown.slide-variational-capture.png"
     },
     {
       "alt": "confident_wrong: 16/16 declared rows have finite heuristic capture (100%).",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "57cb42f9af6278a89617bcecbb243c8dca5ebc9a43c4e04f461bbaf66f4e9dc1",
+      "sha256": "d97d141a6fbd6290003dd4e0ddd172380053f48bad6f96bd0992beb3d63aee53",
       "src": "../figures/heuristic_breakdown.slide-attack-1.png"
     },
     {
       "alt": "confident wrong: 16/16 rows with finite capture = 100%.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "74216d2b675ef1659cec80d1adfc2373ac2408280da731324ee861cc785b5152",
+      "sha256": "15c1097ba8cb273989b247aa892639f53082b734b28b271e74a37d787aa8e59c",
       "src": "../figures/heuristic_breakdown.slide-attack-1-count.png"
     },
     {
       "alt": "label_noise: 0/16 declared rows have finite heuristic capture (0%).",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "6f766310e9f2168586ad28ed99747daf7058addd487e29364841cb206843d1fb",
+      "sha256": "d98b4309e6cc506e18156caa0d454f8381617598132398f80433610af5b41375",
       "src": "../figures/heuristic_breakdown.slide-attack-2.png"
     },
     {
       "alt": "label noise: 0/16 rows with finite capture = 0%.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "a881e459597c23048d142891f51f8e405f62b00d0dcea995c5eb342380a9026e",
+      "sha256": "7cd39f31e2ea600c4422defea613b3ade860ace9e017411c67d8dcc61bdde8fb",
       "src": "../figures/heuristic_breakdown.slide-attack-2-count.png"
     },
     {
       "alt": "uniform: 0/16 declared rows have finite heuristic capture (0%).",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "bdb7b5a26bb5a70ec76c82718fe379f4d3f65ca36c4dce9365e189634bb47cc2",
+      "sha256": "49f229676f7416cb54f80a0bc46b69585c5d130d51c435913fcf1ef01b0686e8",
       "src": "../figures/heuristic_breakdown.slide-attack-3.png"
     },
     {
       "alt": "uniform: 0/16 rows with finite capture = 0%.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "b3448369a3f859d2cbc549ca2304a8d9c2d4ec5988304659121591ce0b73e19c",
+      "sha256": "b809ff6fa59d900f448053b6115771e1707958cc6687ae28011c6e5c0b1450fd",
       "src": "../figures/heuristic_breakdown.slide-attack-3-count.png"
     },
     {
       "alt": "permutation: 16/16 declared rows have finite heuristic capture (100%).",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "2d30d3384ee2927101eeafed3d8259a1468a2a171b30c6c662831283b2a3b21b",
+      "sha256": "f2890b22b05ef888bc75acc76e5524dbc9128c59cdbe4e1b705a298d9e868c05",
       "src": "../figures/heuristic_breakdown.slide-attack-4.png"
     },
     {
       "alt": "permutation: 16/16 rows with finite capture = 100%.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "19e1b770d4d8849a0ad25faded2b17b909b7182a660a3bb3d52cf95f13b59292",
+      "sha256": "a8aaa0880599ae43d6f3740eb2688515f8c3cf51e6ac7f98852a2be735c0025f",
       "src": "../figures/heuristic_breakdown.slide-attack-4-count.png"
     },
     {
       "alt": "Finite-search capture and grid frequencies describe the declared settings. They are not global breakdown probabilities or universal robustness guarantees.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "c063ea4adebdb9911cb3874d49e4bae1d353faecfadd3e033e4fb10f04238c4c",
+      "sha256": "7e5c677ac4237baec363e8e07c7ad21d7909de7d9cd608b1da44cf13526bb95e",
       "src": "../figures/heuristic_breakdown.slide-scope.png"
     }
   ],

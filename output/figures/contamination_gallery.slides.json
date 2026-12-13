@@ -3,79 +3,79 @@
     {
       "alt": "byzantine: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "45c842132584803449a4a5374f9ef3008935168677e752f8df8a81a9fdc7e0e9",
+      "sha256": "c8e750c5e5d3a1414f9af986f7fae2424d6ac2fc34bdad3106707a2cb61aea4f",
       "src": "../figures/contamination_gallery.slide-mechanism-1.png"
     },
     {
       "alt": "byzantine: selected preset beta; descriptive win fraction 0.62; below bar.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "3c88f7a9a874902f7a1fcfbe390629e69278695b55d7e966994b4f7be1ee1d27",
+      "sha256": "ad7f0ec21a991c90ddd035e67d28cd23c13fd1533204d80a6c2c701381171beb",
       "src": "../figures/contamination_gallery.slide-mechanism-1-selection.png"
     },
     {
       "alt": "confident_wrong: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "a21d414f290b6751007b2746c698024dcecbdabc90c0d525677f493a70d8564e",
+      "sha256": "71f3f7a76c3ccdef663cef0b5bc3524f4324fad791b730a4a42f3dde0a209cee",
       "src": "../figures/contamination_gallery.slide-mechanism-2.png"
     },
     {
       "alt": "confident wrong: selected preset AR; descriptive win fraction 1.00; flagged.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "bc4435b47d695a3efaa27c7e35845d35fe989265cd4262487d3084957fcc2897",
+      "sha256": "57c4d19682e5b0d55f4ad064c35ce1704f0b3e95cb03959ec977b151371497fe",
       "src": "../figures/contamination_gallery.slide-mechanism-2-selection.png"
     },
     {
       "alt": "drift: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "9c1d81018fda5da2f02e59b9aae38e375fa396a3b253fa227d75f2e58058f0af",
+      "sha256": "4e05738aa3c1b722e8f478a30bced787bc783c7efcee8d6dbedd835fee94404c",
       "src": "../figures/contamination_gallery.slide-mechanism-3.png"
     },
     {
       "alt": "drift: selected preset AR; descriptive win fraction 1.00; flagged.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "55d3c9eb06580261f158c27d5b08b29d449639308107d7fab81a18ae35b2b0a9",
+      "sha256": "3efa4732c222a8bda055db7d6bd4c952ff814eb4092896b4a0cb1c29e29b3eee",
       "src": "../figures/contamination_gallery.slide-mechanism-3-selection.png"
     },
     {
       "alt": "label_noise: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "2c6aeb838a9733b9ce10c0e12039712156d97dc67c14dcfd042605615cb99110",
+      "sha256": "94555255f3f79d7d19a5c4f57a62af8910cef3d0bf1541b9588271a80d68a663",
       "src": "../figures/contamination_gallery.slide-mechanism-4.png"
     },
     {
       "alt": "label noise: selected preset AR; descriptive win fraction 0.00; below bar.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "3f607b33c0421a2d80c79c2cb3bdc7d9a24c7796d399c12f58540b6a74c6ada0",
+      "sha256": "3607ef0be11a000617b2ba332962c8850a48808f819872b530ec814d76a44ad5",
       "src": "../figures/contamination_gallery.slide-mechanism-4-selection.png"
     },
     {
       "alt": "uniform: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "73f9e937ac3b7c93f2b75a3075a0051ec318bc5aca26539b22e4e4f858c5ab74",
+      "sha256": "dd3334930045ef9738b320ccc5e4aa1ad847e5f83a5166d561ab154b359bd175",
       "src": "../figures/contamination_gallery.slide-mechanism-5.png"
     },
     {
       "alt": "uniform: selected preset AR; descriptive win fraction 0.00; below bar.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "0e7bab7b72253937d615de3d4f7a9a22e87a750c20b2bf36b49c79a6784f2728",
+      "sha256": "9c7ec06eb410bba6f7dcedea13db2b9a863158e44baec7c0638e2c722cce8957",
       "src": "../figures/contamination_gallery.slide-mechanism-5-selection.png"
     },
     {
       "alt": "Open reference bars retain their hatch. Selected presets use full fill when flagged and pale dotted fill below the display bar. Color is not the sole flag encoding.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "42d579e6dc5ef843bc930ea45f4cd948a54d34f533a8efb328882cec9c06dc50",
+      "sha256": "3fee646d1d10c8c7c98f2ca9f00affc6a666ab82f06e03176fc2426a11ae946d",
       "src": "../figures/contamination_gallery.slide-key.png"
     },
     {
       "alt": "Each bar has its own 95% seed-bootstrap interval.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "7eee8e928d01a5b4ee48ca235e5e45927b6e61ac48c59a773ae400e6eb025842",
+      "sha256": "c28f4fc61992f967cfe58499644913294b15739ecac769037cdce17c6dde652e",
       "src": "../figures/contamination_gallery.slide-uncertainty.png"
     },
     {
       "alt": "Display flags: 2/5. Win fractions are descriptive, not p-values. Selected presets do not define fixed-preset confirmatory contrasts.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "f25eafd825089950b7eb414aae7bc426df82efb0dac1ace1e05d7fa5017fb0dd",
+      "sha256": "3de02712ab0afd3837f493ce325934a1a587a000679ad76d0c0d12fa63b088a1",
       "src": "../figures/contamination_gallery.slide-scope.png"
     }
   ],
