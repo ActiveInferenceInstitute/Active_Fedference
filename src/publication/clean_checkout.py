@@ -448,7 +448,8 @@ def inspect_clean_checkout(
     except ValueError as exc:
         findings.append(str(exc))
     else:
-        if expected_pdf is not None:
+        # The immutable release assets are checked against the sealed ledger below.
+        if expected_pdf is not None and expected_pdf not in IMMUTABLE_RELEASE_PDFS:
             expected_path = root / expected_pdf
             if expected_pdf not in tracked_paths:
                 findings.append(f"configured manuscript PDF is not tracked: {expected_pdf}")
