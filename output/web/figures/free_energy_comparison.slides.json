@@ -3,55 +3,55 @@
     {
       "alt": "Every seed connects its isolated and communicating colony mean; dark line with open diamonds marks condition means.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "1c941580467c8a07d845a31e35efe4ea38e37dc75760db24ef396dc38b339781",
+      "sha256": "5a25d92c401efdbdc800e73a0d78769f97699234d2088d8a8548e1443c4df40a",
       "src": "../figures/free_energy_comparison.slide-paired-seeds.png"
     },
     {
       "alt": "All paired seed differences with jitter and descriptive violin, zero reference, and paired mean with the available report interval.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "cdd9e9c97c1790197e7f96d4d727149b82f54cbf6495ebcde5795fec576f207b",
+      "sha256": "bff628b0426a2c5d002cba8e29736afb3b71d31732011ba1510260cdc7cc8039",
       "src": "../figures/free_energy_comparison.slide-seed-differences.png"
     },
     {
       "alt": "\u0394F = isolated minus communicating. Positive values indicate lower F with communication in this reduced categorical protocol.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "d84b76a4f00bdb1835381b8ffb7f17c0fc1b840cb286b35972e66597e24907c4",
+      "sha256": "c1b62fc19a9d5f8c8f36117f18d0a81cb5f58dbc29c2ee6df4c40ac7c31b5ca2",
       "src": "../figures/free_energy_comparison.slide-direction.png"
     },
     {
       "alt": "Filled circles: isolated. Open diamonds: sharing. Fine lines preserve pairing. Dark line / open diamonds: condition means.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "8b80c36d86282bba9aa34ac2bdf2995fb071f63ca39ba968deb8582c36baa64d",
+      "sha256": "4cb5f5c3c7c28c3164d5d12b9fdf63ca34f190f93dd62c6d8db91db40f1845e1",
       "src": "../figures/free_energy_comparison.slide-pair-key.png"
     },
     {
       "alt": "One open diamond per seed; vertical jitter carries no outcome meaning. Violin is descriptive. Dark dotted rule marks zero contrast.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "2ba1fd55db9fcfb5436a8e84cc2df355ad9a685c817d33b8096fbc8c89d93799",
+      "sha256": "91f55e2ffd196617b64a253a27f0bde56265fdb0f649241e0ea3b20572bc4f5c",
       "src": "../figures/free_energy_comparison.slide-difference-key.png"
     },
     {
       "alt": "Paired mean \u0394F: +3.311 nats. Independent unit: configured seed; n = 480.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "4208c919f4ac265e85571aec4602b12d2875b39b3e53909446b44979cf0309cf",
+      "sha256": "829773b73d30c61ce3d0b814851936deceadb189e8a021e8e1009e72e084dcb2",
       "src": "../figures/free_energy_comparison.slide-mean.png"
     },
     {
       "alt": "Report-owned 95% interval: [3.186, 3.433] nats.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "e5d1318662d6fcefa50dae117ce1ccd206ab9818b6c6592a8f81e729e065ff2a",
+      "sha256": "80f99dc9d96dde25e97b20377a9ca79f3d21b3aa110de95779d15ac5ef7961fd",
       "src": "../figures/free_energy_comparison.slide-interval.png"
     },
     {
       "alt": "Analysis unit: configured seed with within-seed paired conditions. Agents and ordered steps remain nested within seed.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "1ec6d08522aecfe08ae4723345e4a935b583ec94648cfe3e2cf418197a91d4b9",
+      "sha256": "795a38d5f4769d720874b6d556a65778a6eee5a4a569172bdb7dee8a6d57870b",
       "src": "../figures/free_energy_comparison.slide-unit.png"
     },
     {
       "alt": "Reduced-protocol comparison. It does not establish a general communication benefit or reconstruct the complete source protocol.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "3420ab00dfba1fc11b4ddc18018e8698589c1d467d3bb79df7e9884210a82725",
+      "sha256": "ce55000907bea1b66de5667914253eb6986faf3b36d1d46464c133c83dba6832",
       "src": "../figures/free_energy_comparison.slide-scope.png"
     }
   ],

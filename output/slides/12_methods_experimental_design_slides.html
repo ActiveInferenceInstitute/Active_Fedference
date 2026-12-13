@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -343,7 +369,7 @@ design (part 3)</h2>
 <p>The shared configuration (seed budget, colony size, contamination
 rates, divergences, trial counts, and the statistics settings) is read
 from <code>experiment:</code> in <a
-href="https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/manuscript/config.yaml">manuscript
+href="https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/docs/manuscript/config.yaml">manuscript
 rendering configuration</a>; the remaining per-study parameters are
 tested code defaults in <code>src/fedference/experiments/</code>.</p>
 </section>

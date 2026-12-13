@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -334,14 +360,14 @@ must reach real execution</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="020ac50fdce9398e9e5c7ce75f87ef8103e551953ceea101723a144459c108fd"
+data-slide-label-source-sha256="6b10196162fa6c5bf2327cb4755ec56b30622860d9479815a2ff0a2e62867a04"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1248"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.7818182"
+data-slide-figure-intrinsic-width="1242"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4789916"
 alt="A GNN model document is admitted
 through a pinned parser, or the
 packaged sentinel uses its
@@ -358,14 +384,14 @@ must reach… (part 2)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="3f366d0048781b101a1d787926c7c1bdd8f809c5409cf00817da0cd094481084"
+data-slide-label-source-sha256="a9c8f86b8ca8e6141c3c44752520513e4a33775cd7c05bf4ba4e9233854d7199"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1274"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="7.1977401"
+data-slide-figure-intrinsic-width="1269"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.4744898"
 alt="dimensions, axis order, support, and
 model matrices before consumption." />
 </figure>
@@ -380,14 +406,14 @@ must reach… (part 3)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="bffef166857319986d8305750aec862cc03bd06745c8f99243055f10ea53fa44"
+data-slide-label-source-sha256="6f402a5a2ac2de0f901877adcf6314f94c75de16ac06b48e3893ad6bb1d7bc4c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1047"
-data-slide-figure-intrinsic-height="334"
-data-slide-figure-intrinsic-aspect="3.1347305"
+data-slide-figure-intrinsic-width="1043"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="2.9215686"
 alt="Native execution consumes
 GNN-derived A, B, C, D values
 through native_world and
@@ -404,14 +430,14 @@ must reach… (part 4)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="e6e927a9212a35109a9773472fd52c01ada3d2da9368d8d271c6302bc774a1fb"
+data-slide-label-source-sha256="9c436d9f7747043668c85d9735aeae53b2bfca6b190bf4c80a789e80f8deb702"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1368"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="7.7288136"
+data-slide-figure-intrinsic-width="1362"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.9489796"
 alt="exchange example compares extracted
 matrices against the native model." />
 </figure>
@@ -426,14 +452,14 @@ must reach… (part 5)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1ce1eeccb0535255b88433b87fdb4345a5798193a37ffa77122e3a1bc8f44110"
+data-slide-label-source-sha256="ca1779410e1b4861481a97612212bd259266a59bf368ff2f3adc12d794202cc0"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1306"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.9575758"
+data-slide-figure-intrinsic-width="1301"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.6442577"
 alt="Optional upstream execution requires
 an explicit source root, qualified
 runtime and backend contract,
@@ -450,14 +476,14 @@ must reach… (part 6)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="c8a737c84beacc8af74e28401091f8b4ab87fe4cfd45e5a3d0e7ede944534080"
+data-slide-label-source-sha256="4749eaaa2751ef1f086cc45e25db40b04ea612112ac8243f9da84a0abb5960ad"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1274"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.015748"
+data-slide-figure-intrinsic-width="1269"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.5812274"
 alt="parity checks. Dashed arrows mark
 prerequisites, not a backend support
 or qualification claim." />
@@ -473,14 +499,14 @@ must reach… (part 7)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="e1b843ad0eae5aed13976572e420969b0e2436aeea19e50eeb1b258b77618920"
+data-slide-label-source-sha256="820c2b1ad15086a28d1b72bcd61fcaf4775044f932b8c53fcfeec0526d8d827b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1129"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.4212121"
+data-slide-figure-intrinsic-width="1126"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.1540616"
 alt="Receipts bind declared sources,
 inputs and outputs. Integrity
 evidence does not establish
@@ -497,14 +523,14 @@ must reach… (part 8)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="2a944b6ffa89edfa9a62750831085bdf87c8e639a96ab7b28c2aa1dcad97a6e9"
+data-slide-label-source-sha256="bc3dfebaee8801646a790262096e303ca28a3e1701d008f29864919e8d69ce38"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1159"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.5121212"
+data-slide-figure-intrinsic-width="1157"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.2408964"
 alt="is not execution; matrix parity is
 not protocol replication; scientific
 conclusions still require
@@ -521,14 +547,14 @@ must reach… (part 9)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="dea60bdcb90e7279bdac18f710e15b42a7f066dc21054ea24954f25c3becf842"
+data-slide-label-source-sha256="ad4659573d899996205c193862363865b83751e65633517874b3141feef80cc2"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="623"
-data-slide-figure-intrinsic-height="101"
-data-slide-figure-intrinsic-aspect="6.1683168" alt="scoped evidence." />
+data-slide-figure-intrinsic-width="621"
+data-slide-figure-intrinsic-height="102"
+data-slide-figure-intrinsic-aspect="6.0882353" alt="scoped evidence." />
 </figure>
 </section></section>
     </div>

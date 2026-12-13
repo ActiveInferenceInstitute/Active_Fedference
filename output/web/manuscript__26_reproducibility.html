@@ -2,7 +2,7 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>26_reproducibility.md.web</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -244,7 +229,27 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -814,10 +819,6 @@ configuration from which this manuscript was rendered.</p>
 manuscript. The build epoch is derived from
 <code>SOURCE_DATE_EPOCH</code>; an unreleased build records an explicit
 omitted sentinel rather than wall-clock time.</caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
 <thead>
 <tr>
 <th>Field</th>
@@ -831,7 +832,7 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>NumPy</td>
-<td>2.4.2</td>
+<td>2.4.6</td>
 </tr>
 <tr>
 <td>SciPy</td>
@@ -839,7 +840,7 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>PyTorch (MLP complement)</td>
-<td>2.12.1</td>
+<td>2.15.0</td>
 </tr>
 <tr>
 <td>Platform</td>
@@ -847,11 +848,11 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>Config hash (SHA-256, first 16)</td>
-<td>edc5644854c9e524</td>
+<td>b6f30ddce65c6a18</td>
 </tr>
 <tr>
 <td>Reproducible build epoch (UTC)</td>
-<td>omitted (unreleased reproducible build)</td>
+<td>2026-12-13T00:33:04Z</td>
 </tr>
 </tbody>
 </table></div>
@@ -886,11 +887,11 @@ extraction alone are insufficient.</p>
 <h2 id="sec:repro-tests">Test and coverage evidence for the claim
 surface</h2>
 <p><strong>Acceptance criteria.</strong> 287 total, 283 passing.</p>
-<p><strong>Project test suite.</strong> 3998 collected cases; the bound
+<p><strong>Project test suite.</strong> 4156 collected cases; the bound
 successful receipt records zero failed cases. The project no-mocks
 policy remains a separately executable source contract.</p>
 <p><strong>Combined line and branch coverage on
-<code>src/</code>.</strong> 92.47%, achieved by the bound full gate with
+<code>src/</code>.</strong> 92.41%, achieved by the bound full gate with
 branch measurement enabled. The shared coverage threshold is <span
 class="math inline">\(\ge 90\%\)</span> on this combined measure.</p>
 <p>To regenerate this evidence from a clean checkout, run the project

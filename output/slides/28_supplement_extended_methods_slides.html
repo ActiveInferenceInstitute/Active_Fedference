@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -687,14 +713,14 @@ gallery by… (part 15)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="45c842132584803449a4a5374f9ef3008935168677e752f8df8a81a9fdc7e0e9"
+data-slide-label-source-sha256="c8e750c5e5d3a1414f9af986f7fae2424d6ac2fc34bdad3106707a2cb61aea4f"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="byzantine: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag." />
 </figure>
 </section>
@@ -709,14 +735,14 @@ src="../figures/contamination_gallery.slide-mechanism-1-selection.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="3c88f7a9a874902f7a1fcfbe390629e69278695b55d7e966994b4f7be1ee1d27"
+data-slide-label-source-sha256="ad7f0ec21a991c90ddd035e67d28cd23c13fd1533204d80a6c2c701381171beb"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1237"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.8700787"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.465704"
 alt="byzantine: selected preset beta; descriptive win fraction 0.62; below bar." />
 </figure>
 </section>
@@ -730,14 +756,14 @@ gallery by… (part 17)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="a21d414f290b6751007b2746c698024dcecbdabc90c0d525677f493a70d8564e"
+data-slide-label-source-sha256="71f3f7a76c3ccdef663cef0b5bc3524f4324fad791b730a4a42f3dde0a209cee"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="confident_wrong: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag." />
 </figure>
 </section>
@@ -752,14 +778,14 @@ src="../figures/contamination_gallery.slide-mechanism-2-selection.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="bc4435b47d695a3efaa27c7e35845d35fe989265cd4262487d3084957fcc2897"
+data-slide-label-source-sha256="57c4d19682e5b0d55f4ad064c35ce1704f0b3e95cb03959ec977b151371497fe"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1280"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.0393701"
+data-slide-figure-intrinsic-width="1275"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.6028881"
 alt="confident wrong: selected preset AR; descriptive win fraction 1.00; flagged." />
 </figure>
 </section>
@@ -773,14 +799,14 @@ gallery by… (part 19)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="9c1d81018fda5da2f02e59b9aae38e375fa396a3b253fa227d75f2e58058f0af"
+data-slide-label-source-sha256="4e05738aa3c1b722e8f478a30bced787bc783c7efcee8d6dbedd835fee94404c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="drift: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag." />
 </figure>
 </section>
@@ -795,14 +821,14 @@ src="../figures/contamination_gallery.slide-mechanism-3-selection.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="55d3c9eb06580261f158c27d5b08b29d449639308107d7fab81a18ae35b2b0a9"
+data-slide-label-source-sha256="3efa4732c222a8bda055db7d6bd4c952ff814eb4092896b4a0cb1c29e29b3eee"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1017"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.003937"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="3.6714801"
 alt="drift: selected preset AR; descriptive win fraction 1.00; flagged." />
 </figure>
 </section>
@@ -816,14 +842,14 @@ gallery by… (part 21)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="2c6aeb838a9733b9ce10c0e12039712156d97dc67c14dcfd042605615cb99110"
+data-slide-label-source-sha256="94555255f3f79d7d19a5c4f57a62af8910cef3d0bf1541b9588271a80d68a663"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="label_noise: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag." />
 </figure>
 </section>
@@ -838,14 +864,14 @@ src="../figures/contamination_gallery.slide-mechanism-4-selection.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="3f607b33c0421a2d80c79c2cb3bdc7d9a24c7796d399c12f58540b6a74c6ada0"
+data-slide-label-source-sha256="3607ef0be11a000617b2ba332962c8850a48808f819872b530ec814d76a44ad5"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1237"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.8700787"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.465704"
 alt="label noise: selected preset AR; descriptive win fraction 0.00; below bar." />
 </figure>
 </section>
@@ -859,14 +885,14 @@ gallery by… (part 23)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="73f9e937ac3b7c93f2b75a3075a0051ec318bc5aca26539b22e4e4f858c5ab74"
+data-slide-label-source-sha256="dd3334930045ef9738b320ccc5e4aa1ad847e5f83a5166d561ab154b359bd175"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="uniform: reference versus selected server preset, its own source interval, and the declared filled or dotted display flag." />
 </figure>
 </section>
@@ -881,14 +907,14 @@ src="../figures/contamination_gallery.slide-mechanism-5-selection.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0e7bab7b72253937d615de3d4f7a9a22e87a750c20b2bf36b49c79a6784f2728"
+data-slide-label-source-sha256="9c7ec06eb410bba6f7dcedea13db2b9a863158e44baec7c0638e2c722cce8957"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1237"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.8700787"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.465704"
 alt="uniform: selected preset AR; descriptive win fraction 0.00; below bar." />
 </figure>
 </section>
@@ -902,14 +928,14 @@ gallery by… (part 25)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="42d579e6dc5ef843bc930ea45f4cd948a54d34f533a8efb328882cec9c06dc50"
+data-slide-label-source-sha256="3fee646d1d10c8c7c98f2ca9f00affc6a666ab82f06e03176fc2426a11ae946d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1147"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.8251232"
+data-slide-figure-intrinsic-width="1146"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.6164384"
 alt="Open reference bars retain their hatch. Selected presets use full fill when flagged and pale dotted fill below the display bar. Color is not the sole flag encoding." />
 </figure>
 </section>
@@ -923,14 +949,14 @@ gallery by… (part 26)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="7eee8e928d01a5b4ee48ca235e5e45927b6e61ac48c59a773ae400e6eb025842"
+data-slide-label-source-sha256="c28f4fc61992f967cfe58499644913294b15739ecac769037cdce17c6dde652e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="903"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="5.1016949"
+data-slide-figure-intrinsic-width="900"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="4.5918367"
 alt="Each bar has its own 95% seed-bootstrap interval." />
 </figure>
 </section>
@@ -944,14 +970,14 @@ gallery by… (part 27)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f25eafd825089950b7eb414aae7bc426df82efb0dac1ace1e05d7fa5017fb0dd"
+data-slide-label-source-sha256="3de02712ab0afd3837f493ce325934a1a587a000679ad76d0c0d12fa63b088a1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1244"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.769697"
+data-slide-figure-intrinsic-width="1239"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4705882"
 alt="Display flags: 2/5. Win fractions are descriptive, not p-values. Selected presets do not define fixed-preset confirmatory contrasts." />
 </figure>
 </section>
@@ -1067,14 +1093,14 @@ onset by… (part 9)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="b3cfc5e2db7f0cbbc5dd449827234703524c8d95aaca432b3149d0aa6de645e8"
+data-slide-label-source-sha256="90fb07f0c617cd049223941e50ff8009dbcc88801bc9142b02bbc2462941c657"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="byzantine: complete reference and pooled display-preset curves with their source-supplied seed bands and onset marker." />
 </figure>
 </section>
@@ -1088,14 +1114,14 @@ onset by… (part 10)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="c6ac67ef8c08f198d18b775a4d380772c44b0b9294adc7eb2d95ad69c3d26b8c"
+data-slide-label-source-sha256="a9be5b421e9f62273135802213b33f48f675067b7c34915c6a4708d77eeae87e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1348"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.3070866"
+data-slide-figure-intrinsic-width="1342"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.8447653"
 alt="byzantine. Onset: 0.4. Gap at maximum rate: -0.016. Each curve has its own 95% seed-bootstrap band." />
 </figure>
 </section>
@@ -1109,14 +1135,14 @@ onset by… (part 11)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="72ffdfc3e512dcfa0184cd5ba8267553a9db63f2980cb39a4276bc9f1e590454"
+data-slide-label-source-sha256="29bbb7fec82ecedc7838370e50d36c9a983ec0feb424254d3b5cddaac4acbd8a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1283"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.8878788"
+data-slide-figure-intrinsic-width="1272"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.5630252"
 alt="Arrow: declared byzantine veto cliff near the penultimate rate. The onset window does not establish universal robustness." />
 </figure>
 </section>
@@ -1130,14 +1156,14 @@ onset by… (part 12)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="23b4d9aa748866660de7a340956414684419e776bee705e5d042d02a6f99da3f"
+data-slide-label-source-sha256="8da0ae09270f74fa2d4043fb4ab3980dd385aeb6b698aec6bbb10a2dc84b3bf4"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="confident_wrong: complete reference and pooled display-preset curves with their source-supplied seed bands and onset marker." />
 </figure>
 </section>
@@ -1151,14 +1177,14 @@ onset by… (part 13)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="e2c66f7b35b7502e6516598e44079a4ea2fd25e412e396c8427c92698c08c5a3"
+data-slide-label-source-sha256="67b13c1bf5841f5abc2fc999c7f932fc61a814e70c4d9289fbcf1a0d87a62517"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1381"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.4370079"
+data-slide-figure-intrinsic-width="1374"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.9602888"
 alt="confident wrong. Onset: 0.6. Gap at maximum rate: +0.110. Each curve has its own 95% seed-bootstrap band." />
 </figure>
 </section>
@@ -1172,14 +1198,14 @@ onset by… (part 14)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="d711040df80fc1ae16943fa9bd919dac20b761147b637cfd4a8e3d4f77ea5d39"
+data-slide-label-source-sha256="1b415c86d9a184c4bc95978121293e8a3cd43b392a3d71585230b4c8cb1e041d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="drift: complete reference and pooled display-preset curves with their source-supplied seed bands and onset marker." />
 </figure>
 </section>
@@ -1193,14 +1219,14 @@ onset by… (part 15)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="acf57177cd980d526dc169579cc50903b9b230d22b7b997c3a3f5714e6b3256c"
+data-slide-label-source-sha256="863dc928bcd0628e39fe9375e1f0d9196f12a4482dc66977522bed5b2fec2fd3"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1282"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.0472441"
+data-slide-figure-intrinsic-width="1276"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.6064982"
 alt="drift. Onset: 0.6. Gap at maximum rate: +0.110. Each curve has its own 95% seed-bootstrap band." />
 </figure>
 </section>
@@ -1214,14 +1240,14 @@ onset by… (part 16)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ec76c97507593d9c7a497b5d7f5bf5af509a7ed76f7f11b52819515c44772e00"
+data-slide-label-source-sha256="059e8adc06acc457f76ef1f4cc91eb320a2d7e96793fb95c04ab454098d58dda"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1209"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.9778325"
+data-slide-figure-intrinsic-width="1204"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.7488584"
 alt="Filled circles / solid: reference log pool. Open squares / dashed: pooled display server preset. This selected display curve is not a fixed-preset confirmatory contrast." />
 </figure>
 </section>
@@ -1277,14 +1303,14 @@ src="../figures/conditional_world.slide-attack-1-cells-1-2.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="c2499539eab03b7dd64c75eec5b601bd65840bfc204450c5b55ac5429c98601a"
+data-slide-label-source-sha256="5dff1003c6fd02ccdf5ca8371c3e99ea7eeffa66ed16fb58f34409fd763c0027"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="clean: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1299,14 +1325,14 @@ src="../figures/conditional_world.slide-attack-1-cells-3-4.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="62a27b19bc6881e01d86a223b0246f4de05ed5131bae575d06b8352af8ee7e52"
+data-slide-label-source-sha256="8ffd262d259f67d7752553045a8690941ce0ebc860010943cad7d5cc4c81d047"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="clean: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1320,14 +1346,14 @@ world and… (part 8)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="345a960bfd9ed726691f24da703e756667fc36310bf8d2188320ed366bce1126"
+data-slide-label-source-sha256="66685265da6dc5f0c7a046dce8764da4de383767ecfdb388e0113d85e0ca1f1e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1255"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8347953"
+data-slide-figure-intrinsic-width="1257"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="1.8296943"
 alt="clean: finite-grid mean with asymmetric capped minimum-to-maximum range on the common contrast scale." />
 </figure>
 </section>
@@ -1342,14 +1368,14 @@ src="../figures/conditional_world.slide-attack-2-cells-1-2.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="62cf45a29450b87d764490dda0f41edd94cef2dade28aaf3201a4a2686a8b930"
+data-slide-label-source-sha256="912aa886bb9865bb918bdbecb46bde8afe82d53c7c6b68ec33953ae0cf345a6b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="confident_wrong: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1364,14 +1390,14 @@ src="../figures/conditional_world.slide-attack-2-cells-3-4.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="c74891dd90270fbf91e8b4dca4ad550f9830a301da4c10ce2b2e0b8d9a4cc3d6"
+data-slide-label-source-sha256="f80739e43c1255f381ef2f675d7abc65e45528f71b2fb4bfe6b69d5083789abc"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="confident_wrong: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1385,14 +1411,14 @@ world and… (part 11)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="db8abc85cb5934fa766988bb497fbfc0d24f9fb680b46f54e8335f32ca53dbd6"
+data-slide-label-source-sha256="4d0bed194116bcf55c27067384caa20210149c67decd146db77f65841fef818d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1255"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8347953"
+data-slide-figure-intrinsic-width="1257"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="1.8296943"
 alt="confident_wrong: finite-grid mean with asymmetric capped minimum-to-maximum range on the common contrast scale." />
 </figure>
 </section>
@@ -1407,14 +1433,14 @@ src="../figures/conditional_world.slide-attack-3-cells-1-2.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="bd97c68c83fd17dc9de1f8aa93c52a4d6fa733d2c9dad7d93c114529fb8e1a54"
+data-slide-label-source-sha256="9da171912d34c9f2d5cee979f9ae87a9597bf4462fa8097b6c07181843161faf"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="permutation: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1429,14 +1455,14 @@ src="../figures/conditional_world.slide-attack-3-cells-3-4.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="ca745ec4e2f18b7c921c913b77e186b4117810ca6ae0a69c86b3bc9c97f5a54b"
+data-slide-label-source-sha256="4e4e91148e322be6a9eafded1030acd0dfc151c74b4a149a2b711cb2df2717ab"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="permutation: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1450,14 +1476,14 @@ world and… (part 14)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="c08c98605958dae6cc3c0b62b1dd832a7fa5451623b38b0921e538412d167ffb"
+data-slide-label-source-sha256="e23f9a3d2053a088141d9413054147147ffbbc35961f6eb5600e345efbcd6250"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1255"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8347953"
+data-slide-figure-intrinsic-width="1257"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="1.8296943"
 alt="permutation: finite-grid mean with asymmetric capped minimum-to-maximum range on the common contrast scale." />
 </figure>
 </section>
@@ -1472,14 +1498,14 @@ src="../figures/conditional_world.slide-attack-4-cells-1-2.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="418ab29c07c7c70f5dc16a3299cb4c70f8733ae51314f339453de6e5c376baae"
+data-slide-label-source-sha256="b3c4a2a02e55ebb3b929f028db5005b09fc79e647fec9075768ab98fc306745d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="label_noise: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1494,14 +1520,14 @@ src="../figures/conditional_world.slide-attack-4-cells-3-4.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="496b3fd3d42ae5b86a50280769ef90475783a72b360aa4548494a28dfdf28375"
+data-slide-label-source-sha256="a95223abbe852ea0c285487c258fb0f7147963dae8fc2383f7d89a420d577849"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="label_noise: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1515,14 +1541,14 @@ world and… (part 17)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="83f67e00e2342724cd9dfb77bd08798f05ffeba859f9d02bf324dcbf15658d0a"
+data-slide-label-source-sha256="b8c2f16fe346070c5391fbc71986a86f9e19ea7225dee58687b18c6d00490fb6"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1255"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8347953"
+data-slide-figure-intrinsic-width="1257"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="1.8296943"
 alt="label_noise: finite-grid mean with asymmetric capped minimum-to-maximum range on the common contrast scale." />
 </figure>
 </section>
@@ -1537,14 +1563,14 @@ src="../figures/conditional_world.slide-attack-5-cells-1-2.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="04aa08d792a653a1f9d221f7249b2416a5ef52977141c63627cf30edac8f41db"
+data-slide-label-source-sha256="b0a4519aa65a032abfcd0b12c5802469e7ab3ea0c83a57628567f573afc75635"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="uniform: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1559,14 +1585,14 @@ src="../figures/conditional_world.slide-attack-5-cells-3-4.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="eb7a29fc85307a348c486bac1835c822b5075c15fabe90b300acf4fdc6391c34"
+data-slide-label-source-sha256="58764ee01b74dab64a7e1b31cffda63998f7d290ec833453032825ddab56542a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047"
 alt="uniform: signed seed-level contrasts for the two displayed world cells; fixed symmetric color scale." />
 </figure>
 </section>
@@ -1580,14 +1606,14 @@ world and… (part 20)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="22572a8cb6ccb6141104eebb076be6d06b924219695e6a48dfa39cc991d3a546"
+data-slide-label-source-sha256="f0e4e155d5cd77de4d94924c2376e2e6cab535502c88b03ea3ad77632f5e6ac8"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1255"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8347953"
+data-slide-figure-intrinsic-width="1257"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="1.8296943"
 alt="uniform: finite-grid mean with asymmetric capped minimum-to-maximum range on the common contrast scale." />
 </figure>
 </section>
@@ -1601,14 +1627,14 @@ world and… (part 21)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="2977e0f13037c27807836054706a8048d4e6a1975f5c78edee6336ff7edd6406"
+data-slide-label-source-sha256="81d74ced7a821c047210ac80c5083c9b2084e0dccd693827e60364e05dfaa6c3"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1264"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.830303"
+data-slide-figure-intrinsic-width="1258"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.5238095"
 alt="Seed-level true-state-mass contrast: naive error minus robust error. Positive values favor the heuristic on the declared finite grid." />
 </figure>
 </section>
@@ -1622,14 +1648,14 @@ world and… (part 22)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f5decf2e28a98249f30b5a88b1fa2fb203921b4be523a7778c88e10d59cdde88"
+data-slide-label-source-sha256="02b44938b53f1504f010d5c98cd4f6fb54f75a93905ce38e8f28779e04ece46b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1333"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="4.0393939"
+data-slide-figure-intrinsic-width="1334"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.7366947"
 alt="Heatmap: adversary weight 1. State s0/s1; observability o45/o70. Common color scale: [-0.4889, 0.4889]. Every cell prints its signed mean." />
 </figure>
 </section>
@@ -1643,14 +1669,14 @@ world and… (part 23)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="732e65034079cff2fe732ef5359b8adc2949ceb55987c1f13171fd17cbe10ee1"
+data-slide-label-source-sha256="9b0aee3746c70167b06b780d035afee44a35379993c610ce6a170f955b997097"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1389"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.4211823"
+data-slide-figure-intrinsic-width="1383"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="3.1575342"
 alt="Summary circles: finite-grid means across configured cells per attack. Asymmetric capped whiskers reach the observed minimum and maximum; they are not confidence intervals." />
 </figure>
 </section>
@@ -1664,14 +1690,14 @@ world and… (part 24)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ef610e8437a88a7b63e2881ddc8908e4f30136fd70545d403f8ad070e71242ee"
+data-slide-label-source-sha256="5dbf5b729e7f938ff8f6644056005ee179f903c2028f4341aa1af085134f9e6e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.0689655"
+data-slide-figure-intrinsic-width="1241"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.8333333"
 alt="Dark dotted rule: zero method contrast. This finite-grid summary does not support population, deployment or universal robustness claims." />
 </figure>
 </section>
@@ -1721,14 +1747,14 @@ scores and… (part 5)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="373801cb61dfbf74194bb62d7289af61d0155f171caf71caff9976e6096f46d4"
+data-slide-label-source-sha256="ae638111ce695c1544e135a12e236338c1cc8e2bab1af42fd1ae7067187e74b2"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1430"
-data-slide-figure-intrinsic-height="573"
-data-slide-figure-intrinsic-aspect="2.495637"
+data-slide-figure-intrinsic-width="1432"
+data-slide-figure-intrinsic-height="575"
+data-slide-figure-intrinsic-aspect="2.4904348"
 alt="oracle: mean categorical log score and its seed-bootstrap interval on the common nats scale." />
 </figure>
 </section>
@@ -1742,14 +1768,14 @@ scores and… (part 6)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="4e3be5126ce529ec445a970ead923163553a5f25c342cbe0a920d9ae3b4d4421"
+data-slide-label-source-sha256="fd0e19b5d0666d10fe7ba143880067aa8653dfc41b0bccc8007e1096ca97116c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1487"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1613372"
 alt="oracle: every finite reliability-bin confidence and accuracy, with the perfect-calibration identity reference." />
 </figure>
 </section>
@@ -1763,14 +1789,14 @@ scores and… (part 7)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="974f5362fdfce50c340c364755146bf072625bdeb2611d1d03cf90decb792fe8"
+data-slide-label-source-sha256="19e22d04ec117b95ccd40ee3fd334aaf5b16d8c4494404592d35c7e9cf9969dc"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1430"
-data-slide-figure-intrinsic-height="573"
-data-slide-figure-intrinsic-aspect="2.495637"
+data-slide-figure-intrinsic-width="1432"
+data-slide-figure-intrinsic-height="575"
+data-slide-figure-intrinsic-aspect="2.4904348"
 alt="uniform: mean categorical log score and its seed-bootstrap interval on the common nats scale." />
 </figure>
 </section>
@@ -1784,14 +1810,14 @@ scores and… (part 8)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="645b4aa14cd70146c26f24b5c6c0146532705ed404c5cc5173e0e8570fe485fc"
+data-slide-label-source-sha256="eaabdc2f41fcde247ae87275ab19ee7042dc4805202a6a28a349f7d724099cf7"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1487"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1613372"
 alt="uniform: every finite reliability-bin confidence and accuracy, with the perfect-calibration identity reference." />
 </figure>
 </section>
@@ -1806,14 +1832,14 @@ src="../figures/belief_quality.slide-confident-wrong-score.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="005d06b855520389bbb5038361b16b633f15f0b2e147f3e3e1a7d35bacf15c05"
+data-slide-label-source-sha256="1f2c9f3f41619c22b7469837d7ec03794c43efe9f99501860c4956f1b7398807"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1430"
-data-slide-figure-intrinsic-height="573"
-data-slide-figure-intrinsic-aspect="2.495637"
+data-slide-figure-intrinsic-width="1432"
+data-slide-figure-intrinsic-height="575"
+data-slide-figure-intrinsic-aspect="2.4904348"
 alt="confident wrong: mean categorical log score and its seed-bootstrap interval on the common nats scale." />
 </figure>
 </section>
@@ -1828,14 +1854,14 @@ src="../figures/belief_quality.slide-confident-wrong-reliability.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="9148f4418c596842c354507255ef8696df789668b703d944b760298ffaa0f9ee"
+data-slide-label-source-sha256="b8d1699778032ef563362faf3c63d93263b1ae58ab7eea6a8d43e2aea6dcb89d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1487"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1613372"
 alt="confident wrong: every finite reliability-bin confidence and accuracy, with the perfect-calibration identity reference." />
 </figure>
 </section>
@@ -1849,14 +1875,14 @@ scores and… (part 11)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="5fca503327f767b31d9c561e0ebe81a2423863546feb76f3202a58e8d0ca3d80"
+data-slide-label-source-sha256="554aed47737a98d5fae9e9019d1b2f745bb558f266e66f8854d2e4802f1cb180"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1195"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.6212121"
+data-slide-figure-intrinsic-width="1190"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3333333"
 alt="Categorical log score in nats: higher is better. Whiskers are 95% seed-bootstrap intervals; seed is the independent unit." />
 </figure>
 </section>
@@ -1870,14 +1896,14 @@ scores and… (part 12)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="2f8fcacded5a0bcc70b9f3f63e9f38bc9d70a6e866a63d3864a0146c85f3b0de"
+data-slide-label-source-sha256="5a000c6dbdbbf9ea11f7f1bcf735bba5e964fdd3e41863ba5c57de2342c81d2c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1321"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.2536946"
+data-slide-figure-intrinsic-width="1315"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="3.0022831"
 alt="Reliability is a descriptive control diagnostic. Every finite bin is drawn on common 0–1 axes. The dark dotted identity marks perfect calibration." />
 </figure>
 </section>
@@ -1891,14 +1917,14 @@ scores and… (part 13)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="5d89b3a4f06ad825950f9cb4e4c4ef2599a66f4739610109cc557b22e85ca854"
+data-slide-label-source-sha256="3543a692e7878f173617bd9578dc9d58f95d4297e44131f3a03bd8d5a3ab5416"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1275"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.1403941"
+data-slide-figure-intrinsic-width="1269"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.8972603"
 alt="Oracle, uniform and confident-wrong controls check score and reliability behavior. They do not establish deployment calibration or universal robustness." />
 </figure>
 </section>

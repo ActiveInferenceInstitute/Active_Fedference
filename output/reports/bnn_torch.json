@@ -8,7 +8,7 @@
     "beta=0.5 (robust)": [
       0.8515625,
       0.8484375,
-      0.5453125
+      0.5484375
     ]
   },
   "beta": 0.5,
@@ -31,10 +31,10 @@
   "n_clients": 5,
   "n_steps": 200,
   "reported_contamination": 0.4,
-  "robust_accuracy": 0.5453125,
+  "robust_accuracy": 0.5484375,
   "robustness": 0.5,
   "seed": 0,
   "standard_accuracy": 0.5578125,
   "status": "ok",
-  "torch_version": "2.12.1"
+  "torch_version": "2.15.0"
 }

@@ -2,7 +2,7 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>19_results_robustness.md.web</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -1476,8 +1481,8 @@ runs show its weight behavior at robustness 1.50.</p>
 <p>First, the descent. On a contaminated colony the free energy falls
 monotonically from 3.2458 to 2.3780 (a drop of 0.8678 over 11
 block-coordinate iterations, converged: Yes), with a largest single-step
-<em>increase</em> of 8.88e-16 — machine zero, the numerical witness of
-the descent theorem (<a class="xref" href="index.html#sec:supp-theorem">Section 15.3</a>).</p>
+<em>increase</em> of 0 — machine zero, the numerical witness of the
+descent theorem (<a class="xref" href="index.html#sec:supp-theorem">Section 15.3</a>).</p>
 <figure id="fig:aggregation-descent">
 <a class="figure-full-size-link" href="../figures/aggregation_descent.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Variational free energy F(q, a) as a function of block-coordinate descent iteration."><img src="../figures/aggregation_descent.png" style="width:80.0%"
 data-slide-manifest="../figures/aggregation_descent.slides.json"
@@ -1498,8 +1503,8 @@ of the largest observed descent step, and a dark dotted horizontal rule
 marks the final stationary level; these shapes and line patterns
 duplicate color. The curve is monotone non-increasing across all
 recorded iterations (largest single-step increase: <span
-class="math inline">\(8.88 \times 10^{-16}\)</span> nats, at machine
-precision), and the implementation reports converged status Yes at <span
+class="math inline">\(0\)</span> nats, at machine precision), and the
+implementation reports converged status Yes at <span
 class="math inline">\(F=2.3780\)</span> nats. Iterations are ordered
 states of one deterministic run, not independent replicates, so no
 resampling interval applies. This trace verifies descent only for the

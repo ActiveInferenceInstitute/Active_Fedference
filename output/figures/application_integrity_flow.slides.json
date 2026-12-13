@@ -3,193 +3,193 @@
     {
       "alt": "Labeled JSON or Python request \u2192 Strict schema + 1-D categorical shape: parse; normal.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "124b9148fa37ce08c69673514045ca8962f87e3b2e0636078cec3185378da24d",
+      "sha256": "6e105e6aa2b067c0ea2f608fbee5639424bbe5d6f7282e7b6c36681a39c53132",
       "src": "../figures/application_integrity_flow.slide-request-strict-validation.png"
     },
     {
       "alt": "Strict schema + 1-D categorical shape \u2192 Canonical request + SHA-256: valid; normal.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "c0193b4b33c2c76af9191159a2a667509a135b1e72a100d5e0535600fd833549",
+      "sha256": "5e19c616201d047846f72f6e4f73a6245ad1057e75f97d6f1644651a71e934bb",
       "src": "../figures/application_integrity_flow.slide-strict-validation-canonical-request.png"
     },
     {
       "alt": "Strict schema + 1-D categorical shape \u2192 Exit 2 \u00b7 invalid request no directory created: invalid request; rejected.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "7f29588dabcb7f42d4d87375bf941b10bbbabedb200f7fc83822f57b5c6ce5ac",
+      "sha256": "45485eaf36e03b9efc08b7160ae43a4ad0663937f1cb359a8563bfe3b253018d",
       "src": "../figures/application_integrity_flow.slide-strict-validation-invalid-request.png"
     },
     {
       "alt": "Canonical request + SHA-256 \u2192 Destination + source provenance safety: validated semantics; normal.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "01571fc6916f6dc0dd97d6b1aa6ce76179a2176551b1dd2095113d42ad79488f",
+      "sha256": "f3ecc398491630ecf1a601c74a2957586c071f6a0d71ef9dc92aac7b0c3af564",
       "src": "../figures/application_integrity_flow.slide-canonical-request-destination-safety.png"
     },
     {
       "alt": "Destination + source provenance safety \u2192 Exit 2 \u00b7 unsafe destination or provenance unavailable: unsafe path or provenance failure; rejected.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "e74cc3448fe64e525430003c77c0f1c1129638307eac8bc408f5d8ef6cfa4986",
+      "sha256": "61f6b561f79a799e799d275546b934253358eae19be57a1fcec1f55d31388d9b",
       "src": "../figures/application_integrity_flow.slide-destination-safety-unsafe-destination.png"
     },
     {
       "alt": "Destination + source provenance safety \u2192 aggregate_result called once: single delegation; normal.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "a97fd334dc409dbc3e2f0e72eb9bedbac7b21b7ac975ef90679d6c12d993630f",
+      "sha256": "8b5ff7e706a178507167ae5066bf49b0bc4ed15aae5a5d27223a7d5dee17e33b",
       "src": "../figures/application_integrity_flow.slide-destination-safety-aggregate-result.png"
     },
     {
       "alt": "aggregate_result called once \u2192 Consensus, weights, and histories: finite result; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "c7acc668d4d6707d8926e78d527387c88b4ba5f591b45c444cee83561626bf92",
+      "sha256": "9cd80401e00c7d4894c808afeb91b5073f730e0f1844cb8bb5aa22d617e53237",
       "src": "../figures/application_integrity_flow.slide-aggregate-result-rich-result.png"
     },
     {
       "alt": "Consensus, weights, and histories \u2192 Classify convergence \u00d7 fallback: classify health; normal.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "9f9e7ec00b7f2ae6ae5f16bb937fe4d45ab5ebb2a98809723ae8a7d346ef186b",
+      "sha256": "de17b0271c053ba1e50c4d4512371de9adb708b392cf4078fb4209f03dfc743a",
       "src": "../figures/application_integrity_flow.slide-rich-result-solver-status.png"
     },
     {
       "alt": "Classify convergence \u00d7 fallback \u2192 Exit 1 \u00b7 retain valid non-nominal artifacts: fallback or nonconvergence; retained_warning.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "df39f6e821ae2429aaac9d777a7f432e5ec96894b652c612827bb68239780b7b",
+      "sha256": "6bd17821e38c3a7ec9c43ec012063028f41c1eb44a555369899d6fcaea62eff9",
       "src": "../figures/application_integrity_flow.slide-solver-status-non-nominal.png"
     },
     {
       "alt": "Canonical request + SHA-256 \u2192 1  request.json: semantic input; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "396e8af25eb109b6f37897e868be9b54efde5d74a640820476b02ee38fe01729",
+      "sha256": "58278d6fe38078abe7c8395a7aecf03555990a58289a7184a8427380293334c2",
       "src": "../figures/application_integrity_flow.slide-canonical-request-request-json.png"
     },
     {
       "alt": "Consensus, weights, and histories \u2192 2  result.json: semantic output; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "fb310d0748eed1b05596e3b85b731e4f0c71aaddf3b6d3fff1e4fb6510e30858",
+      "sha256": "de5010b27b93c33e13dda2f6a7095056fd67fefa6a239ef208e5829b904548e5",
       "src": "../figures/application_integrity_flow.slide-rich-result-result-json.png"
     },
     {
       "alt": "1  request.json \u2192 3  receipt.json: bind request hash; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "5a363cf792d726ed70d219520437f7b5b414e6334c432d86bfb9096cae08499e",
+      "sha256": "6f89c929739f31e013666ccf5fa66a813719f8c8357affd1faec20e1d4740d4a",
       "src": "../figures/application_integrity_flow.slide-request-json-receipt-json.png"
     },
     {
       "alt": "2  result.json \u2192 3  receipt.json: bind result hash + provenance; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "1ad81efdd985ef0aa27e3d94f6a27a2b189a4370a5a4ecef2d295e43ae5e5564",
+      "sha256": "76da384fbdd00a82c316d8356241559b715f1eddf8d3ff024ab1700a0e8a5a3e",
       "src": "../figures/application_integrity_flow.slide-result-json-receipt-json.png"
     },
     {
       "alt": "3  receipt.json \u2192 Verify receipt: verify; normal.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "a8fec71b11e5e0110a949b6d2d89225299363de0809a2961f7ac36ea9c131d82",
+      "sha256": "c42a6c1a09a61f62ce84702438bdaf79985b6b2580dd0ef544fe0320ea45dfa6",
       "src": "../figures/application_integrity_flow.slide-receipt-json-verification.png"
     },
     {
       "alt": "Verify receipt \u2192 Mismatch \u00b7 report exact finding; do not reinterpret: mismatch; rejected.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "47323e2cbcfe281ce4c2fb58fc797f1d70cbbeb44aa37fce7b9660ac72101208",
+      "sha256": "f5ead564a934914bd9df55f7096a97eb8d3a7cfa8abe9b9d7b6c1f71d91739e7",
       "src": "../figures/application_integrity_flow.slide-verification-mismatch.png"
     },
     {
       "alt": "1  request.json \u2192 2  result.json: Atomic write order; write_order.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "eb8535645c0ccc8257c6f31ea467c3c40c1c3b46f45314ea7a355d60432e9917",
+      "sha256": "fd2b900b962c5ec9e579e05bc1a4b7a886db76e95ba01b368cce88e3d09154ae",
       "src": "../figures/application_integrity_flow.slide-write-request-json-result-json.png"
     },
     {
       "alt": "2  result.json \u2192 3  receipt.json: Atomic write order; write_order.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "ec4527f894ed136e60150ea7715bb7bd6bdf303e017aa564b01df6cba67cac3c",
+      "sha256": "a990853977ebae0836d3af3d190bb57494558e95d4e8f56b9b3c30dd3b8bc4b2",
       "src": "../figures/application_integrity_flow.slide-write-result-json-receipt-json.png"
     },
     {
       "alt": "converged \u00b7 no fallback\nnominal",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "501443e13d95120fb764d8d97c297327054ebf95a6a3323fabb1d198bf19aa28",
+      "sha256": "2cded8155f879b317f223aa968a77357c9c2875a5a3a9f4c2edda29e14034fe1",
       "src": "../figures/application_integrity_flow.slide-status-nominal.png"
     },
     {
       "alt": "converged \u00b7 fallback\nconverged_with_fallback",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "96ad86e12c6b13a833ee31278af7016bcee8e98db29a1a0deabe8c439e7f5e03",
+      "sha256": "83b308426599d19bd47824746b1a54e27f2a96fd294f69f549ec23db1023f682",
       "src": "../figures/application_integrity_flow.slide-status-converged-with-fallback.png"
     },
     {
       "alt": "not converged \u00b7 no fallback\nnot_converged",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "8b30e4fcc4c8635c3894b8cb4536daeb3b0e425e25f2d2196e656c49a41e584c",
+      "sha256": "b8904634b49e7c9037816d7608347ca9552e8f33343ba167b8160194de20a1bd",
       "src": "../figures/application_integrity_flow.slide-status-not-converged.png"
     },
     {
       "alt": "not converged \u00b7 fallback\nnot_converged_with_fallback",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "d2d5110f2c54090db825d4461b884faa89977b6fe16647e77f6d32fef7c5fd3a",
+      "sha256": "fe3c4b7afc54ea44e718935b3d1b0b1f99f0475a0d7e6a4edd9d530508685662",
       "src": "../figures/application_integrity_flow.slide-status-not-converged-with-fallback.png"
     },
     {
       "alt": "Artifact integrity\nEstablishes: recorded request/result bytes match the receipt",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "564c0cdc26e021e605702697f05b113656d3617a77f63500d1d8e879f187001e",
+      "sha256": "4436ec82f09c3cefbc76072854ca2c5e78a1c62f412da2ec36f4a04aea8025e3",
       "src": "../figures/application_integrity_flow.slide-artifact-integrity-establishes.png"
     },
     {
       "alt": "Artifact integrity\nDoes not establish: equivalence to another source checkout or nominal solver health",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "57ef1faf8b82ecb1a89a3105b1e087eaf5c418dd4e89d4db7ea073cdbab0ab97",
+      "sha256": "db80ee30ca93f43a79fd990ffa41202769fc69a013c746e5ce475ef81b7b7ba5",
       "src": "../figures/application_integrity_flow.slide-artifact-integrity-does-not-establish.png"
     },
     {
       "alt": "Source equivalence\nEstablishes: requested source inputs match recorded source provenance",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "94d82d0780ec5b52b3e1241f9835e1620eadf7f63b1e396e2ccb5568db22b3c3",
+      "sha256": "c7985595094af0091cfd48caa0ff54f405ebc5fd841c563c4449b8afa805d9ba",
       "src": "../figures/application_integrity_flow.slide-source-equivalence-establishes.png"
     },
     {
       "alt": "Source equivalence\nDoes not establish: calibration, domain suitability, or scientific validity",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "2f9504a5296f83abe6d0a4d38edf9de2bc014b194ef24c9d6faf70a4510845e4",
+      "sha256": "433930acd465eaded6f3894870a0b0b66515d32c380d2044d22af58d0d77579f",
       "src": "../figures/application_integrity_flow.slide-source-equivalence-does-not-establish.png"
     },
     {
       "alt": "Nominal solver health\nEstablishes: the recorded run converged without fallback",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "bbf9fb64b0ffa531463c4daacc747f4175a2d379612a5561c0ab8538375adb15",
+      "sha256": "61fe62172967c544d460718c12f8e15b192e7b925367b289ab8e3e7e30b9eb29",
       "src": "../figures/application_integrity_flow.slide-nominal-solver-establishes.png"
     },
     {
       "alt": "Nominal solver health\nDoes not establish: a downstream decision, acceptance, or truth of an interpretation",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "fdd0bc531813ba2eebea1ed157b33fe228c404c8ed6aeab241c3c4c8f91e6303",
+      "sha256": "ebb47add627f04b5e648d88326667c9e87aadbeccef44ac532bde6f9fbd0fb80",
       "src": "../figures/application_integrity_flow.slide-nominal-solver-does-not-establish.png"
     },
     {
       "alt": "Application receipt does not establish:\ncalibration",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "46b1bd93808bd9222f220ea86aceb932572c49bdcb1d3abbc8586f87403db29b",
+      "sha256": "bf6aaaf4901e81e8f26bfb3eb6710036aa8ba45444bcc07f27d9da1d8e55fa2e",
       "src": "../figures/application_integrity_flow.slide-no-claim-1.png"
     },
     {
       "alt": "Application receipt does not establish:\ndomain suitability",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "170ad362ecfeee99723be5e119d2ddbc4d3c366e8a13e2b89051be3224c953f0",
+      "sha256": "686cedd8b3abfc59038cdaa0318690d139008e5d590717f7fd26ba275e1164cd",
       "src": "../figures/application_integrity_flow.slide-no-claim-2.png"
     },
     {
       "alt": "Application receipt does not establish:\nscientific validity",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "6a6daeb0dff93c873be20b388c065b792f87806e9a0dc144742b91e712532934",
+      "sha256": "2e72782502b2b420d3127789e7d7d87dab64efaec964ffececa5fe8bbc7b5671",
       "src": "../figures/application_integrity_flow.slide-no-claim-3.png"
     },
     {
       "alt": "Application receipt does not establish:\ndownstream decision correctness",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "930d95bd8bac656c66d0fb77a20b6568d66065c8796d7117ab714301dd08c48f",
+      "sha256": "0579918d29ab927f3cc8a7f3b21f10950691cd5018e5b0dae5e36337e46ea49d",
       "src": "../figures/application_integrity_flow.slide-no-claim-4.png"
     },
     {
       "alt": "Application receipt does not establish:\nacceptance",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "a69f3b6a1478d8d99067dc3b6a955d607c8bab1faa24153a59ad7dac50617b8e",
+      "sha256": "f76959e44f8561bbd93a44f873ebb6d55dd6b522b5cbc68a80e2d11c99c31528",
       "src": "../figures/application_integrity_flow.slide-no-claim-5.png"
     }
   ],

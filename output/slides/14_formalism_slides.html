@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -756,14 +782,14 @@ aria-label="Expected-free-energy identity as an algebraic check, part 17" id="sl
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="420152189dfd41a30e996ea0e91b94e5d18b927f0274cbe3151f40835985c898"
+data-slide-label-source-sha256="852ff645c326c6ca161dcd4a2cf2d9c7f850be22f3b3d8b2de02711b9817194d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1437"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1008772"
+data-slide-figure-intrinsic-width="1438"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.0901163"
 alt="Risk plus ambiguity and signed pragmatic minus epistemic waterfall share the same terminal G." />
 </figure>
 </section>
@@ -777,14 +803,14 @@ aria-label="Expected-free-energy identity as an algebraic check, part 18" id="sl
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f3d04913ba6cc3507a967f91f429658d5c828fb05c4b82e2293d7b76a32c67e9"
+data-slide-label-source-sha256="bcccb5c343af644cc442f434ee93cc9a0a0b8c7a07397f506f254d750acea710"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1329"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.2322835"
+data-slide-figure-intrinsic-width="1322"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.7725632"
 alt="Cost: risk 1.187 plus ambiguity 4.271 nats. Hatched upper segment is ambiguity." />
 </figure>
 </section>
@@ -798,14 +824,14 @@ aria-label="Expected-free-energy identity as an algebraic check, part 19" id="sl
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a0cd732d6c8e32a53eb339cc09c8cc83943570bc867a0c88b7787e2324b9e0ae"
+data-slide-label-source-sha256="77e452e178578a2ae88f68ae695f990fd2b713ae0d55dcf817b83dff8ef6ca1b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1119"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.3909091"
+data-slide-figure-intrinsic-width="1114"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.1204482"
 alt="Value: −pragmatic 7.534 plus −epistemic -2.077 nats. Crosshatching marks the signed epistemic correction." />
 </figure>
 </section>
@@ -819,14 +845,14 @@ aria-label="Expected-free-energy identity as an algebraic check, part 20" id="sl
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f0712f31888a576a188f1132896085a2657a838226ce44929dee8351ea285551"
+data-slide-label-source-sha256="bb1fb5ccccc22d9e38f7f68e82cb2ebbaf7a4a6b5c575266daacf02dc4639629"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1223"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.8149606"
+data-slide-figure-intrinsic-width="1216"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.3898917"
 alt="Terminal diamond: G = 5.457 nats. The right endpoint equals G; the intermediate top need not equal G." />
 </figure>
 </section>
@@ -840,14 +866,14 @@ aria-label="Expected-free-energy identity as an algebraic check, part 21" id="sl
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a804829d670ed1edb56feec49889be47e49b50b67bdea969afce3568e0169863"
+data-slide-label-source-sha256="89d73dba8ad8d092d8166dc28d2d3ce4106a927092d7b2b64aaf8940b7f4b791"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1272"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.007874"
+data-slide-figure-intrinsic-width="1269"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.5812274"
 alt="Identity residual: 0.000e+00 nats. G = risk + ambiguity = −(pragmatic + epistemic)." />
 </figure>
 </section>
@@ -861,14 +887,14 @@ aria-label="Expected-free-energy identity as an algebraic check, part 22" id="sl
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="3ebe1f17e2d2d15ea316a18c60c792392fc5b7ca9ce1ca2737f568452b2859d3"
+data-slide-label-source-sha256="cf3f5233f9a89c04cec5cd14a7299ad01d6cc3b5425117318d11c85e618ce14b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1181"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.908867"
+data-slide-figure-intrinsic-width="1179"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.6917808"
 alt="Uniform diagnostic prior makes information gain visible. One categorical identity diagnostic; no stochastic replication or uncertainty interval." />
 </figure>
 </section>

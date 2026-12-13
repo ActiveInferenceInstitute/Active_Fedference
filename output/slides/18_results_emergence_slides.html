@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -411,14 +437,14 @@ sign… (part 9)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="82ba8219627d29b1eff327571454558681bf0c0182f2f9b077ca763126f18e8b"
+data-slide-label-source-sha256="5fa83f3c8815ad1264d8a17b76842f039564b1cfb591f7af63d774c1628f0d5b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1488"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1754386"
+data-slide-figure-intrinsic-width="1492"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1686047"
 alt="Both signed model-reduction gains on one nats scale; hatches distinguish targets and a dotted rule marks zero." />
 </figure>
 </section>
@@ -432,14 +458,14 @@ sign… (part 10)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ee3b90ad0378b0d3ee4269d349479587397ebe8f3125736d9c31ee2a9329ef38"
+data-slide-label-source-sha256="b82d13f721b57a471ff3281923eb29a643cb80887c301cebc9efa80d6cfe4525"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1185"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.5909091"
+data-slide-figure-intrinsic-width="1181"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3081232"
 alt="Redundant target ΔF: 3.677 nats. Supported target ΔF: -27.67 nats. Positive gain favors the reduction; negative gain rejects it." />
 </figure>
 </section>
@@ -453,14 +479,14 @@ sign… (part 11)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a1e393d20451b4971584a5bd427ed21327ac0f8a8a293ce8a0efbe6b8fe1f67d"
+data-slide-label-source-sha256="5bd02afce1b36df39702d7419ed7d434e4d3adbc7eb5a4966c7d256ef3c254de"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1196"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.7086614"
+data-slide-figure-intrinsic-width="1193"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.3068592"
 alt="Source configured sign-control verdict: True. This is not an optimizer convergence diagnostic." />
 </figure>
 </section>
@@ -474,14 +500,14 @@ sign… (part 12)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="b9384cda60d678bacb3507613639256ebf9eed86309ecb52d5ab1c8a79d90806"
+data-slide-label-source-sha256="cc1e0f12025f6ba5cd4daa1af408869ca0317d4ab8a39f97122818bee2cda246"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1290"
-data-slide-figure-intrinsic-height="483"
-data-slide-figure-intrinsic-aspect="2.6708075"
+data-slide-figure-intrinsic-width="1283"
+data-slide-figure-intrinsic-height="519"
+data-slide-figure-intrinsic-aspect="2.4720617"
 alt="One fixed-posterior categorical diagnostic. No independent stochastic replication or uncertainty interval applies. Source-mechanism analogue, not full protocol reconstruction." />
 </figure>
 </section>

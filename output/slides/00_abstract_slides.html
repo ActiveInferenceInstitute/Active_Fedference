@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -443,14 +469,14 @@ aria-label="Abstract, part 13" id="slide-heading-10885097403a">Abstract (part 13
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="dc9397a6a2acb8b4921aeaa7c34562b99bf3a339e360b17bea5a756934231555"
+data-slide-label-source-sha256="480d948d731626f3cfb3f27054e681f4eb16dd4c1058a03e5362e7593641a77f"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="A1: source-derived posterior masses for states 1 to 3, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -463,14 +489,14 @@ aria-label="Abstract, part 14" id="slide-heading-705ce7a45bde">Abstract (part 14
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="d299311691b03cd54c303872ca16f390d44d574ee4ef0a15d11d533ff484ac18"
+data-slide-label-source-sha256="f2fef8bbdf6a7dd0bc504fcd8c8df07207852bb3ac90876ea3fb1507661c1b28"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="A1: source-derived posterior masses for states 4 to 6, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -483,14 +509,14 @@ aria-label="Abstract, part 15" id="slide-heading-f09fad1c1525">Abstract (part 15
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="f2cc245dfd741bc5d15e7449fbf0a11f14fe92b33ae489d4ffec63af30a4780b"
+data-slide-label-source-sha256="4178072335092cfbdebb10eaf7b0e3cb5af97730a8aa63799275d93e9df1f0a1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="A1: source-derived posterior masses for states 7 to 8, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -503,14 +529,14 @@ aria-label="Abstract, part 16" id="slide-heading-4eba8c04320f">Abstract (part 16
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="8c606058b36c22722f0330bbf2044a8cd5864e983c105b11d9401882f1d54ac9"
+data-slide-label-source-sha256="bf9f9401f09130afdfdec1023407b8fd2e18a5ea089d3abc5690d29519854188"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="A2: source-derived posterior masses for states 1 to 3, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -523,14 +549,14 @@ aria-label="Abstract, part 17" id="slide-heading-2812270b15c4">Abstract (part 17
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="df5347a0e29eb83cee1ddd814e1b8f483405ba5d9e27fffadfbb573db1807808"
+data-slide-label-source-sha256="291dacade5b584170a9cc1fcca1ca0f1b754ac8b9555a5adebf10ebf2b708d52"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="A2: source-derived posterior masses for states 4 to 6, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -543,14 +569,14 @@ aria-label="Abstract, part 18" id="slide-heading-969b6b208f48">Abstract (part 18
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="fcfac241369e6da4b0968423c0f5e2f4611aa769636223a510c17caccebcf718"
+data-slide-label-source-sha256="a39308dd9d031a1dfee48a230333449643aea6e710ec5de8021b6137865818fa"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="A2: source-derived posterior masses for states 7 to 8, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -563,14 +589,14 @@ aria-label="Abstract, part 19" id="slide-heading-d8b154f0b5a6">Abstract (part 19
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="3a13185eb71357ce1751bb958b7bf21182095dee5d47f27ad381c5a5378be55a"
+data-slide-label-source-sha256="362441768858a59c4a7ed7b5f718cae55b082d097153aa49d6fb73de3ae270b0"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H1: source-derived posterior masses for states 1 to 3, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -583,14 +609,14 @@ aria-label="Abstract, part 20" id="slide-heading-7fcb5f1237f7">Abstract (part 20
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="235cab8ba1be075fd357bcee79b46da7cb0aba5295616d9af9763120c2f53ee3"
+data-slide-label-source-sha256="4a49a4db5c35ec51274136ae65ba6da3c0d0a864a269850f2048605365c48792"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H1: source-derived posterior masses for states 4 to 6, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -603,14 +629,14 @@ aria-label="Abstract, part 21" id="slide-heading-bf72380e1c5b">Abstract (part 21
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="b504464849da3aafb4b949d4bcf677491c0562c2f3536f1ea695380be3cc5154"
+data-slide-label-source-sha256="f3b260672e2e7f44162b1d5c6f69798ad40c2b7eb414a30d1b7f63acc99efb12"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H1: source-derived posterior masses for states 7 to 8, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -623,14 +649,14 @@ aria-label="Abstract, part 22" id="slide-heading-a47cca789de6">Abstract (part 22
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="fd7383790603394d8b2ac793e19ba7ad0e7516252381341cacc19b42b14e19b1"
+data-slide-label-source-sha256="0e263419564043a0412a4d4687b2e05aa676e214665123341e89360dee1508f1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H2: source-derived posterior masses for states 1 to 3, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -643,14 +669,14 @@ aria-label="Abstract, part 23" id="slide-heading-6f46a311f2e2">Abstract (part 23
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="d2555d0ca254c86bba8da0e1550b3f4c76f4bc9538b640d40f77df0d6664b6d5"
+data-slide-label-source-sha256="60598257ef840455c1044039ca244c5620bbe35fe131c935c4b1b032ed8714de"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H2: source-derived posterior masses for states 4 to 6, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -663,14 +689,14 @@ aria-label="Abstract, part 24" id="slide-heading-7285e9e39e82">Abstract (part 24
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="3e938ce0c02d132183ac4f4340515e54bfce86f7cbda1fb466218c838e058d08"
+data-slide-label-source-sha256="6fb70d24a51c9630b1bb5f63e618f4436a3e02458405c283c62f1481e09719d6"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H2: source-derived posterior masses for states 7 to 8, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -683,14 +709,14 @@ aria-label="Abstract, part 25" id="slide-heading-5e093c2293ec">Abstract (part 25
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="e78c2bf4f2cf107917aa9904e97f73732cd029fefa9551bc6c0400972cc98783"
+data-slide-label-source-sha256="01af5f9dc5df8adea62a3f736495e27d01392051e7baa357dc7cd650f7b0cfa0"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H3: source-derived posterior masses for states 1 to 3, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -703,14 +729,14 @@ aria-label="Abstract, part 26" id="slide-heading-af31d0da539c">Abstract (part 26
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="b91f5c2b836932ffb2c5e969e60d0d610f5f9d5217820097b0db41716ec398fd"
+data-slide-label-source-sha256="d21e7d806b4a37421ede745ce024b8c01e86a91c2b84fcbcc1c4240e8a927698"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H3: source-derived posterior masses for states 4 to 6, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -723,14 +749,14 @@ aria-label="Abstract, part 27" id="slide-heading-7562daeb4548">Abstract (part 27
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="81f65aaeb0b148509e058ab553e49ee06e3d337458bbe4145e92c68fec355e18"
+data-slide-label-source-sha256="9322273a426ab58e361215d2736d0377d87ee3d5cf8d3dbcea91bde014a907f0"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="H3: source-derived posterior masses for states 7 to 8, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -743,14 +769,14 @@ aria-label="Abstract, part 28" id="slide-heading-39cec39afca1">Abstract (part 28
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="d66b46d4c9e07a8e8d898c3ebf3816f0f73e6096e321a443d5cbeebeddc7df0f"
+data-slide-label-source-sha256="84de06abb86466963e897ffb302feb4ad6d7d8353e658bf04cfca26ed05b0301"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="Naive consensus: source-derived posterior masses for states 1 to 3, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -763,14 +789,14 @@ aria-label="Abstract, part 29" id="slide-heading-006d3a8d0202">Abstract (part 29
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="095a07815cce1616d598e40a58a2cb5375e7f343abffee94c1be2e64318bf0b7"
+data-slide-label-source-sha256="1eb8846432aa7d3c80333d4adf7bcf99c1f341b63a28526e46dd3d7ffdf89bd5"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="Naive consensus: source-derived posterior masses for states 4 to 6, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -783,14 +809,14 @@ aria-label="Abstract, part 30" id="slide-heading-2969f234750b">Abstract (part 30
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="d7bae7151fe387ee2ed6d37c067cd70abe698f2e78bf7055c22ce6fd72b67b0e"
+data-slide-label-source-sha256="0f2705fe34c46a3583685bd14f1694d38b7ca5093686b8732293825a5994c20b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="Naive consensus: source-derived posterior masses for states 7 to 8, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -803,14 +829,14 @@ aria-label="Abstract, part 31" id="slide-heading-1c0452cb57aa">Abstract (part 31
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="21de9739e95f186f18e63269c68808dbabd2eda4625198d96e73024991fc663f"
+data-slide-label-source-sha256="9292521bed1fb442a4f2ecca4636b31acbf2b8cf3f15c2add849ec6b543de933"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="Heuristic consensus: source-derived posterior masses for states 1 to 3, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -823,14 +849,14 @@ aria-label="Abstract, part 32" id="slide-heading-d0736827aeed">Abstract (part 32
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="2226eaca092f719d672cc27fe799f503b93f76bceb58bf67f9dea01a2995fd58"
+data-slide-label-source-sha256="63cfc5785fa072553bf094f456904edc8e161116c98495c3f4a5a60e5311b35b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="Heuristic consensus: source-derived posterior masses for states 4 to 6, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -843,14 +869,14 @@ aria-label="Abstract, part 33" id="slide-heading-05994938484d">Abstract (part 33
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="01b1331e0081298422c08bacc24235c732e09902f158d103acd11cba14f20f9e"
+data-slide-label-source-sha256="128d1790e4f75e7ea98b206912e1d2b62659c0c628ef5e1cc2700301e03c5375"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0363901"
 alt="Heuristic consensus: source-derived posterior masses for states 7 to 8, common 0–1 probability scale; arrow marks this row&#39;s argmax when present." />
 </figure>
 </section>
@@ -863,14 +889,14 @@ aria-label="Abstract, part 34" id="slide-heading-0a05644bf6ed">Abstract (part 34
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="91df355f87e360fd771509108a85e06b96897ebcc64319ab838be4e8bf9422a6"
+data-slide-label-source-sha256="3ea0b363491c692baf1a2cf053350d4126b2e963ec6ebc61b0600db1b02c3553"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1402"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0497076"
+data-slide-figure-intrinsic-width="1404"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0436681"
 alt="Source-derived normalized heuristic influence weights; adversarial bars are crosshatched and agent labels preserve their roles." />
 </figure>
 </section>
@@ -883,14 +909,14 @@ aria-label="Abstract, part 35" id="slide-heading-e007b74a274b">Abstract (part 35
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="4b9ccc7e4edebff50c2a181941152a79b4fa1b3968971f785552dbe0ac2c3ee8"
+data-slide-label-source-sha256="b03a3ed7a51a731a5625c66108563a9e79b0dbdad135525e35e314c2430ede8c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1402"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0497076"
+data-slide-figure-intrinsic-width="1404"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0436681"
 alt="Source-derived normalized heuristic influence weights; adversarial bars are crosshatched and agent labels preserve their roles." />
 </figure>
 </section>
@@ -903,14 +929,14 @@ aria-label="Abstract, part 36" id="slide-heading-02c1afa95b89">Abstract (part 36
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="c4dfc82f511ecab30bd6b780e6178eb8a172dfcc57d06f6efdf51df3c6ae03d6"
+data-slide-label-source-sha256="9288eeb7a2a84a55dbeb1c5b3bfebb69a6f8496439ebb260b360e4cded47832e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1402"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0497076"
+data-slide-figure-intrinsic-width="1404"
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="2.0436681"
 alt="Source-derived normalized heuristic influence weights; adversarial bars are crosshatched and agent labels preserve their roles." />
 </figure>
 </section>
@@ -923,14 +949,14 @@ aria-label="Abstract, part 37" id="slide-heading-916453feb401">Abstract (part 37
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a7edd999211c1d2b85f89071fe8975174d5db95dd2f71da4e802faed80736ef0"
+data-slide-label-source-sha256="87b707f07133a9ab8e3ddb37600c00a65a89ecc3955a4d3010a9ea8214ac7465"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1209"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.7598425"
+data-slide-figure-intrinsic-width="1203"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.3429603"
 alt="Configured colony: 5 agents; 2 adversarial, 3 honest. Contamination: 40%. True state: 3." />
 </figure>
 </section>
@@ -943,14 +969,14 @@ aria-label="Abstract, part 38" id="slide-heading-a2a57bb0c740">Abstract (part 38
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="84d729f8ada59448ef1ee7637072045145480c266ae0def12cad390d236a3650"
+data-slide-label-source-sha256="ecb9179d48c001223ba2c44653c81bb9184dbfd036712d3f4ffc4a002217ff91"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1315"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="7.4293785"
+data-slide-figure-intrinsic-width="1309"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.6785714"
 alt="Naive equal-weight log pool: true-state mass 39%; argmax state 6." />
 </figure>
 </section>
@@ -963,14 +989,14 @@ aria-label="Abstract, part 39" id="slide-heading-e54dc0719c38">Abstract (part 39
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="4d24d408e7c9000b9376855aaa249ec73ad67a3cb339acc74f576b0ef6ba2616"
+data-slide-label-source-sha256="77cc092545e46778379b007944c16c00ad1c577bd3e0aef1b8debf424019e93e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1315"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.1771654"
+data-slide-figure-intrinsic-width="1309"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.7256318"
 alt="Heuristic robust aggregation: true-state mass 50%; argmax state 3. Robustness 1.5." />
 </figure>
 </section>
@@ -983,14 +1009,14 @@ aria-label="Abstract, part 40" id="slide-heading-fb75c41aa215">Abstract (part 40
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="4a78eda1cc42a25cc09240959744fa580ac3f9c8fcabf1066d4cb8e8bf44beb9"
+data-slide-label-source-sha256="6a86b6c23b7fd5579b9db255b4899e0af45ea414b525307d68e0c52344971c64"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1189"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.9285714"
+data-slide-figure-intrinsic-width="1183"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.7009132"
 alt="A / crosshatching: adversarial; H / plain: honest. All probability panels share a 0–1 scale. The true state is green; other states are gray." />
 </figure>
 </section>
@@ -1003,14 +1029,14 @@ aria-label="Abstract, part 41" id="slide-heading-dccdd164c51d">Abstract (part 41
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0be74e9b3c1d88e1c1b6ac8967a8c3fb6dda4c6098ba162c89815793590a6a26"
+data-slide-label-source-sha256="ca07aa59a256478624f255f20057e3d90ef5eda89a5c338121ae05354400f991"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1277"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.1453202"
+data-slide-figure-intrinsic-width="1272"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.9041096"
 alt="One deterministic configured colony, not a replicated benchmark. True-state mass percentages are not deployment accuracy estimates. No uncertainty interval applies." />
 </figure>
 </section>
@@ -1023,7 +1049,7 @@ aria-label="Abstract, part 42" id="slide-heading-7bbf2c8d1a52">Abstract (part 42
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="da126e9eef431f8cc9a2290b9d428768eea3012b1c021805fbef7487a81adcc9"
+data-slide-label-source-sha256="c27fcb457e06b1efd4b186393295e0c98386d10682ac3c492edba8b6b5db9e92"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1043,7 +1069,7 @@ aria-label="Abstract, part 43" id="slide-heading-8a6701e711b5">Abstract (part 43
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="75eac9ca130594475436a7b958639af5a5d9b4066699332ca4fa91c3867bef34"
+data-slide-label-source-sha256="36e1e47e8eccfd14da5e51c85292f837b3a3d5f9788377483a3f8a8e75195b34"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1063,7 +1089,7 @@ aria-label="Abstract, part 44" id="slide-heading-ece9b7aa7d33">Abstract (part 44
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="7167f95d3ea4a6e4e8ea5d31d4e18ee2b3ce9b51116610fb949af21a921f5cec"
+data-slide-label-source-sha256="56c22018387a2785625bdd7e1fd7a0c1c5e954433c3bc149e4035bfbf1a9f609"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1083,7 +1109,7 @@ aria-label="Abstract, part 45" id="slide-heading-23133927fb81">Abstract (part 45
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8d7480198fef91f82f25c331acb7c5595718a29c124facb454ec265857b3b900"
+data-slide-label-source-sha256="ab50583c53e46ef7340cd5024ee60091fbbdc8c3537df0c4905dd6d556297b63"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1103,7 +1129,7 @@ aria-label="Abstract, part 46" id="slide-heading-216cdf357b71">Abstract (part 46
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="279e7ba0dec1c99ebcff76f897be2fa88e4e8acfcdebc6cfb3d3f43bba5bed3b"
+data-slide-label-source-sha256="7ec0c6646976581531f2ead755a725ae36b57f062fe2818070627be1db5402a9"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1124,14 +1150,14 @@ src="../figures/graphical_abstract.slide-variational-scope.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="b7020c8a4f62cf10434d9c7de6354446c63616f35ae823de6b881dcef39aae13"
+data-slide-label-source-sha256="5da682cc450b6584682fdda68b3491296dc639cfd88335830d10b143d44fc1a9"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1229"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.0270936"
+data-slide-figure-intrinsic-width="1225"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.7968037"
 alt="The variational server is a separate objective-backed route. The displayed naive-versus-heuristic colony values do not measure its performance." />
 </figure>
 </section></section>

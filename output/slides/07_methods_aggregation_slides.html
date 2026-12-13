@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -546,14 +572,14 @@ map (part 3)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="489fb41121f880f2ba860dbbea4a6a9d7ba6cae2e585bc3378c642f405bd6ec7"
+data-slide-label-source-sha256="7beda613729f113986adb89bbd7ff477ea1bf0bfeeaf55a4f4dcb67ad33460fb"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="835"
+data-slide-figure-intrinsic-width="834"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="1.7616034"
+data-slide-figure-intrinsic-aspect="1.7594937"
 alt="Private update: local q1: nine-cell topology; cell 1 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -567,7 +593,7 @@ map (part 4)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1d23a913c76fcc729b3d8c5a1ee2ac31e546e6b4d933bad8a09e9d0baf3ace49"
+data-slide-label-source-sha256="fed426d28f6e35c89b9245f1fe1e843f2d7c44c2c7ca9ca5e20c6757fdd03e96"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -588,14 +614,14 @@ map (part 5)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="250ff4e725c1e1d854258e9a532de7c02f83285cb7370cf480de829bdfd6039e"
+data-slide-label-source-sha256="886097c8be7f3f0f4b22e3229a1d5c670970ad1a556488b150f2a29b5d8201bd"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="835"
+data-slide-figure-intrinsic-width="834"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="1.7616034"
+data-slide-figure-intrinsic-aspect="1.7594937"
 alt="Private update: local q2: nine-cell topology; cell 5 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -609,7 +635,7 @@ map (part 6)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ef658522de8637bba01c300185bf510999fb6418b1a0fc9cf9b2e4afc5ae2a70"
+data-slide-label-source-sha256="6ab1de1bfdceffb8cc1b89b808d1391d627873244966a73ce6b9b464837a479e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -630,14 +656,14 @@ map (part 7)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="5e75ca3efe958c510de249bb685f334723d81526aeb99ea7e2508198d9c1ef35"
+data-slide-label-source-sha256="08c8ce310b79d312c8f7056420fc4be7bbf35923e5627fe69ecf13607752e44d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="835"
+data-slide-figure-intrinsic-width="833"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="1.7616034"
+data-slide-figure-intrinsic-aspect="1.757384"
 alt="Private update: local qn: nine-cell topology; cell 9 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -651,7 +677,7 @@ map (part 8)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="d1dd808e16fae211cb0067ee4d1f11a856364013e3c023672ccb565d073c731d"
+data-slide-label-source-sha256="539cd1d34f65a9cff9ed3f1f3b06f32a8f9120b689eab5cf3e578055d9550fda"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -672,14 +698,14 @@ map (part 9)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="e643458f6b9af2c8008e9ea7282a5b1e655ce952b0980537039d94963130319a"
+data-slide-label-source-sha256="5f4f79bb88d726bad63eac0894c00dc327658cd58e45f2d4a4dac1b7bd657230"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1099"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="6.2090395"
+data-slide-figure-intrinsic-width="1094"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="5.5816327"
 alt="Client route: NLL/KLD/β = 0 is a project recovery identity." />
 </figure>
 </section>
@@ -693,14 +719,14 @@ map (part 10)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8e55f88d85f5ee7a59415c3f01333e6a76898debf2b691f7f09b419afe790792"
+data-slide-label-source-sha256="5fdf1afd060b8a0a03944954c6594ae052b0eeb2ac14b3bedf6435e4fca96c8e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1274"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.8606061"
+data-slide-figure-intrinsic-width="1268"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.5518207"
 alt="Robust client losses: source theorem under its assumptions. Client guarantees do not transfer to server routes." />
 </figure>
 </section>
@@ -714,14 +740,14 @@ map (part 11)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="47c1c47c6baa0111069fa06f3c941d01da1723f55df9c910ae484938f5a3c0c5"
+data-slide-label-source-sha256="a8238f33071b498c958f1b4bed96d5c4e56d2b15dc35be7cdacb74af8a87ceab"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1206"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.7480315"
+data-slide-figure-intrinsic-width="1201"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.3357401"
 alt="Protocol-v1 payload: categorical posterior q(n). No private outcome o(n) is broadcast." />
 </figure>
 </section>
@@ -735,7 +761,7 @@ map (part 12)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="6c11db6eff8fcbe8e37365df4c0f75c12729a7a9a06ad6dc8c6b5ec096b2ae43"
+data-slide-label-source-sha256="a903a21c8058f077fe8d259af4fea5635509b96e6444cc98cffc9eb0d4ec4115"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -756,14 +782,14 @@ map (part 13)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="14ef519313c8891a26068a83b7e7aab53bcffbe8b7d6eec28ec9c3952f3d14ef"
+data-slide-label-source-sha256="b4c8d94d4e94d58005c7b9c301535ddfddffdb208f73d5f2250d983c6c866055"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1202"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.7322835"
+data-slide-figure-intrinsic-width="1196"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.3176895"
 alt="N: softmax of the weighted sum of log posteriors. Qualified categorical Eq. 7 specialization." />
 </figure>
 </section>
@@ -777,7 +803,7 @@ map (part 14)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="c9a8231b20c97360190161045cfcff693271d18b79999cac3a7c35633d180bf1"
+data-slide-label-source-sha256="6bbfc6c85ddba687b84b1e699193f621c086ca4fe164229fb4d242792a6303e7"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -799,7 +825,7 @@ src="../figures/message_passing.slide-route-heuristic-robust.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="18b19c4e6dc64917c8e267557bc9ec7fb97ab772d35b9dc5c00382dbef3bffe2"
+data-slide-label-source-sha256="b4a0196e3f50cddacd81b91463b42a9e6e5f71229cfd9a2e5b8ba72f001918cd"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -821,14 +847,14 @@ src="../figures/message_passing.slide-owner-heuristic-robust.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8fbfdaf49241ec9f75e65f8b20f5c8343f4ee0487d80c7ac4c462648c07d5921"
+data-slide-label-source-sha256="1f0834872b72c4c30ec1683eca733143e47a5c8d80e6fdbae998feca33a30fd0"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1279"
-data-slide-figure-intrinsic-height="256"
-data-slide-figure-intrinsic-aspect="4.9960938"
+data-slide-figure-intrinsic-width="1274"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.599278"
 alt="H: robust_aggregate uses configured divergence reweighting. Conditional heuristic evidence." />
 </figure>
 </section>
@@ -843,7 +869,7 @@ src="../figures/message_passing.slide-return-heuristic-robust.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8bd9faf85c9bbb4faefe29c7fd1b81294c55f046d4c7ce211c1757d0a2ab1a86"
+data-slide-label-source-sha256="d98ea865613edc7aa80e885212717e2d31669a30bf884979988f13d7af8ea0a9"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -864,7 +890,7 @@ map (part 18)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="5a0f7efa36c5a28bf5ac0cb2074e5c66c0cfc60d6730c50216ecad24708328f7"
+data-slide-label-source-sha256="4e39e114ac2ee834f1e8a21186d0e79dca15130ca73a4c95e9f54bbce313aead"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -885,14 +911,14 @@ map (part 19)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="65f93e5c40e91b0bed48e86c519b600eaacfe3b0ca0c0bfe5ecb79e3c24d52cb"
+data-slide-label-source-sha256="773f9b6417338ae62dd190464b9a9f871a1418dbcc6763f037976e14ee024d19"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1189"
-data-slide-figure-intrinsic-height="256"
-data-slide-figure-intrinsic-aspect="4.6445312"
+data-slide-figure-intrinsic-width="1187"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.2851986"
 alt="V: variational_aggregate uses q,a block updates of F(q,a). Objective-backed weight property." />
 </figure>
 </section>
@@ -906,7 +932,7 @@ map (part 20)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="637f3283cec5e7c8afd42dd49f65290a86c74d0209863d54ca251c12d2da3b43"
+data-slide-label-source-sha256="979205d71df9a036e950c6ebdff707d90b29be842420df1da13c0c102ee23368"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -927,14 +953,14 @@ map (part 21)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="091179f9fe1d75fae467e20f1e62423b8913799f8a07ede1d922be2983e8f630"
+data-slide-label-source-sha256="cad263527296ff097cd00aae68c868369779c902072d67ac01a87d59ae49b4df"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1284"
-data-slide-figure-intrinsic-height="483"
-data-slide-figure-intrinsic-aspect="2.6583851"
+data-slide-figure-intrinsic-width="1279"
+data-slide-figure-intrinsic-height="519"
+data-slide-figure-intrinsic-aspect="2.4643545"
 alt="Deterministic protocol schematic; no empirical estimate or uncertainty interval. Self-exclusion is preserved. The Eq. 7 bridge does not reconstruct the full source protocol." />
 </figure>
 </section>
