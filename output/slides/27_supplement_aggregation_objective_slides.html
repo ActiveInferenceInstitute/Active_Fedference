@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -840,14 +866,14 @@ aria-label="Conservative-server properties, part 15" id="slide-heading-47dbfc2df
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="f3e5338bb5ec2d8a1516f2c12ec598c84690faed6c85e632a81470cd7bd62156"
+data-slide-label-source-sha256="fdca8e3247e4ea77ada1a7709c742910e07f8101dbe236892979d84d35e1e3fe"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="Both complete objective trajectories, observed endpoints, lower final reference and terminal gap." />
 </figure>
 </section>
@@ -861,14 +887,14 @@ aria-label="Conservative-server properties, part 16" id="slide-heading-42faab1ee
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="4a041bd3a70e9cc39751c703c0fbe3fd55e349f53397836a9058e3dfa5d46850"
+data-slide-label-source-sha256="489433e33ee4b35a3071b06250a4458095543bf65e726371bb08dc0a72b33199"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1073"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.2515152"
+data-slide-figure-intrinsic-width="1070"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="2.9971989"
 alt="Filled circles / solid: single start. Open diamonds / dotted: multistart. Both use the same variational method." />
 </figure>
 </section>
@@ -882,14 +908,14 @@ aria-label="Conservative-server properties, part 17" id="slide-heading-749dd95fd
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="b6433b19d25e529f1e7a5fa506d76285918881e5d0dceb3fe5d914a7e132871b"
+data-slide-label-source-sha256="f37047004cfceed6a30aaa91dfeefe094ea4539b62e2f6239b908aad2e4e006a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1028"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.0472441"
+data-slide-figure-intrinsic-width="1024"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="3.6967509"
 alt="Single-start final F: 1.31 nats
 Multi-start final F: -0.231 nats
 Basin gap ΔF: 1.54 nats" />
@@ -905,14 +931,14 @@ aria-label="Conservative-server properties, part 18" id="slide-heading-13a48a5e3
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="db82f192036c35f48e857c366d6e760e0001702ab55bc6a49b35f3bd32cb6565"
+data-slide-label-source-sha256="9734ac0f8d64e817e074c068d5097434fa8163f89f0ec71eb8b391af4901f0b6"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1054"
-data-slide-figure-intrinsic-height="101"
-data-slide-figure-intrinsic-aspect="10.435644"
+data-slide-figure-intrinsic-width="1051"
+data-slide-figure-intrinsic-height="102"
+data-slide-figure-intrinsic-aspect="10.303922"
 alt="Iterations: single=10, multi=6" />
 </figure>
 </section>
@@ -926,14 +952,14 @@ aria-label="Conservative-server properties, part 19" id="slide-heading-a73033d27
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="6029fb774b918e972138ea2c361dd2badbcdc8eada7cff58ada490f07eb560a7"
+data-slide-label-source-sha256="2e5878a631c726ce68229534d64f5e3338207b28d5f557506a129a2f4304fdb1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1261"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.8212121"
+data-slide-figure-intrinsic-width="1260"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.5294118"
 alt="Two deterministic traces from one configured colony. No uncertainty interval applies. Observed basins do not certify a global optimum." />
 </figure>
 </section>
@@ -954,8 +980,8 @@ witnesses for… (part 2)</h2>
 3.2458\)</span> to <span class="math inline">\(F = 2.3780\)</span> (a
 monotone drop of <span class="math inline">\(0.8678\)</span> over 11
 iterations, converged: Yes); the largest single-step <em>increase</em>
-is <span class="math inline">\(8.88 \times 10^{-16}\)</span>, machine
-zero — the monotonicity of the theorem,</p>
+is <span class="math inline">\(0\)</span>, machine zero — the
+monotonicity of the theorem,</p>
 </section>
 <section class="slide level2 prose-slide"
 aria-label="Numerical witnesses for descent and influence bounds, part 3" role="group" aria-roledescription="slide" aria-labelledby="slide-heading-ce642c6eafec">

@@ -3,61 +3,61 @@
     {
       "alt": "nll / L2=0.05 (standard proxy): complete held-out accuracy curve and supplied interval band on shared axes.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "0d7872ee0e2eace274bc2ae7de9c988661f064f6cc83d54b9b455ba6b61583fc",
+      "sha256": "84fd1d4e536c9d93da0481511aaeb3e829b037ce7f66ffb43cc9685b0469270b",
       "src": "../figures/bnn_robustness.slide-configuration-1.png"
     },
     {
       "alt": "nll / L2=0.05 (standard proxy)",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "442759196b94359e6b405814dfc9cb709dad02e6f8c524377986644f9798aad9",
+      "sha256": "7ee49787a625c875479060e7c892a72931ee9aafeee610f17db5b428b1fa40b2",
       "src": "../figures/bnn_robustness.slide-configuration-1-identity.png"
     },
     {
       "alt": "rcce / L2=0.10 (exploratory proxy): complete held-out accuracy curve and supplied interval band on shared axes.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "78625fcf4ad0cc6a1982dbbe7e26e752d5ace501e18da19676475509cdcf040c",
+      "sha256": "8b1d009dd5fa0f10a764868f6f21e10bdaba5372ef9271192653345f1d58b158",
       "src": "../figures/bnn_robustness.slide-configuration-2.png"
     },
     {
       "alt": "rcce / L2=0.10 (exploratory proxy)",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "47e69f632f39fc8100691403910b264c07e8ffd732a6988962dc3f881a216ffb",
+      "sha256": "efd93fc6235437b5bb09e30d65d9c2f34d155c4e99628d6da21711d462f4a9c0",
       "src": "../figures/bnn_robustness.slide-configuration-2-identity.png"
     },
     {
       "alt": "Composite NLL/L2=0.05 versus\nRCCE/L2=0.10 point-estimate proxy.\nThe joint change cannot identify an\nRCCE-only effect.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "6cd331300fd8bdbcca18e73ac6bbef7fdbc13ade5660e6ce747b8a4c16ab9e0f",
+      "sha256": "a46f0825fa24290ab1b698505322889ce34b33259656745d53e21053f976da57",
       "src": "../figures/bnn_robustness.slide-composite-1.png"
     },
     {
       "alt": "peak_margin_contamination is\nselected within the displayed\ncontamination sweep by maximum\ncomposite-configuration held-out",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "8c01a9743b9c955e2913bdd82927593cb4753a2afde2116f6a7bec73a95f74fd",
+      "sha256": "bb1d4b254fbfd180345dd7c254955e2956995018f6a5be912db0492cf8fd2dfd",
       "src": "../figures/bnn_robustness.slide-selection-1.png"
     },
     {
       "alt": "accuracy margin; robust_loss_param\nand n_per are configured inputs, not\nselected by this report",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "59455de4a793b89a940f383c796725c25fcae41ad552b808f09cbeefa97c8c28",
+      "sha256": "760fc4997c97c533c4ed8286238613f173a39d365db6c37ba70f17e6be7198c6",
       "src": "../figures/bnn_robustness.slide-selection-2.png"
     },
     {
       "alt": "Largest displayed margin: 2.8% at\n35% contamination.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "845637578fd3a39905a9d62baa34a7de6255416a9cf8568565275f1d7ff13568",
+      "sha256": "849feb91d52fe26f1f26f51aae93a23fee29a55ab12a9f986b56c1a5d636e3d1",
       "src": "../figures/bnn_robustness.slide-peak-1.png"
     },
     {
       "alt": "Shaded bands retain the\nsource-supplied intervals. They do\nnot represent FedGVI posterior\nuncertainty.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "236afbc40cbd4219d68e241a0724a77cf60fa8e5079ecf5be1becde14b69f739",
+      "sha256": "bb87b188887a46e5153be1e0e78f6242981b83d77edbe0c98e05d026c57a5a95",
       "src": "../figures/bnn_robustness.slide-uncertainty-1.png"
     },
     {
       "alt": "Exploratory proxy only: no\nAlpha-Renyi objective, calibration,\nuniversal robustness, or exact\nsource-protocol replication.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "77454bf8693ccdef77c0160174a127d7234d19a217f9ffc8d72ceb7ce6fae907",
+      "sha256": "0bb6a94986ff373814ae9019fa6f2dd557ff6b93da11042adda8424affd819b1",
       "src": "../figures/bnn_robustness.slide-scope-1.png"
     }
   ],

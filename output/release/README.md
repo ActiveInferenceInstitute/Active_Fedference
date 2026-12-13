@@ -7,7 +7,7 @@ Pipeline profile: `publication`; generator version: `6`.
 
 Artifact scope: `publication-payload-v1`.
 
-Artifacts: 2858 files, 158655839 bytes, over:
+Artifacts: 2859 files, 151758114 bytes, over:
 
 - `.zenodo.json`: 1 file(s)
 - `CITATION.cff`: 1 file(s)
@@ -16,7 +16,7 @@ Artifacts: 2858 files, 158655839 bytes, over:
 - `output/data`: 5 file(s)
 - `output/docs`: 2 file(s)
 - `output/figures`: 1285 file(s)
-- `output/manuscript`: 50 file(s)
+- `output/manuscript`: 51 file(s)
 - `output/pdf`: 4 file(s)
 - `output/reports`: 29 file(s)
 - `output/slides`: 142 file(s)
@@ -30,7 +30,7 @@ shasum -a 256 -c output/release/sha256sums.txt
 ```
 
 Scientific reports are regenerated under the seeds in
-`manuscript/config.yaml`; rendered containers are rebuilt by the pinned
+`docs/manuscript/config.yaml`; rendered containers are rebuilt by the pinned
 publication toolchain. The manifest is re-derived on each build and
 records the actual bytes; it is never hand-edited.
 

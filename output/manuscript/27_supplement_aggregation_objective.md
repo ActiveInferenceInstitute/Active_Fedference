@@ -243,7 +243,7 @@ reaches a lower observed basin at $F = -0.2305$ — a gap of
 the natural seed can be captured; it neither exhausts all basins nor certifies a
 global optimum.
 
-![Variational free-energy descent on a near-vertex adversarial colony. Source relation: original project objective-descent diagnostic; estimand: objective value $F$ in nats by block-coordinate iteration and configured initialization. The x-axis is iteration and the y-axis is $F$. A filled-circle solid path marks the single-start condition and an open-diamond dotted path marks the multistart condition; these neutral condition encodings do not imply different aggregation methods. Directly labeled terminal marks identify the higher and lower observed basins, a dark dotted rule marks the lower observed final level, and a double-ended annotation reports the terminal gap. The log-linear-pool single start settles at $F=1.3092$ with retained saboteur weight, whereas the lowest trajectory among the configured alternatives reaches $F=-0.2305$, a gap of 1.5397 nats. These are two deterministic traces from one configured colony, not independent stochastic replications, so no error bar, confidence interval, or resampling interval applies. Finite multistart descent does not certify a global optimum, enumerate every basin, or establish universal robustness.](../output/figures/descent_comparison.png){#fig:descent-comparison width=80% data-slide-manifest="../output/figures/descent_comparison.slides.json"}
+![Variational free-energy descent on a near-vertex adversarial colony. Source relation: original project objective-descent diagnostic; estimand: objective value $F$ in nats by block-coordinate iteration and configured initialization. The x-axis is iteration and the y-axis is $F$. A filled-circle solid path marks the single-start condition and an open-diamond dotted path marks the multistart condition; these neutral condition encodings do not imply different aggregation methods. Directly labeled terminal marks identify the higher and lower observed basins, a dark dotted rule marks the lower observed final level, and a double-ended annotation reports the terminal gap. The log-linear-pool single start settles at $F=1.3092$ with retained saboteur weight, whereas the lowest trajectory among the configured alternatives reaches $F=-0.2305$, a gap of 1.5397 nats. These are two deterministic traces from one configured colony, not independent stochastic replications, so no error bar, confidence interval, or resampling interval applies. Finite multistart descent does not certify a global optimum, enumerate every basin, or establish universal robustness.](../../output/figures/descent_comparison.png){#fig:descent-comparison width=80% data-slide-manifest="../output/figures/descent_comparison.slides.json"}
 
 ## Numerical witnesses for descent and influence bounds {#sec:supp-witnesses}
 
@@ -253,7 +253,7 @@ energy after each iteration. The descent falls from
 $F = 3.2458$ to $F = 2.3780$ (a monotone drop
 of $0.8678$ over 11 iterations,
 converged: Yes); the largest single-step *increase* is
-$8.88 \times 10^{-16}$, machine zero — the monotonicity of the theorem,
+$0$, machine zero — the monotonicity of the theorem,
 witnessed numerically and drawn in [@fig:aggregation-descent].
 
 For the effective-weight diagnostic, one agent is drifted from healthy toward a confident-wrong

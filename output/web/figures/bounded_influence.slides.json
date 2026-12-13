@@ -3,31 +3,31 @@
     {
       "alt": "Every configured drift: triangle/dash-dot variational weights, circle/solid naive weights; shaded gap is deterministic, not an interval.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "431ad6326cc90ba0f1041ddb5276e1839597ae5b649eda2afa26471fdff4ca8e",
+      "sha256": "6be650091fc84b04507d338a0f89115be65827ef96a23c4b6cc2c4d96b492afe",
       "src": "../figures/bounded_influence.slide-weight-path.png"
     },
     {
       "alt": "Triangle/dash-dot: variational.\nCircle/solid: naive fixed weight.\nShading: deterministic weight gap.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "f10235fb927c94254ae5c8bb2c8cf078625a0e0aa97325207899c72cafea822c",
+      "sha256": "3e24c6c83e3a93043817e97fcd7d6c975b5a50b376d81a9f6f6d7ccd8998ad7b",
       "src": "../figures/bounded_influence.slide-encoding.png"
     },
     {
       "alt": "Outlier drift: 0 is consensus; 1 is confidently wrong.\nThis is a configured path, not estimator-level B-robustness.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "1506e039e3c60e3092fe11d1dea7a2d09241035a4439ae9d815b97eafefbf7a8",
+      "sha256": "97529b276de3c8714c2c99dc0d61b03e415db9ae3204e8b99fe4631491be1077",
       "src": "../figures/bounded_influence.slide-drift-key.png"
     },
     {
       "alt": "Variational final weight: 0.000535\nNaive fixed weight: 1/n = 0.143",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "66ed26d3b005a6ba562673c210546dd7e6d3cc613cdc3b2568335eb0718c97ff",
+      "sha256": "08ed3b425c6923d3ef47b4a33a907fb4131ac6624df71749c3f4ea1ed0eaedb6",
       "src": "../figures/bounded_influence.slide-endpoints.png"
     },
     {
       "alt": "Cross: first configured drift below 0.5 \u00d7 naive.\nDrift = 0.60",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "b8f75f14c31844d1c4daf8b1709ccfc4974f05024c4c02452963568dde35abc5",
+      "sha256": "935cbfb6177e332f01c248a5998ddd00b211f74b908063a017a2b090b464731f",
       "src": "../figures/bounded_influence.slide-crossing.png"
     }
   ],

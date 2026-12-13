@@ -1919,7 +1919,7 @@ the contaminated-sentinel robustness sweep (Study 4).
 The shared configuration (seed budget, colony size,
 contamination rates, divergences, trial counts, and the statistics settings) is
 read from `experiment:` in
-[manuscript rendering configuration](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/manuscript/config.yaml);
+[manuscript rendering configuration](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/docs/manuscript/config.yaml);
 the remaining per-study parameters are tested code defaults in
 `src/fedference/experiments/`.
 
@@ -2438,16 +2438,16 @@ $1$ time(s) and measured $5$ time(s),
 with median time plotted and the observed repeat range shown as a min--max bar.
 
 The fixed input seed is $20260728$ on the $arm64$
-machine using Python $3.14.9$ and NumPy $2.4.2$.
+machine using Python $3.12.15$ and NumPy $2.4.6$.
 
 The measured log--log slopes are descriptive checks of the expected orders, not
-performance guarantees: agent-axis slopes are 0.94
-(log-linear), 0.90 (iterative robust),
-0.78 (variational), 1.64
+performance guarantees: agent-axis slopes are 0.95
+(log-linear), 0.94 (iterative robust),
+0.26 (variational), 1.63
 (naive self-excluding sharing), and 1.91
 (robust self-excluding sharing); state-axis slopes
-are 0.98, 0.96, and
-0.96; the modality-axis inference slope is
+are 0.94, 0.97, and
+0.95; the modality-axis inference slope is
 0.72.
 
 The slope fit is a timing diagnostic on this
@@ -2461,7 +2461,7 @@ is the governing claim, not equality between a finite-grid slope and its exponen
 The timing plot in [@fig:complexity-scaling] visualizes the implementation-derived orders
 and the corresponding finite-grid timing diagnostic.
 
-![Implementation-derived complexity and seeded machine-scaling diagnostic. Source relation: original project computational-complexity study; estimand: median wall-clock time for categorical aggregation, naive and iterative self-excluding sharing, and state inference as one declared dimension changes. The x-axis is agent, state, or modality count on a log scale; the y-axis is median elapsed seconds on a log scale. Panels show agent scaling for aggregation, $N^2$ leave-one-out sharing, state scaling for aggregation, and modality scaling for one-step inference. Circle, square, triangle, and additional distinct marker-and-dash combinations identify simultaneously plotted operations; open versus filled marks and direct endpoint labels duplicate color. Vertical whiskers are recorded minimum-to-maximum timing spans around the median, not confidence intervals. Dark dotted lines are normalized $\Theta$-order guides derived from implementation accounting, not fitted results. The fixed seeded benchmark ran on $arm64$ with Python $3.14.9$, NumPy $2.4.2$, seed $20260728$, and $5$ measured repeat(s) after $1$ warmup(s); timing repeats within each grid point are the replication unit. These timings support only the implemented paths, fixed machine, and measured grid; they do not establish an asymptotic lower bound, portable throughput, distributed scaling, or a universal hardware benchmark.](../figures/complexity_scaling.png){#fig:complexity-scaling width=95% data-slide-manifest="../figures/complexity_scaling.slides.json"}
+![Implementation-derived complexity and seeded machine-scaling diagnostic. Source relation: original project computational-complexity study; estimand: median wall-clock time for categorical aggregation, naive and iterative self-excluding sharing, and state inference as one declared dimension changes. The x-axis is agent, state, or modality count on a log scale; the y-axis is median elapsed seconds on a log scale. Panels show agent scaling for aggregation, $N^2$ leave-one-out sharing, state scaling for aggregation, and modality scaling for one-step inference. Circle, square, triangle, and additional distinct marker-and-dash combinations identify simultaneously plotted operations; open versus filled marks and direct endpoint labels duplicate color. Vertical whiskers are recorded minimum-to-maximum timing spans around the median, not confidence intervals. Dark dotted lines are normalized $\Theta$-order guides derived from implementation accounting, not fitted results. The fixed seeded benchmark ran on $arm64$ with Python $3.12.15$, NumPy $2.4.6$, seed $20260728$, and $5$ measured repeat(s) after $1$ warmup(s); timing repeats within each grid point are the replication unit. These timings support only the implemented paths, fixed machine, and measured grid; they do not establish an asymptotic lower bound, portable throughput, distributed scaling, or a universal hardware benchmark.](../figures/complexity_scaling.png){#fig:complexity-scaling width=95% data-slide-manifest="../figures/complexity_scaling.slides.json"}
 
 
 # Formalism: recovery limits, EFE, and tempered aggregation {#sec:formalism}
@@ -2931,7 +2931,7 @@ without leaning on the heuristic.
 
 283 of 287 acceptance criteria are verified. The
 pure-NumPy/SciPy core carries project test coverage of
-92.47% (gate $\ge 90\%$), with every stochastic step threaded
+92.41% (gate $\ge 90\%$), with every stochastic step threaded
 through a single seeded `np.random.default_rng(0)`.
 [@sec:reproducibility] records the full environment fingerprint, and the
 expected-free-energy identity that underwrites the active-inference substrate is
@@ -3386,10 +3386,10 @@ First, the descent. On a contaminated colony the free energy falls monotonically
 from 3.2458 to 2.3780 (a drop of
 0.8678 over 11 block-coordinate
 iterations, converged: Yes), with a largest single-step
-*increase* of 8.88e-16 — machine zero, the numerical witness
+*increase* of 0 — machine zero, the numerical witness
 of the descent theorem ([@sec:supp-theorem]).
 
-![Variational free energy $F(q, a)$ as a function of block-coordinate descent iteration. Source relation: original project objective-descent diagnostic; estimand: free energy in nats by iteration; uncertainty: none for the deterministic seeded run. The trace is a single `variational_aggregate` fusion of a $7$-agent contaminated colony (robustness $1.50$). The x-axis is block-coordinate iteration number and the y-axis is $F(q, a)$ in nats. Open triangles joined by a dash-dot path identify the variational trajectory, a filled triangle marks the terminal iterate, enlarged open triangles mark the endpoints of the largest observed descent step, and a dark dotted horizontal rule marks the final stationary level; these shapes and line patterns duplicate color. The curve is monotone non-increasing across all recorded iterations (largest single-step increase: $8.88 \times 10^{-16}$ nats, at machine precision), and the implementation reports converged status Yes at $F=2.3780$ nats. Iterations are ordered states of one deterministic run, not independent replicates, so no resampling interval applies. This trace verifies descent only for the executed path; it does not certify a global optimum, exhaustive basin search, or the separate `robust_aggregate` heuristic.](../figures/aggregation_descent.png){#fig:aggregation-descent data-slide-manifest="../figures/aggregation_descent.slides.json" width=80%}
+![Variational free energy $F(q, a)$ as a function of block-coordinate descent iteration. Source relation: original project objective-descent diagnostic; estimand: free energy in nats by iteration; uncertainty: none for the deterministic seeded run. The trace is a single `variational_aggregate` fusion of a $7$-agent contaminated colony (robustness $1.50$). The x-axis is block-coordinate iteration number and the y-axis is $F(q, a)$ in nats. Open triangles joined by a dash-dot path identify the variational trajectory, a filled triangle marks the terminal iterate, enlarged open triangles mark the endpoints of the largest observed descent step, and a dark dotted horizontal rule marks the final stationary level; these shapes and line patterns duplicate color. The curve is monotone non-increasing across all recorded iterations (largest single-step increase: $0$ nats, at machine precision), and the implementation reports converged status Yes at $F=2.3780$ nats. Iterations are ordered states of one deterministic run, not independent replicates, so no resampling interval applies. This trace verifies descent only for the executed path; it does not certify a global optimum, exhaustive basin search, or the separate `robust_aggregate` heuristic.](../figures/aggregation_descent.png){#fig:aggregation-descent data-slide-manifest="../figures/aggregation_descent.slides.json" width=80%}
 
 Second, the effective-weight response. As one agent is drifted from healthy toward a
 confident-wrong delta, its normalized influence falls from
@@ -3480,13 +3480,13 @@ Linear→ReLU→Linear→softmax with 16 hidden units. Clients use the
 density-power $\beta$-loss at $\beta = 0.5$ for
 200 Adam steps, and per-test-point predictions are fused with
 `robust_aggregate` at `robustness = 0.5` under PyTorch
-2.12.1.
+2.15.0.
 
 The executed consensus is a valid probability simplex, with maximum unit-mass
 deviation 2.22e-16, and repeated seeded runs are bit-identical
 (Yes). At contamination 0.40, held-out
 consensus accuracy is 0.558 for the $\beta\to 0$ client and
-0.545 for the $\beta=0.5$ client.
+0.548 for the $\beta=0.5$ client.
 
 This single-seed endpoint demonstrates API transfer and deterministic execution,
 not posterior-uncertainty inference, model-class universality, or a robust-loss
@@ -4456,7 +4456,7 @@ FedGVI study at source-comparable scale, and test whether the client-side
 bounded-loss behavior survives capacity, optimization, and posterior-family
 changes.
 
-Finally, move from local transport to multi-machine execution with
+Future work can extend local transport to multi-machine execution with
 explicit threat models, authentication, failure handling, and privacy claims;
 none should be inferred from the current bit-identity result.
 
@@ -4546,12 +4546,12 @@ rendered.
 | Field | Value |
 |---|---|
 | Python | 3.12.15 |
-| NumPy | 2.4.2 |
+| NumPy | 2.4.6 |
 | SciPy | 1.18.0 |
-| PyTorch (MLP complement) | 2.12.1 |
+| PyTorch (MLP complement) | 2.15.0 |
 | Platform | Darwin arm64 |
-| Config hash (SHA-256, first 16) | edc5644854c9e524 |
-| Reproducible build epoch (UTC) | omitted (unreleased reproducible build) |
+| Config hash (SHA-256, first 16) | b6f30ddce65c6a18 |
+| Reproducible build epoch (UTC) | 2026-12-13T00:33:04Z |
 
 : Software and configuration fingerprint for the hydrated manuscript. The build epoch is derived from `SOURCE_DATE_EPOCH`; an unreleased build records an explicit omitted sentinel rather than wall-clock time. {#tbl:repro_env}
 
@@ -4593,11 +4593,11 @@ insufficient.
 
 **Acceptance criteria.** 287 total, 283 passing.
 
-**Project test suite.** 3998 collected cases; the bound successful
+**Project test suite.** 4156 collected cases; the bound successful
 receipt records zero failed cases. The project no-mocks policy remains a
 separately executable source contract.
 
-**Combined line and branch coverage on `src/`.** 92.47%,
+**Combined line and branch coverage on `src/`.** 92.41%,
 achieved by the bound full gate with branch measurement enabled. The shared
 coverage threshold is $\ge 90\%$ on this combined measure.
 
@@ -4962,7 +4962,7 @@ energy after each iteration. The descent falls from
 $F = 3.2458$ to $F = 2.3780$ (a monotone drop
 of $0.8678$ over 11 iterations,
 converged: Yes); the largest single-step *increase* is
-$8.88 \times 10^{-16}$, machine zero — the monotonicity of the theorem,
+$0$, machine zero — the monotonicity of the theorem,
 witnessed numerically and drawn in [@fig:aggregation-descent].
 
 For the effective-weight diagnostic, one agent is drifted from healthy toward a confident-wrong
@@ -6557,7 +6557,7 @@ uncaptured row is only “not found within this search budget.”
 # References {#sec:references}
 
 The bibliography lives in
-[project bibliography source](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/manuscript/references.bib)
+[project bibliography source](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/docs/manuscript/references.bib)
 and is read by Pandoc during rendering. The combined PDF path invokes
 `--natbib`, so citation markers become LaTeX citation commands resolved against
 the bib file. HTML, reveal.js, and other non-LaTeX reader surfaces use

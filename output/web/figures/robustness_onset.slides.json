@@ -3,49 +3,49 @@
     {
       "alt": "byzantine: complete reference and pooled display-preset curves with their source-supplied seed bands and onset marker.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "b3cfc5e2db7f0cbbc5dd449827234703524c8d95aaca432b3149d0aa6de645e8",
+      "sha256": "90fb07f0c617cd049223941e50ff8009dbcc88801bc9142b02bbc2462941c657",
       "src": "../figures/robustness_onset.slide-mechanism-1.png"
     },
     {
       "alt": "byzantine. Onset: 0.4. Gap at maximum rate: -0.016. Each curve has its own 95% seed-bootstrap band.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "c6ac67ef8c08f198d18b775a4d380772c44b0b9294adc7eb2d95ad69c3d26b8c",
+      "sha256": "a9be5b421e9f62273135802213b33f48f675067b7c34915c6a4708d77eeae87e",
       "src": "../figures/robustness_onset.slide-mechanism-1-notes.png"
     },
     {
       "alt": "Arrow: declared byzantine veto cliff near the penultimate rate. The onset window does not establish universal robustness.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "72ffdfc3e512dcfa0184cd5ba8267553a9db63f2980cb39a4276bc9f1e590454",
+      "sha256": "29bbb7fec82ecedc7838370e50d36c9a983ec0feb424254d3b5cddaac4acbd8a",
       "src": "../figures/robustness_onset.slide-veto-cliff.png"
     },
     {
       "alt": "confident_wrong: complete reference and pooled display-preset curves with their source-supplied seed bands and onset marker.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "23b4d9aa748866660de7a340956414684419e776bee705e5d042d02a6f99da3f",
+      "sha256": "8da0ae09270f74fa2d4043fb4ab3980dd385aeb6b698aec6bbb10a2dc84b3bf4",
       "src": "../figures/robustness_onset.slide-mechanism-2.png"
     },
     {
       "alt": "confident wrong. Onset: 0.6. Gap at maximum rate: +0.110. Each curve has its own 95% seed-bootstrap band.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "e2c66f7b35b7502e6516598e44079a4ea2fd25e412e396c8427c92698c08c5a3",
+      "sha256": "67b13c1bf5841f5abc2fc999c7f932fc61a814e70c4d9289fbcf1a0d87a62517",
       "src": "../figures/robustness_onset.slide-mechanism-2-notes.png"
     },
     {
       "alt": "drift: complete reference and pooled display-preset curves with their source-supplied seed bands and onset marker.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "d711040df80fc1ae16943fa9bd919dac20b761147b637cfd4a8e3d4f77ea5d39",
+      "sha256": "1b415c86d9a184c4bc95978121293e8a3cd43b392a3d71585230b4c8cb1e041d",
       "src": "../figures/robustness_onset.slide-mechanism-3.png"
     },
     {
       "alt": "drift. Onset: 0.6. Gap at maximum rate: +0.110. Each curve has its own 95% seed-bootstrap band.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "acf57177cd980d526dc169579cc50903b9b230d22b7b997c3a3f5714e6b3256c",
+      "sha256": "863dc928bcd0628e39fe9375e1f0d9196f12a4482dc66977522bed5b2fec2fd3",
       "src": "../figures/robustness_onset.slide-mechanism-3-notes.png"
     },
     {
       "alt": "Filled circles / solid: reference log pool. Open squares / dashed: pooled display server preset. This selected display curve is not a fixed-preset confirmatory contrast.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "ec76c97507593d9c7a497b5d7f5bf5af509a7ed76f7f11b52819515c44772e00",
+      "sha256": "059e8adc06acc457f76ef1f4cc91eb320a2d7e96793fb95c04ab454098d58dda",
       "src": "../figures/robustness_onset.slide-key.png"
     }
   ],

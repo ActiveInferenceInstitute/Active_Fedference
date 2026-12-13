@@ -3,115 +3,115 @@
     {
       "alt": "Private update: local q1: nine-cell topology; cell 1 is hatched. Schematic only, no measured probability scale.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "489fb41121f880f2ba860dbbea4a6a9d7ba6cae2e585bc3378c642f405bd6ec7",
+      "sha256": "7beda613729f113986adb89bbd7ff477ea1bf0bfeeaf55a4f4dcb67ad33460fb",
       "src": "../figures/message_passing.slide-posterior-1.png"
     },
     {
       "alt": "Local posterior q1 \u2192 Posterior-only broadcast: Private outcome stays local; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "1d23a913c76fcc729b3d8c5a1ee2ac31e546e6b4d933bad8a09e9d0baf3ace49",
+      "sha256": "fed426d28f6e35c89b9245f1fe1e843f2d7c44c2c7ca9ca5e20c6757fdd03e96",
       "src": "../figures/message_passing.slide-broadcast-1.png"
     },
     {
       "alt": "Private update: local q2: nine-cell topology; cell 5 is hatched. Schematic only, no measured probability scale.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "250ff4e725c1e1d854258e9a532de7c02f83285cb7370cf480de829bdfd6039e",
+      "sha256": "886097c8be7f3f0f4b22e3229a1d5c670970ad1a556488b150f2a29b5d8201bd",
       "src": "../figures/message_passing.slide-posterior-2.png"
     },
     {
       "alt": "Local posterior q2 \u2192 Posterior-only broadcast: Private outcome stays local; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "ef658522de8637bba01c300185bf510999fb6418b1a0fc9cf9b2e4afc5ae2a70",
+      "sha256": "6ab1de1bfdceffb8cc1b89b808d1391d627873244966a73ce6b9b464837a479e",
       "src": "../figures/message_passing.slide-broadcast-2.png"
     },
     {
       "alt": "Private update: local qn: nine-cell topology; cell 9 is hatched. Schematic only, no measured probability scale.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "5e75ca3efe958c510de249bb685f334723d81526aeb99ea7e2508198d9c1ef35",
+      "sha256": "08c8ce310b79d312c8f7056420fc4be7bbf35923e5627fe69ecf13607752e44d",
       "src": "../figures/message_passing.slide-posterior-n.png"
     },
     {
       "alt": "Local posterior qn \u2192 Posterior-only broadcast: Private outcome stays local; data_dependency.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "d1dd808e16fae211cb0067ee4d1f11a856364013e3c023672ccb565d073c731d",
+      "sha256": "539cd1d34f65a9cff9ed3f1f3b06f32a8f9120b689eab5cf3e578055d9550fda",
       "src": "../figures/message_passing.slide-broadcast-n.png"
     },
     {
       "alt": "Client route: NLL/KLD/\u03b2 = 0 is a project recovery identity.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "e643458f6b9af2c8008e9ea7282a5b1e655ce952b0980537039d94963130319a",
+      "sha256": "5f4f79bb88d726bad63eac0894c00dc327658cd58e45f2d4a4dac1b7bd657230",
       "src": "../figures/message_passing.slide-client-recovery.png"
     },
     {
       "alt": "Robust client losses: source theorem under its assumptions. Client guarantees do not transfer to server routes.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "8e55f88d85f5ee7a59415c3f01333e6a76898debf2b691f7f09b419afe790792",
+      "sha256": "5fdf1afd060b8a0a03944954c6594ae052b0eeb2ac14b3bedf6435e4fca96c8e",
       "src": "../figures/message_passing.slide-client-theorem.png"
     },
     {
       "alt": "Protocol-v1 payload: categorical posterior q(n). No private outcome o(n) is broadcast.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "47c1c47c6baa0111069fa06f3c941d01da1723f55df9c910ae484938f5a3c0c5",
+      "sha256": "a8238f33071b498c958f1b4bed96d5c4e56d2b15dc35be7cdacb74af8a87ceab",
       "src": "../figures/message_passing.slide-transport.png"
     },
     {
       "alt": "Posterior-only broadcast \u2192 Log-linear pool: N \u00b7 Server route; naive.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "6c11db6eff8fcbe8e37365df4c0f75c12729a7a9a06ad6dc8c6b5ec096b2ae43",
+      "sha256": "a903a21c8058f077fe8d259af4fea5635509b96e6444cc98cffc9eb0d4ec4115",
       "src": "../figures/message_passing.slide-route-naive.png"
     },
     {
       "alt": "N: softmax of the weighted sum of log posteriors. Qualified categorical Eq. 7 specialization.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "14ef519313c8891a26068a83b7e7aab53bcffbe8b7d6eec28ec9c3952f3d14ef",
+      "sha256": "b4c8d94d4e94d58005c7b9c301535ddfddffdb208f73d5f2250d983c6c866055",
       "src": "../figures/message_passing.slide-owner-naive.png"
     },
     {
       "alt": "Log-linear pool \u2192 Recipient n: N \u00b7 Senders m \u2260 n only; naive.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "c9a8231b20c97360190161045cfcff693271d18b79999cac3a7c35633d180bf1",
+      "sha256": "6bbfc6c85ddba687b84b1e699193f621c086ca4fe164229fb4d242792a6303e7",
       "src": "../figures/message_passing.slide-return-naive.png"
     },
     {
       "alt": "Posterior-only broadcast \u2192 Heuristic robust: H \u00b7 Server route; heuristic_robust.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "18b19c4e6dc64917c8e267557bc9ec7fb97ab772d35b9dc5c00382dbef3bffe2",
+      "sha256": "b4a0196e3f50cddacd81b91463b42a9e6e5f71229cfd9a2e5b8ba72f001918cd",
       "src": "../figures/message_passing.slide-route-heuristic-robust.png"
     },
     {
       "alt": "H: robust_aggregate uses configured divergence reweighting. Conditional heuristic evidence.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "8fbfdaf49241ec9f75e65f8b20f5c8343f4ee0487d80c7ac4c462648c07d5921",
+      "sha256": "1f0834872b72c4c30ec1683eca733143e47a5c8d80e6fdbae998feca33a30fd0",
       "src": "../figures/message_passing.slide-owner-heuristic-robust.png"
     },
     {
       "alt": "Heuristic robust \u2192 Recipient n: H \u00b7 Senders m \u2260 n only; heuristic_robust.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "8bd9faf85c9bbb4faefe29c7fd1b81294c55f046d4c7ce211c1757d0a2ab1a86",
+      "sha256": "d98ea865613edc7aa80e885212717e2d31669a30bf884979988f13d7af8ea0a9",
       "src": "../figures/message_passing.slide-return-heuristic-robust.png"
     },
     {
       "alt": "Posterior-only broadcast \u2192 Variational server: V \u00b7 Server route; variational.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "5a0f7efa36c5a28bf5ac0cb2074e5c66c0cfc60d6730c50216ecad24708328f7",
+      "sha256": "4e39e114ac2ee834f1e8a21186d0e79dca15130ca73a4c95e9f54bbce313aead",
       "src": "../figures/message_passing.slide-route-variational.png"
     },
     {
       "alt": "V: variational_aggregate uses q,a block updates of F(q,a). Objective-backed weight property.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "65f93e5c40e91b0bed48e86c519b600eaacfe3b0ca0c0bfe5ecb79e3c24d52cb",
+      "sha256": "773f9b6417338ae62dd190464b9a9f871a1418dbcc6763f037976e14ee024d19",
       "src": "../figures/message_passing.slide-owner-variational.png"
     },
     {
       "alt": "Variational server \u2192 Recipient n: V \u00b7 Senders m \u2260 n only; variational.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "637f3283cec5e7c8afd42dd49f65290a86c74d0209863d54ca251c12d2da3b43",
+      "sha256": "979205d71df9a036e950c6ebdff707d90b29be842420df1da13c0c102ee23368",
       "src": "../figures/message_passing.slide-return-variational.png"
     },
     {
       "alt": "Deterministic protocol schematic; no empirical estimate or uncertainty interval. Self-exclusion is preserved. The Eq. 7 bridge does not reconstruct the full source protocol.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "091179f9fe1d75fae467e20f1e62423b8913799f8a07ede1d922be2983e8f630",
+      "sha256": "cad263527296ff097cd00aae68c868369779c902072d67ac01a87d59ae49b4df",
       "src": "../figures/message_passing.slide-scope.png"
     }
   ],

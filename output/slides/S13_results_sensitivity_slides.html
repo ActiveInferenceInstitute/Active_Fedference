@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -490,14 +516,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-1-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="154a48d1f3d7883c1f8a87909739ed74e55f9a550422955e0b2897ba63c7b109"
+data-slide-label-source-sha256="9d87d3f66829a29d60b4e746d8969fe48ba0b715efe13d69e9469908e4921184"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -512,14 +538,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-1-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="6422db1dae382f60f6b0a78817da1c783af35cbe7fc5ff5bdbbd1044b1561e49"
+data-slide-label-source-sha256="7e6cd793aaf37a47287bbaaadf990d718abb66ce8f666fdfb2a8099fdc26a371"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -534,14 +560,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-2-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="f3d6e6cbd5cadfae73f8f3d8176e21cdfed15d28df01663552e3363a0b25eeaf"
+data-slide-label-source-sha256="74b43ca4690abd51cf9877cd5b41a0f04e6e6c6f337c899ca30d9d979f81f4c4"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -556,14 +582,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-2-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="072873a529b6627e518903ba7c9d157de81e28c7f86b92576bf3eae17243c6a9"
+data-slide-label-source-sha256="8d631a9525ee385bd13fe964b18ede6f5d46900f3b8b098614598aa06a9c3762"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -578,14 +604,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-3-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="f83db211b7788ecc5e07b4d37194cb092e16e6b37dfbf171d7c5eab4fe20a6a2"
+data-slide-label-source-sha256="66e464e1eaffcf3675a67389c914a305b84d33e94af6bc338f28128205626fd9"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -600,14 +626,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-3-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="a49213f91d2f28fd0147efaba7ad50ab2c07d798219ac75206054743e0ba2cd9"
+data-slide-label-source-sha256="b83ee1c455545313480b9fe4282d7a088f90c67ef292f7b11eeaada31df60258"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -622,14 +648,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-4-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="ba7583c926f83fd17f841d368acd73622ee8500428b8277483eacf63d7f4827d"
+data-slide-label-source-sha256="b207785a10633dcdb33a2c7273a9437d7c0ed19e6f34f2e27155b5d25db42845"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -644,14 +670,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-4-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="899e5bdd89edf050f7a0666897289f3e12ae321bbb30d0ab1c196634893a8641"
+data-slide-label-source-sha256="2ae8f585d7865ea29e2fbafd12890c593fb83492620e7cad5ea80984b0d79a3b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -666,14 +692,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-5-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="3dec8c69e2cc85e0678a8af239e759c387f84572cb0f838ddaf7e4cdcf482183"
+data-slide-label-source-sha256="79c5233e10c991b3f71ab14735ef3b408b68657f820cdd6e85d3151df52cc94f"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -688,14 +714,14 @@ src="../figures/sensitivity_heatmap.slide-sharing-acuity-5-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="6ae252a6c4bf939b36d5eace32d884893f8d80d20e15a0bd4b0c3329894fa978"
+data-slide-label-source-sha256="ea7325a76603ea3d9533b2602ed9ba7d5587503c284da59ae25aae6df646853d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1246"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8216374"
+data-slide-figure-intrinsic-width="1248"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8139535"
 alt="Sharing, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -709,14 +735,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 16" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0432e9f51cf9c07c5b10a4ba008ccb62fff91bc9acbfb47a8db280d0b6dea373"
+data-slide-label-source-sha256="628040cced35cb1f77c52ccd1a5a3cea7f9dd9725c5fb98c0a727de917129358"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1276"
-data-slide-figure-intrinsic-height="256"
-data-slide-figure-intrinsic-aspect="4.984375"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.6064982"
 alt="Sharing: max |gap| = 0.586; positive cells above the display band = 19/25." />
 </figure>
 </section>
@@ -731,14 +757,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-1-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="32135c13f0fe6c9f1ba4dba1f123bc5328ddf625195fdb826b5b7d1bcfd5b3a8"
+data-slide-label-source-sha256="a902276f516f882341af5727ef7a61e0e96a632b46eb8f1b57c43d4a1c880930"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -753,14 +779,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-1-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="861575268b25ee17aa6eb5f42d3fbd3fc44f819b62d1cd4650aa5cfc2f929382"
+data-slide-label-source-sha256="23d879942ac94bedd3c6a3ba59976924f0bd02b9185338723b22445f62e1d449"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -775,14 +801,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-2-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="00c035d09cd524c6ab51d9cceaf51fbc5b96f922b76b3633d5afdbb2c2f7cc78"
+data-slide-label-source-sha256="b03b10366ea21fa99a5682eff0d12a6dccfc28d3a86694b1800175c1502e134e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -797,14 +823,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-2-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="cb16ad43cfbfb0c5d1e441ca82ce910732ed2a8bbf47c0ac243b5a7c4ee162c3"
+data-slide-label-source-sha256="291e43f221e9f9e4f3219400b952ebe4de2601493128a0bcbe586290b00a017a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -819,14 +845,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-3-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="f9e53403e229c65b189f566590342d08c0b8709199907e43bcbb36dd289be9c5"
+data-slide-label-source-sha256="0b6cd36cf2e8dc496646ab82261f6f14689c45dda6ea74ef7407a5d92e8f12bc"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -841,14 +867,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-3-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="c7a1525acc036f92f43b32c598888d582597ed2740f76ff5dc36a95076678b28"
+data-slide-label-source-sha256="45d0d3b66af232b8aa0f8f91d51e6e5a6f83cb7884997684fbeb1332135b0221"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -863,14 +889,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-4-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="c0e677e86f6964e10f881533d479150263bffb34623ce5fef0215d4588580cd2"
+data-slide-label-source-sha256="123c16d94e2b2c5c5edfe46609e690b9ae9198f16b5be1e60f0e31f835a2d48a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -885,14 +911,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-4-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="425d73c3172a2750786deed8df63d774c8a345f382e8fb4a332ee95690a6a696"
+data-slide-label-source-sha256="889c93ea5b6556f867611025f81fa6d0dad29a86537ca929886250b37924ddaf"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -907,14 +933,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-5-columns-1-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="d2cc2671b5c2e89d9763d187976aedd1103f6120f5d550239be2af2a14ea34e6"
+data-slide-label-source-sha256="722fdd1bb710d54a7b4d1c9f4804146c8c8e3000074056e208e8faf8c5767bb5"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -929,14 +955,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-acuity-5-columns-4-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="cade649f8978478db4b6a6be173fbb8221eb9b17c3ac60aef70aabae5bf1252e"
+data-slide-label-source-sha256="ea9e99e5556cf9f00c7b89e662edc13c69365b46a0f0855fc2a41cda11a76da3"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1289"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.8845029"
+data-slide-figure-intrinsic-width="1291"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.8764535"
 alt="Hierarchy, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch." />
 </figure>
 </section>
@@ -951,14 +977,14 @@ src="../figures/sensitivity_heatmap.slide-hierarchy-summary.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="bebcace26cf0fd389783f7a1479004653e1fdf7d1c5f2cc19926282dd7ad647a"
+data-slide-label-source-sha256="fba27390738d3498183a2face57bb1ed614fd9d130c7d528a08f139509f148d0"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1090"
-data-slide-figure-intrinsic-height="256"
-data-slide-figure-intrinsic-aspect="4.2578125"
+data-slide-figure-intrinsic-width="1089"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="3.9314079"
 alt="Hierarchy: max |gap| = 0.450; positive cells above the display band = 4/25." />
 </figure>
 </section>
@@ -972,14 +998,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 28" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="713f25212a37f83ef3223d2a0bbdba1402eb51ce6f4eb2121abe74179bfbea8b"
+data-slide-label-source-sha256="6192167dd13edb31dfe61ca071aa0b023d7e9fd0f47ccba786e114cc9c99b1ef"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1094"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.6945813"
+data-slide-figure-intrinsic-width="1090"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.4885845"
 alt="Sharing: communicating minus isolated accuracy. Hierarchy: hierarchical minus flat location accuracy. Positive and negative values retain their sign." />
 </figure>
 </section>
@@ -993,14 +1019,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 29" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="377e6e0b97746779b54c5e02d26bb0fdcf3263784685afa8178673ee447c7684"
+data-slide-label-source-sha256="89909e814811362882c72dbed21d688d6f9d0becb332a79a02644d09ff435f63"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1315"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.9848485"
+data-slide-figure-intrinsic-width="1312"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.67507"
 alt="Common signed color scale: [-0.5861, 0.5861]. Every cell prints its value; panels keep original acuity and colony ordering." />
 </figure>
 </section>
@@ -1014,14 +1040,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 30" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="33141b09983512b3ae7ef0c56cb857f6cc02521b12fef139fa316e3a1a806010"
+data-slide-label-source-sha256="b092bcf3904afcda4452188779e339cf7f1d829da74465aced9e6a75f0bb11a2"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1297"
-data-slide-figure-intrinsic-height="485"
-data-slide-figure-intrinsic-aspect="2.6742268"
+data-slide-figure-intrinsic-width="1292"
+data-slide-figure-intrinsic-height="519"
+data-slide-figure-intrinsic-aspect="2.4894027"
 alt="Hatching uses unrounded gaps: |gap| ≤ 0.05. Printed values are rounded; equal printed values can have different hatching. It is not a CI, significance test, unreliability flag or proof of zero effect." />
 </figure>
 </section>
@@ -1036,14 +1062,14 @@ src="../figures/cross_study_summary.slide-fraction-study-1.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="f3598955264ab23a23b8afce071d50f3a3d1424021e82505dd7cd2460523e51d"
+data-slide-label-source-sha256="286464b5667b7b690ba2a51ecae6476a989c0129cf67f2601b09c7ef77eb890c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 1
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 1
 Belief sharing: mean and seed-bootstrap interval on the shared fraction facet scale." />
 </figure>
 </section>
@@ -1058,14 +1084,14 @@ src="../figures/cross_study_summary.slide-fraction-study-1-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="113b29dfb738f745790e03b8176949c8612eec65adffd53bf39323d9b297dbf9"
+data-slide-label-source-sha256="07d7cc4ba62b04bc2763ccd944fc845e14581aee31769a5a6eaddd0768800848"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1295"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.0984252"
+data-slide-figure-intrinsic-width="1292"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.6642599"
 alt="Study 1 Belief sharing. Mean +0.437; 95% interval [+0.4034, +0.4675] fraction." />
 </figure>
 </section>
@@ -1080,14 +1106,14 @@ src="../figures/cross_study_summary.slide-fraction-study-2.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="9825baa42d5e25b90a5b5972fa4d1e1cedf66f3f78c713c1329ff03506944651"
+data-slide-label-source-sha256="fdd317f66512ed5c42f75b83a3c5fb39e971fe15a381e36d617ddb9ec8c30369"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 4
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 4
 Within-run
 display-selected maximum: mean and seed-bootstrap interval on the shared fraction facet scale." />
 </figure>
@@ -1103,14 +1129,14 @@ src="../figures/cross_study_summary.slide-fraction-study-2-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="bc18e7156b693b503256b68a6abfa8fbe880494f0b4486913e6ca9af81102be0"
+data-slide-label-source-sha256="9c98192762995de52b4d00448d91b9e2241935c4ca73dd50074f94aef04b962c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1384"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.4488189"
+data-slide-figure-intrinsic-width="1380"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.9819495"
 alt="Study 4 Within-run display-selected maximum. Mean +0.1175; 95% interval [+0.109, +0.1262] fraction." />
 </figure>
 </section>
@@ -1125,14 +1151,14 @@ src="../figures/cross_study_summary.slide-fraction-study-3.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="8f13c51137b8cbab150ec5737a48e2ad726a880757768ee042d8d80c355b5fb3"
+data-slide-label-source-sha256="3e91203ad0c711e404e16938f9001ace8073a465c59c72fc87c4d50244fa2d7a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 5
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 5
 Moving world (EFE): mean and seed-bootstrap interval on the shared fraction facet scale." />
 </figure>
 </section>
@@ -1147,14 +1173,14 @@ src="../figures/cross_study_summary.slide-fraction-study-3-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f1ad54fbf5154f2a49599334635b5f5bb89048e379d3424c2ba4dabdfa4a8077"
+data-slide-label-source-sha256="c48655ca5f48a6ac58354cb84239ae7dfb52ed67ed28bdcbd2087921725b6dd3"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1187"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.6732283"
+data-slide-figure-intrinsic-width="1184"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.2743682"
 alt="Study 5 Moving world (EFE). Mean -0.01758; 95% interval [-0.02305, -0.0125] fraction." />
 </figure>
 </section>
@@ -1169,14 +1195,14 @@ src="../figures/cross_study_summary.slide-fraction-study-4.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="abc976c12c03cd994bfbf7aa57fe07490c74f87826c573051bcca2af229984a7"
+data-slide-label-source-sha256="d91557fbcf8a66550886ce353dd1ba280c0ba3443a36e2a5653727fcce1d0cc9"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 6
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 6
 2-level hierarchical POMDP: mean and seed-bootstrap interval on the shared fraction facet scale." />
 </figure>
 </section>
@@ -1191,14 +1217,14 @@ src="../figures/cross_study_summary.slide-fraction-study-4-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="399454b9283a17928cfcff521e218105932080488804ef76cfc2e1435f991123"
+data-slide-label-source-sha256="ec5c727cd204ff787ac6ed2e38453f855c4f6b01975a20ef2f47746c27563ecc"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1232"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.8503937"
+data-slide-figure-intrinsic-width="1229"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.4368231"
 alt="Study 6 2-level hierarchical POMDP. Mean -0.006641; 95% interval [-0.0125, -0.001172] fraction." />
 </figure>
 </section>
@@ -1213,14 +1239,14 @@ src="../figures/cross_study_summary.slide-fraction-study-5.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="6b00b5ec0be300f0a9ab43cdde55e4e1a61536ee218982129d29590c52e1671a"
+data-slide-label-source-sha256="2daa9a50d1cf0b5244ceea834297f7f9d11d912a263dcf4fd75edf9193391d14"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 7
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 7
 3-level hierarchical POMDP: mean and seed-bootstrap interval on the shared fraction facet scale." />
 </figure>
 </section>
@@ -1235,14 +1261,14 @@ src="../figures/cross_study_summary.slide-fraction-study-5-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a10369d791d56dffa9e389d9595d1240fc4be0027ad963725772fe81433fe2c2"
+data-slide-label-source-sha256="dc1eb3e74075c870117cf38ff5dccc44a7e111b4d2160f4df9c96bd3ee672b26"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1232"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.8503937"
+data-slide-figure-intrinsic-width="1229"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.4368231"
 alt="Study 7 3-level hierarchical POMDP. Mean -0.007812; 95% interval [-0.01445, -0.0007813] fraction." />
 </figure>
 </section>
@@ -1257,14 +1283,14 @@ src="../figures/cross_study_summary.slide-fraction-study-6.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="560790b4f6d491b2f939381a5e626008ba0d52554885116f000e2596665f88b7"
+data-slide-label-source-sha256="3eace4d1d0dc634b897e39d3de600fa54e9596a992978c3f8955edc0bbfb0750"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 8
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 8
 Sensitivity sweep: mean and seed-bootstrap interval on the shared fraction facet scale." />
 </figure>
 </section>
@@ -1279,14 +1305,14 @@ src="../figures/cross_study_summary.slide-fraction-study-6-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a2f9f6007747e4f13af40e8214743f2011b0d8e46c07e431eac0c10e19cec2da"
+data-slide-label-source-sha256="2bb709bdc5c12719e954bff3483708bfc7440b0313c07646109dfa8b5b8352df"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1158"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.5590551"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.1805054"
 alt="Study 8 Sensitivity sweep. Mean +0.2433; 95% interval [+0.2411, +0.2455] fraction." />
 </figure>
 </section>
@@ -1300,14 +1326,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 43" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="c4e73274d3ee100e6fa5c403fe7fe9224065b863c0ef776e445648d955c1ec33"
+data-slide-label-source-sha256="d598698eb445a33ffe95163feafd7928d67275a27f0c21e45b5e117eb064c6a1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 2
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 2
 Language acquisition: mean and seed-bootstrap interval on the shared nats facet scale." />
 </figure>
 </section>
@@ -1322,14 +1348,14 @@ src="../figures/cross_study_summary.slide-nats-study-1-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="9c82d6109e1313f6ebb88eeccc9c25c822fcb2e300c7d81a7a5506dd4eaab802"
+data-slide-label-source-sha256="54835a3d59656d246965ed461a6d6230eedd9fc7a610dd6166d34c665b534564"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1284"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.0551181"
+data-slide-figure-intrinsic-width="1282"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.6281588"
 alt="Study 2 Language acquisition. Mean +3.42; 95% interval [+3.42, +3.421] nats." />
 </figure>
 </section>
@@ -1343,14 +1369,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 45" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="9c5d711bfd3a23dbb0184c23665490ca0946570fcd781c2ae71bee73ae98aad6"
+data-slide-label-source-sha256="3f1281a03a648a5c737a8cbf177cb207e8fffe5031e5178b4c0492f43d945cd8"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 3
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="1.7311047" alt="Study 3
 Configured BMR
 sign control: mean and seed-bootstrap interval on the shared nats facet scale." />
 </figure>
@@ -1366,14 +1392,14 @@ src="../figures/cross_study_summary.slide-nats-study-2-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ea0883352adb1229f4ec6aa285a3637f598335b1c1078fa0ccc17beea83a5de9"
+data-slide-label-source-sha256="aecd4c5d3aaeb6d8f71a100997c47fdc97f0dbc77276717523f2ba6d749f3864"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1292"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.0866142"
+data-slide-figure-intrinsic-width="1288"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.6498195"
 alt="Study 3 Configured BMR sign control. Mean +3.716; 95% interval [+3.71, +3.722] nats." />
 </figure>
 </section>
@@ -1387,14 +1413,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 47" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="64f3f6ecd076e12747f9bac8ec947124e39603e4081aaa63b577f61fe0a95a32"
+data-slide-label-source-sha256="123a7b08c85927c3ab5d46b3a0e916b5f63ee6bd85010919c0953925c71a0e69"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
 data-slide-figure-intrinsic-width="1191"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="1.7412281" alt="Study 9
+data-slide-figure-intrinsic-height="687"
+data-slide-figure-intrinsic-aspect="1.7336245" alt="Study 9
 Parameter recovery: mean and seed-bootstrap interval on the shared R-sq facet scale." />
 </figure>
 </section>
@@ -1409,14 +1435,14 @@ src="../figures/cross_study_summary.slide-rsq-study-1-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f7a92c677d0013f88d4b513a7dd7aef2cbc833e539a9940a05bda3c61ebfe068"
+data-slide-label-source-sha256="ea95fd031b1cd5ce1cc50cecc9f6b901f439744193cb89737eb3872c5d12c38d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1197"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="4.7125984"
+data-slide-figure-intrinsic-width="1192"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.3032491"
 alt="Study 9 Parameter recovery. Mean +0.8861; 95% interval [+0.8716, +0.9005] R-sq." />
 </figure>
 </section>
@@ -1430,14 +1456,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 49" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="00e4ec64858c42abbc8929f812df9f8d296f5d81f99c1352a7db4de84db47eab"
+data-slide-label-source-sha256="558af8ae0d01e2b861ebb2f1c2d64fd704e644c6e833c92cd2307596fe5b92a4"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1215"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.6818182"
+data-slide-figure-intrinsic-width="1208"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3837535"
 alt="Separate harmonized seed-level rerun: n = 128 independent seeds. Whiskers are 95% percentile-bootstrap intervals." />
 </figure>
 </section>
@@ -1451,14 +1477,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 50" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="cf12951a20d59ad3bf0a8bf4b5bbc1b6797cff477332e8777f0acde51f5326ad"
+data-slide-label-source-sha256="08cc77bafb2ca6ad84be1ea2362abe52ffb4ce266ee6a1c7be7fd718c4025aa4"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1126"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.773399"
+data-slide-figure-intrinsic-width="1123"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.5639269"
 alt="/// positive; xxx negative; dots within 0.001 of zero. Hatches describe the mean sign, not statistical significance. Direction remains metric-specific." />
 </figure>
 </section>
@@ -1472,14 +1498,14 @@ aria-label="Pattern 3: a conditional hierarchical contrast, part 51" id="slide-h
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="cb6dccf62d9ba688656b249889b09415f9aafba227204bf39802a8246e00046e"
+data-slide-label-source-sha256="800903c891847dbc6095186c6456cd0d1e9faae380cd354dcb00b88db9acf7bb"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1231"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.0320197"
+data-slide-figure-intrinsic-width="1226"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.7990868"
 alt="Native-unit facets stay separate. R² is a fit statistic, not an effect contrast. No cross-unit ranking; Study 4 is a within-run display-selected maximum." />
 </figure>
 </section>

@@ -723,8 +723,8 @@ configuration from which this manuscript was rendered.
 \setlength{\LTleft}{\fill}%
 \setlength{\LTright}{\fill}%
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\AFSlideTableWidth - 2\tabcolsep) * \real{0.4667}}
-  >{\raggedright\arraybackslash}p{(\AFSlideTableWidth - 2\tabcolsep) * \real{0.5333}}@{}}
+  >{\raggedright\arraybackslash}p{(\AFSlideTableWidth - 2\tabcolsep) * \real{0.4828}}
+  >{\raggedright\arraybackslash}p{(\AFSlideTableWidth - 2\tabcolsep) * \real{0.5172}}@{}}
 \label{tbl:repro_env}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -743,9 +743,9 @@ Value
 \midrule\noalign{}
 \endhead
 Python & 3.12.15 \\
-NumPy & 2.4.2 \\
+NumPy & 2.4.6 \\
 SciPy & 1.18.0 \\
-PyTorch (MLP complement) & 2.12.1 \\
+PyTorch (MLP complement) & 2.15.0 \\
 \bottomrule\noalign{}
 \end{longtable}
 \endgroup
@@ -810,13 +810,13 @@ alone are insufficient.
 \end{frame}
 
 \begin{frame}{Test and coverage evidence\ldots{} (part 2)}
-\textbf{Project test suite.} 3998 collected cases; the bound successful
+\textbf{Project test suite.} 4156 collected cases; the bound successful
 receipt records zero failed cases. The project no-mocks policy remains a
 separately executable source contract.
 \end{frame}
 
 \begin{frame}[fragile]{Test and coverage evidence\ldots{} (part 3)}
-\textbf{Combined line and branch coverage on \texttt{src/}.} 92.47\%,
+\textbf{Combined line and branch coverage on \texttt{src/}.} 92.41\%,
 achieved by the bound full gate with branch measurement enabled. The
 shared coverage threshold is \(\ge 90\%\) on this combined measure.
 \end{frame}

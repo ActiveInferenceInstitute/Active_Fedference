@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -334,14 +360,14 @@ model to shared beliefs</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="331361a516e1b249de333956df9d9e29cc5718f3919fe15bb7528d55835e18f4"
+data-slide-label-source-sha256="98293dfd288155b0c1c4b7b8355e931e09d135a4f20a8b20d585a150ced9352c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1238"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.7515152"
+data-slide-figure-intrinsic-width="1236"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4621849"
 alt="Generative model: D supplies initial
 state beliefs. B maps state and
 action to the next state. A maps
@@ -358,14 +384,14 @@ model to… (part 2)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0bf601bd213b74316be26f2f2e9672ec2447aae0f667440ccfa5f8ce9a20dacb"
+data-slide-label-source-sha256="f5341c1f85a9191d85d05a0c71b21486775ce17425ae1348c07b9709086510f6"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1027"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="5.8022599"
+data-slide-figure-intrinsic-width="1026"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="5.2346939"
 alt="supplies log preferences over
 outcomes." />
 </figure>
@@ -380,14 +406,14 @@ model to… (part 3)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="260dce8e00b26ef8e4323e23cab276cb0299a48da07d6fc785a127e5f481881a"
+data-slide-label-source-sha256="af0d11921dbd7065bf026ca9903ff3f17e2154bee57a431e54437c11a49b4691"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1217"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.6878788"
+data-slide-figure-intrinsic-width="1213"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3977591"
 alt="Observe outcomes, infer a local
 categorical posterior, evaluate
 policies with expected free energy,
@@ -404,14 +430,14 @@ model to… (part 4)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="b71d05f87afb1cfb84be0acd1aab6d2a87411db639b7ae5415e1c4e67dc8bca3"
+data-slide-label-source-sha256="aabdcae80f3f53b035d94665971946d856af160401ed35a7c1aad007da3bd78e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1016"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="5.740113"
+data-slide-figure-intrinsic-width="1013"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="5.1683673"
 alt="arrows distinguish the closed
 perception and action cycle." />
 </figure>
@@ -426,14 +452,14 @@ model to… (part 5)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ce31b502824213032a30192a4f7fcd7c78fb37bb7810d1e6dd703e1871bdc064"
+data-slide-label-source-sha256="2bb6fe7c87fdcbf04b9232fb3490f269ad4fd59aac233c3478d5294117a3a909"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1314"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.9818182"
+data-slide-figure-intrinsic-width="1309"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.6666667"
 alt="Share posterior beliefs, not raw
 observations. Dashed message edges
 take admitted posteriors to fusion
@@ -450,14 +476,14 @@ model to… (part 6)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="6717c2829c1f7ad044c8892470b612b57edf9924e5b772e4c99bf0c45b205002"
+data-slide-label-source-sha256="dbe63716444aa1c8a65eb6481bd5ebf52f7b77c44771e7fe67c849a9ee427f1f"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1125"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="6.3559322"
+data-slide-figure-intrinsic-width="1121"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="5.7193878"
 alt="beliefs, excluding the recipient&#39;s
 own message." />
 </figure>
@@ -472,14 +498,14 @@ model to… (part 7)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="bff6cd29aec956f091fec7d2575a3e011465c9f4923a468b77c514323a4e8523"
+data-slide-label-source-sha256="c074acb4b0230df98e8d49deefe33928bd7cfd0b46970bc0f7ca0be627a44f94"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1255"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.8030303"
+data-slide-figure-intrinsic-width="1254"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.512605"
 alt="The Eq. 7 bridge assumes shared
 positive support, posterior log
 potentials, and fixed weights. It
@@ -496,14 +522,14 @@ model to… (part 8)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="cf68acdddf551ebe557d96fe3eab330458411188bf38ac5b19aea89be67aadb9"
+data-slide-label-source-sha256="da267c10ec5201f6f524c1184dd6abb6655fc6717b54b8bb4f029edef0a2ee63"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1265"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="7.1468927"
+data-slide-figure-intrinsic-width="1257"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.4132653"
 alt="it does not reconstruct the complete
 source protocol." />
 </figure>

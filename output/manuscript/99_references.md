@@ -1,7 +1,7 @@
 # References {#sec:references}
 
 The bibliography lives in
-[project bibliography source](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/manuscript/references.bib)
+[project bibliography source](https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/main/docs/manuscript/references.bib)
 and is read by Pandoc during rendering. The combined PDF path invokes
 `--natbib`, so citation markers become LaTeX citation commands resolved against
 the bib file. HTML, reveal.js, and other non-LaTeX reader surfaces use
