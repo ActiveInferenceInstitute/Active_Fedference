@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -402,14 +428,14 @@ src="../figures/generative_model_schema.slide-hidden-location.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="7c9f21cf73514ca8a8d70392547bff70ab45a1ab9db94a42a223e27123d808b6"
+data-slide-label-source-sha256="50791bb33d9cdd5d2859f363aa5d514e21ceea1b1fbed68a82aa7d1d39b56dd4"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="618"
+data-slide-figure-intrinsic-width="616"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="1.3037975"
+data-slide-figure-intrinsic-aspect="1.2995781"
 alt="Hidden location s: nine-cell topology; cell 5 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -423,14 +449,14 @@ model (part 9)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0c0c5fa03c54b46051aef31fd977dd086106a00450690b80992827d56a4d44bd"
+data-slide-label-source-sha256="353f53b7dd6aab38f1a62ef90f533edb6cdfa1d4c50c250957455bd07454887d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="648"
+data-slide-figure-intrinsic-width="645"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="1.3670886"
+data-slide-figure-intrinsic-aspect="1.3607595"
 alt="Private outcome o: nine-cell topology; cell 5 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -444,7 +470,7 @@ model (part 10)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="70751889781ec1dd5ba4d0354e99b30733984d8560f99f16e3be8515e5fb16dd"
+data-slide-label-source-sha256="0dde6e0c1d57b95780e5d12b0a903723c53106d3c6030e0d94b20c81002b7dc6"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -465,7 +491,7 @@ model (part 11)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="d00cb7a72b075d38cc0ed4100e37763eb65428e3debb68e6137e7ec84e4906f5"
+data-slide-label-source-sha256="e7a1bb6bf8c4e84adc814a7b4fb9d63c135105bb52af61685acb4cc53016eb6c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -486,7 +512,7 @@ model (part 12)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="c7dfcc67f5b65dab06b246441e21fb83bae1b5f3c4f2ea07cb8525e9b4379bfb"
+data-slide-label-source-sha256="68704e5cd4b262d33ed54a2f5589592392380a3fc1148b7dde1118d3ffcbcf25"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -507,7 +533,7 @@ model (part 13)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="22dc6cd91312190d3eb94f6c6da3644d456e952b25805692400c1495d7d2e5bb"
+data-slide-label-source-sha256="7e1ab4c2dd9931c5398f71c5554654476fe4fde81b85724dbe8a0db5b53fdaeb"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -528,7 +554,7 @@ model (part 14)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a64356a9b19a79b24fb5ebc6f4a2fcad9b98d885ea1908b298d122c829db49c3"
+data-slide-label-source-sha256="ab48fea499f6623644c8d2d3650055f07f2bb1d3b168e93666881448d2c84826"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -550,7 +576,7 @@ src="../figures/generative_model_schema.slide-time-sensing.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="243f63c13d7c0c791a32ccfebd21181e231441579294b7baab5878c806649db9"
+data-slide-label-source-sha256="be23b55ada5895ccaa94ca7b37355a981b25aa984b24b0e147d52dd54ba5546a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -572,7 +598,7 @@ src="../figures/generative_model_schema.slide-time-inference.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a91b6ea470dae27689cede429b53ad1901c848f33c2199ce54123dd28c697158"
+data-slide-label-source-sha256="b937575b69a8c364a8c6c6eedf0e5cedb3909bec2c31e7f006d0fba82aaebf31"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -594,7 +620,7 @@ src="../figures/generative_model_schema.slide-time-control.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="98b6069076049b1f13c73072264d51ff2ecb3f8feccc2dbff53d62cfd4fa37c1"
+data-slide-label-source-sha256="6ef989cb5c2957d7df5549c838c4f6a60dba5f993c5f0d59b93a332ed3fd0b85"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -616,7 +642,7 @@ src="../figures/generative_model_schema.slide-time-transition.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0468d78ea60dd10ca17c7b353a19896b886c7953dd528c64c254c656bba336e6"
+data-slide-label-source-sha256="09ab08feffa2f729c182412994c08b185fb7e5c1b6d7e05adeecf4bab4f6d522"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -638,7 +664,7 @@ src="../figures/generative_model_schema.slide-meta-context.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ba9028ab303de34eaa0dbc0989d5dda4204df68a416e1e0f1ac08c4575b6d92f"
+data-slide-label-source-sha256="d0cb1996d87a2aebb8284dc9217ceb661e88fd9630b506fe53e39f748966d5c3"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -660,7 +686,7 @@ src="../figures/generative_model_schema.slide-context-location.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="fd965f82ca9366e3a1fd1e3ab25fea6660e6438ea40a5468d77ab693b92a7de9"
+data-slide-label-source-sha256="ad41de8bd577809234a62296e4b2521e05043dd1e4fd0d7b0728fedcec6250fd"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -682,7 +708,7 @@ src="../figures/generative_model_schema.slide-location-posterior.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="56f7e4a40c80dbf862bb51616c24588f7ec35e9c8039965b8600cab5fb9702c4"
+data-slide-label-source-sha256="7cc266ced44ad4c12d01976a29f0d0e27430fc64f4a5564b257acc05d5a2c971"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -704,7 +730,7 @@ src="../figures/generative_model_schema.slide-context-posterior.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1683519b4669f46e9871c847e3119a5d0b31ed5d1ab013b1f8a000e51bc370fa"
+data-slide-label-source-sha256="7b8c418abc7864a30735628bea2a62c483fd2d60ec1059e612c1598fc3c89386"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -726,7 +752,7 @@ src="../figures/generative_model_schema.slide-meta-posterior.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="6f64c87114ef7da26dda7852bca38339afb92b8c405039a4032e1313f8943187"
+data-slide-label-source-sha256="3b7b10335895bf7a233d0ebc447a4504904fe441dbac70daaa2917a792b08846"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -747,14 +773,14 @@ model (part 24)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="cc5f9a6d163d01c473e625bd1d29e34f120d3a692ca62d4d8c3004272466e3c4"
+data-slide-label-source-sha256="aec28657cd5e82b6a39b8e5b7528c7ba0584d76ec00ce7e17f099618345e4e24"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1230"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.7272727"
+data-slide-figure-intrinsic-width="1226"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4341737"
 alt="Diagonal mass is sensor acuity; residual mass is categorical noise. Raw outcomes remain private; only posteriors are broadcast." />
 </figure>
 </section>
@@ -769,14 +795,14 @@ src="../figures/generative_model_schema.slide-local-equation.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="594a6e87ee7d82bcfa7283b07e0cab1a573b4fbc3a651bdafc13c0a0564f90b6"
+data-slide-label-source-sha256="162d9338a4ce2208e55feb7a2a654d1269f76903911aad13b96c41a05b2da295"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1101"
-data-slide-figure-intrinsic-height="105"
-data-slide-figure-intrinsic-aspect="10.485714"
+data-slide-figure-intrinsic-width="1104"
+data-slide-figure-intrinsic-height="103"
+data-slide-figure-intrinsic-aspect="10.718447"
 alt="$q(s)=\mathrm{softmax}(\ln D_0+\ln A[o,\cdot])$" />
 </figure>
 </section>
@@ -790,14 +816,14 @@ model (part 26)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8f5f9d3b116a998e7b473d2e2b504f9b69f1fd0d2197bede12da9e8eccceabda"
+data-slide-label-source-sha256="fb19b83e940f397b0d7e0cd459fa83c2be72b4ed322e0955ffc128cd9884eadd"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1201"
-data-slide-figure-intrinsic-height="410"
-data-slide-figure-intrinsic-aspect="2.9292683"
+data-slide-figure-intrinsic-width="1199"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.7374429"
 alt="Project recovery identity: robust_aggregate(0) = log_linear_pool. This limit does not reconstruct the full source protocol." />
 </figure>
 </section>
@@ -812,14 +838,14 @@ src="../figures/generative_model_schema.slide-mixture-equation.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1aafe03feedb852763b7286e42d9cd723b6abad438419e274e8f230f86fc5105"
+data-slide-label-source-sha256="a27343ab241548af7125a64758865bcc41414d4a71bb7c0045ce1665dbe3bb43"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="548"
-data-slide-figure-intrinsic-height="174"
-data-slide-figure-intrinsic-aspect="3.1494253"
+data-slide-figure-intrinsic-width="547"
+data-slide-figure-intrinsic-height="171"
+data-slide-figure-intrinsic-aspect="3.1988304"
 alt="$\bar q_1=\sum_kq_2[k]D_{1|k}$" />
 </figure>
 </section>
@@ -833,14 +859,14 @@ model (part 28)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="7b9db538b62e7968a6184bb4541159942f4fecb46877f0127e1c7e98836d4a78"
+data-slide-label-source-sha256="f4f0115f98c22b3151e27afb02c223130f441cedab497f33eb5be24452317f0b"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1204"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.6484848"
+data-slide-figure-intrinsic-width="1199"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3585434"
 alt="Flat studies stop after posterior sharing. Moving-world studies execute B and EFE-guided control. Hierarchy is an optional extension." />
 </figure>
 </section>
@@ -854,14 +880,14 @@ model (part 29)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="303f30b9a5b4a36712c892ffbb7363e093d40f09a3a065cb9e9ad12589c0c9cb"
+data-slide-label-source-sha256="5e06fa389768ac732d57518353c63821cafabd42fb182a710b0d4bfb22d65e39"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1360"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.3497537"
+data-slide-figure-intrinsic-width="1355"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="3.0936073"
 alt="Schematic formalization, not an empirical estimate. Private sensory outcomes become posterior messages; fusion uses the shared categorical state." />
 </figure>
 </section>
@@ -1207,14 +1233,14 @@ to action loop (part 5)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0f27ca36be5f27a977a2242d36cc8699e64bae0321902288abd35d82c120d1df"
+data-slide-label-source-sha256="fc6a928aa89bce5a8e3ecd9857bfd7893f8b7af56984165be957ea091e366436"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="800"
+data-slide-figure-intrinsic-width="798"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="1.6877637"
+data-slide-figure-intrinsic-aspect="1.6835443"
 alt="Shared world; D = den: nine-cell topology; cell 5 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -1228,7 +1254,7 @@ to action loop (part 6)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="c730eed5d2457c01e853fab2cc8606017bb34d00a253ade60156a3e7086fffd1"
+data-slide-label-source-sha256="0d36c0a2f1e5a37edff2f31a183d1956dccdb3442b116c7eed931e17d73567db"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1249,7 +1275,7 @@ to action loop (part 7)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ed019f969ce37d962d1d6dedc7dfb4b6603855d670eed274db440b46a0629a35"
+data-slide-label-source-sha256="7b91973ce8296a16d411347c1115dbc74e5091df39e8c5ddd5d7403c1c6bda37"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1270,7 +1296,7 @@ to action loop (part 8)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="343b3728b53f603c13d03f181d9f7c399eefecfec70530794a07a487be55dac7"
+data-slide-label-source-sha256="1092b04960fd99632fba660c549116d17c18b4b6c0ef5792afeb4e209d701c07"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1291,14 +1317,14 @@ to action loop (part 9)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8567acc7293816f3f3afa47898488a1aa5f355769a8aa86153924b9653c94474"
+data-slide-label-source-sha256="5df4e94a40693d5bf385af3e30b2f0bf3ebec6701fbce9083bc6fdea020f7b1a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="995"
+data-slide-figure-intrinsic-width="994"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="2.0991561"
+data-slide-figure-intrinsic-aspect="2.0970464"
 alt="Schematic local posterior q1: nine-cell topology; cell 1 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -1312,14 +1338,14 @@ to action loop (part 10)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="3f559a1541e45db93a76db15578622929ebabb0526462a8b5d2e6a46b001aba0"
+data-slide-label-source-sha256="94b1d4234aef52837a43ec40499ebee355cf90472614dcb5f2aef6bbba1af6f5"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="995"
+data-slide-figure-intrinsic-width="994"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="2.0991561"
+data-slide-figure-intrinsic-aspect="2.0970464"
 alt="Schematic local posterior q2: nine-cell topology; cell 5 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -1333,14 +1359,14 @@ to action loop (part 11)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="8ee586200b0f2826eebca0e58a1bbca516266201908795ff0d5ed3763b634885"
+data-slide-label-source-sha256="9265699405360775e6de8a99b5e74aaa77a317d451b5a21ad9d82e76ac31c372"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="995"
+data-slide-figure-intrinsic-width="993"
 data-slide-figure-intrinsic-height="474"
-data-slide-figure-intrinsic-aspect="2.0991561"
+data-slide-figure-intrinsic-aspect="2.0949367"
 alt="Schematic local posterior qn: nine-cell topology; cell 9 is hatched. Schematic only, no measured probability scale." />
 </figure>
 </section>
@@ -1354,7 +1380,7 @@ to action loop (part 12)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f368ccbbfbf3bbcf971d7670d9c363ed0c297c0ba4da97cb4ba0889fb53af3e6"
+data-slide-label-source-sha256="81c278cc781a0c47cc4ecd6bb72bc85dc93c535b979a571ae01f4cc57fdf88a8"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1375,7 +1401,7 @@ to action loop (part 13)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="502f41982c642770045ea3ba14d27f2a2ff3a476e2c48869b8694ec2224f4c62"
+data-slide-label-source-sha256="6798449b504907044492c53dcfbd27d49016a770f3c03b10dfe49965ee281efe"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1396,7 +1422,7 @@ to action loop (part 14)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="36cdcf1acf2498a750b57868cce07493825263a13f74ff48fb904f796370bd8a"
+data-slide-label-source-sha256="f7f834e7f830c41014bfc525a43af2d65f6ed6d286f54daa02727c8bf0ff325a"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1417,7 +1443,7 @@ to action loop (part 15)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="e31baf38370aa427d0b8a27de3e352a2a11e1e930347569d718e26cb7fb6fe89"
+data-slide-label-source-sha256="38c0e4b4dbcb1d09a8f9ddf54d9e19d1c41d34b7f80ba40623ce20647b672358"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1438,7 +1464,7 @@ to action loop (part 16)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="85aa506d0d74ee8ccd43dc671b1b7443f8ce7608cb7037c259ea77e63857f407"
+data-slide-label-source-sha256="ce9d2f91f737b8bc3b48994f8ec9adc7eb6e9d7ea9514b58dea3f4f6d9533b01"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1459,7 +1485,7 @@ to action loop (part 17)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="b2c561e6b79b8f7a8c158c692edc9a4898e7e65c24188356ba409cb68480a16a"
+data-slide-label-source-sha256="4b75ec5934ad1d74a82de05d69b1c63d1db4e31e4293b6c5b5fd40e6581a0821"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1480,7 +1506,7 @@ to action loop (part 18)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a2586c1985f2957d71630c40dc8ed70bbf4f8017492d2b62b169d663c69888c3"
+data-slide-label-source-sha256="0e34c6c84ba42a2302170c932b63f3aa9451a2c34893f0156309282e4576ce42"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1501,7 +1527,7 @@ to action loop (part 19)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="32676772af922b7d8d6f34584142aa26350889a385715c3648e4d5cd3c685bcc"
+data-slide-label-source-sha256="fba1cccf91f1925516ab2c33623747ed17cde19a4af727be411cbd243266ea60"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1522,7 +1548,7 @@ to action loop (part 20)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="bdf76b25369d7d08e8eafe8e3402eb66ab2613a4edb53901a372ecd4a198073b"
+data-slide-label-source-sha256="200fcd8413cb8f1a4d0527220f1abab84a8cbd5f5360e5a2ec1e8a577aca2e30"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1543,7 +1569,7 @@ to action loop (part 21)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="fc18479b64d5534da7dffd18439588a69463a62c42ade04c00b66828777883fb"
+data-slide-label-source-sha256="2a6e1d6c75ee91d620f887152df9cadf403f2e19c73492beddcfbde5388d6561"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
@@ -1564,14 +1590,14 @@ to action loop (part 22)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="be2f81db58ba7ce8d98e85385fd38e59cabc80e7bd2f4dde05b1376ad79cd39b"
+data-slide-label-source-sha256="74bf8336bbd4f8acda2055c60e7b90c509797e134a2a1feeb0778f1a75579f96"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1182"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.5818182"
+data-slide-figure-intrinsic-width="1177"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.2969188"
 alt="Agents share beliefs about one hidden location. Private outcomes and controls remain local; no raw sensory data are pooled." />
 </figure>
 </section>
@@ -1585,14 +1611,14 @@ to action loop (part 23)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="7a0ffd6c30100f67f6de28d2a3ece77b34087217ac9fcc2c824efa99d7b61fcc"
+data-slide-label-source-sha256="76ab4d78d2cf3125d5b89dad1f519eb01268e8df020e05ea50ef57225c2d0860"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1204"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.6484848"
+data-slide-figure-intrinsic-width="1199"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.3585434"
 alt="Flat federation uses inference and communication. The moving-world extension also executes B and EFE-guided control." />
 </figure>
 </section>
@@ -1606,14 +1632,14 @@ to action loop (part 24)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="b0992551a992291f5c4726131e00311186ec9659667d0564d938d868edd133dc"
+data-slide-label-source-sha256="eaf84135a96d9f351f2231df1f93fde4df59d78f8b9457c86978a583262cea50"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1194"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="2.9408867"
+data-slide-figure-intrinsic-width="1189"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.7146119"
 alt="Model schematic, not an empirical result. Hatched cells only illustrate topology or posterior emphasis; they are not measured probability values." />
 </figure>
 </section>

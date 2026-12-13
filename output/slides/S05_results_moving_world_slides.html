@@ -16,6 +16,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -32,7 +38,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css" id="theme">
 <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -485,14 +511,14 @@ sentinel world (part 17)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="582bf88121deaf03cc1cb54d3820a7b12c3492aea9b8db2892d051527dcf8dd7"
+data-slide-label-source-sha256="0c379b265b48cf03bf27edc40ebbac85af8dc92649a0ef675fd70bebc183db31"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1488"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1627907"
 alt="Accuracy: all isolated, communicating and EFE-guided values in fraction, retaining signed values and ties." />
 </figure>
 </section>
@@ -506,14 +532,14 @@ sentinel world (part 18)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="d28a90841c7bf21299e5457d78a4ab2669cdb7dd21c815d15505d49ba7de1eae"
+data-slide-label-source-sha256="8ea821841f8b9efe4a4beb6c82b8564be9d39d731a503c980b61522cd40e35ef"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1306"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="7.3785311"
+data-slide-figure-intrinsic-width="1305"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.6581633"
 alt="Accuracy (fraction): ISO +0.999; COM +0.9771; EFE +0.9781." />
 </figure>
 </section>
@@ -527,14 +553,14 @@ sentinel world (part 19)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="f2d1289547a0ee0029a01f779a936d112388ee4e98dfc5771af5a48acc993559"
+data-slide-label-source-sha256="89cace5a49772f8e0cb3dcfd310ca1aff3407fc3bb7b0e1c07d9f6c546cbc97d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1517"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.2178363"
+data-slide-figure-intrinsic-width="1520"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.2093023"
 alt="Free-energy gap: all isolated, communicating and EFE-guided values in nats, retaining signed values and ties." />
 </figure>
 </section>
@@ -548,14 +574,14 @@ sentinel world (part 20)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="1610b60dc1999adb9158d970b61ff4fca08051405a542cabc660394c0ea58ff8"
+data-slide-label-source-sha256="b4b80e5d01b26085cd270da488cc7b300f4cfee42eb4e3ebefe7123ef6654ddc"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1285"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="7.259887"
+data-slide-figure-intrinsic-width="1282"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.5408163"
 alt="Free-energy gap (nats): ISO +0; COM -0.5285; EFE -0.4099." />
 </figure>
 </section>
@@ -569,14 +595,14 @@ sentinel world (part 21)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="a6f6f28136ec7b4b78c0b5f6baee9478e09b05dc5c9596b9281a3b6521a8d1f1"
+data-slide-label-source-sha256="3f552ebc4f041c54d48088df5fb21b7f2ad5b80c78bc00416a489e7e4d6ea59d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1397"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.0423977"
+data-slide-figure-intrinsic-width="1399"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.0334302"
 alt="Time to consensus: all isolated, communicating and EFE-guided values in steps, retaining signed values and ties." />
 </figure>
 </section>
@@ -591,14 +617,14 @@ src="../figures/moving_world.slide-n-steps-to-consensus-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="0326f2c8734b30a47dd9539ba0cae355ac992e2be6d7db62f86b69414a534e47"
+data-slide-label-source-sha256="61d7fb7dc4025123e7a6bcc338e62191fffcefe71c95f6722f11dd2541209022"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1076"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="6.079096"
+data-slide-figure-intrinsic-width="1071"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="5.4642857"
 alt="Time to consensus (steps): ISO +5.002; COM +5; EFE +5.001." />
 </figure>
 </section>
@@ -612,14 +638,14 @@ sentinel world (part 23)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="322a28a9a41605fdefe0e41d11d988ef92e828fa3db86215c01ca94730b0889b"
+data-slide-label-source-sha256="dde3a2345be262db951c50610f57dccd2d0ad5dc60e93b2023f821e877e363f1"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1203"
-data-slide-figure-intrinsic-height="177"
-data-slide-figure-intrinsic-aspect="6.7966102"
+data-slide-figure-intrinsic-width="1202"
+data-slide-figure-intrinsic-height="196"
+data-slide-figure-intrinsic-aspect="6.1326531"
 alt="Accuracy gains over isolated: COM -0.022; EFE -0.021." />
 </figure>
 </section>
@@ -633,14 +659,14 @@ sentinel world (part 24)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="c33e007547bb3db1475ee35606ed5b35813535b594037871c153c10673bba41a"
+data-slide-label-source-sha256="f444e56b47ecb88f9ee9528eb4c546b43093b788cfd4ab88f1df1c8075510463"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1214"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.6787879"
+data-slide-figure-intrinsic-width="1215"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4033613"
 alt="ISO / plain: isolated; COM / forward hatch: communicating; EFE / dots: EFE-guided. Different metric units have separate axes." />
 </figure>
 </section>
@@ -654,14 +680,14 @@ sentinel world (part 25)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="ba4011bc9cb6af95ced993d8c149fcdee715a3bd14f7b22f05193c7a09c4afe5"
+data-slide-label-source-sha256="8289a552d5184cbb28ea35b367e66112a0eccc920d971f04ef5c4711a1e5885c"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1280"
-data-slide-figure-intrinsic-height="406"
-data-slide-figure-intrinsic-aspect="3.1527094"
+data-slide-figure-intrinsic-width="1277"
+data-slide-figure-intrinsic-height="438"
+data-slide-figure-intrinsic-aspect="2.9155251"
 alt="Declared moving-world summary. No interval is added to these scalar bars. Ordered steps and within-run observations do not become independent replications." />
 </figure>
 </section>
@@ -780,14 +806,14 @@ field-of-view… (part 12)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="6e2c49a22d06cafced4de55b9ec03ea14ac3a40c92070eaf1022e1fdb9fea335"
+data-slide-label-source-sha256="33c16925c9acb64450fb1376b647ba17903aa1a8af778ddefac93596a3a0670e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1487"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1613372"
 alt="communication: both condition means with seed standard-deviation whiskers on a common probability scale." />
 </figure>
 </section>
@@ -802,14 +828,14 @@ src="../figures/disjoint_fov_world.slide-communication-values.png"
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f9d0d14adca3377618e1132413bdc014de68dd99a355e7cdadb90278ec4ab763"
+data-slide-label-source-sha256="7da942fe228c035a00cc46d2ca19cfc7a693f0258c0497312f5f102a29abc501"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1326"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.2204724"
+data-slide-figure-intrinsic-width="1324"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.7797834"
 alt="ISO mean 0.3262, SD 0.03472; COM mean 0.4928, SD 0.0349. COM−ISO = +0.1666." />
 </figure>
 </section>
@@ -823,14 +849,14 @@ field-of-view… (part 14)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="91.66666666666667"
-data-slide-label-source-sha256="e3e9548b210a26da64e12d7b49d78df341a40acea465666f82c949a1dab7a06d"
+data-slide-label-source-sha256="d889bc5cc625862bf6c102e4d0cfc11bd173ce43b21d6104c971302cc5c5be4d"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1484"
-data-slide-figure-intrinsic-height="684"
-data-slide-figure-intrinsic-aspect="2.1695906"
+data-slide-figure-intrinsic-width="1487"
+data-slide-figure-intrinsic-height="688"
+data-slide-figure-intrinsic-aspect="2.1613372"
 alt="movement: both condition means with seed standard-deviation whiskers on a common probability scale." />
 </figure>
 </section>
@@ -844,14 +870,14 @@ field-of-view… (part 15)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="f60b235e37dcbe059452a18f546e8dd578f2dfea81478146c7491d05af93a9e8"
+data-slide-label-source-sha256="d130763a938cf73f4d9009fc7db869856f5f6b7c6758cfb6cb249779dc3a5b07"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1369"
-data-slide-figure-intrinsic-height="254"
-data-slide-figure-intrinsic-aspect="5.3897638"
+data-slide-figure-intrinsic-width="1365"
+data-slide-figure-intrinsic-height="277"
+data-slide-figure-intrinsic-aspect="4.9277978"
 alt="EFE mean 0.9749, SD 0.01134; RND mean 0.9768, SD 0.01019. EFE−RND = -0.001953." />
 </figure>
 </section>
@@ -865,14 +891,14 @@ field-of-view… (part 16)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="a354eea881ffa38de5ee0df2d27b4ee60f168d13c43c9721713dbc03653a38f2"
+data-slide-label-source-sha256="fd030201f7ba2ad2cf56d383eae990683c60e52cafb876f7978e880e3e02b084"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1365"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="4.1363636"
+data-slide-figure-intrinsic-width="1357"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.8011204"
 alt="ISO: isolated; COM: communicating; EFE: EFE-guided; RND: random movement. Hatches preserve condition identity." />
 </figure>
 </section>
@@ -886,14 +912,14 @@ field-of-view… (part 17)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="6e91f2ef9f4719e57487cc2a76a357898b8b5a6fbaaf6c3586bf25dedc949a18"
+data-slide-label-source-sha256="71093102fc1ffb3f1ef11770f4afdbbe562b9c35af84cccb5fd218b8a18951f2"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1222"
-data-slide-figure-intrinsic-height="330"
-data-slide-figure-intrinsic-aspect="3.7030303"
+data-slide-figure-intrinsic-width="1218"
+data-slide-figure-intrinsic-height="357"
+data-slide-figure-intrinsic-aspect="3.4117647"
 alt="Whiskers show standard deviations across configured seeds, not confidence intervals. Accuracy is a fraction correct." />
 </figure>
 </section>
@@ -907,14 +933,14 @@ field-of-view… (part 18)</h2>
 class="accessible-max-fit-image"
 style="--template-figure-safe-max-height:560px;--template-figure-min-allocation-height:392px;width:98.0%;height:80.0%"
 data-slide-label-minimum-px="67.22222222222223"
-data-slide-label-source-sha256="19e3904064921f7adb7e257ae1255252327fc4c3571a866a8b6050a792983c57"
+data-slide-label-source-sha256="9cdbd28a50afb6817bc23a10a198ff9813fd3d8f26a5b96e9a9ed5855052af8e"
 data-slide-figure-area-contract="allocation-not-ink-coverage"
 data-slide-figure-min-allocation-percent="70"
 data-slide-figure-max-fit-height-percent="80"
 data-slide-figure-intrinsic-status="validated"
-data-slide-figure-intrinsic-width="1293"
-data-slide-figure-intrinsic-height="483"
-data-slide-figure-intrinsic-aspect="2.6770186"
+data-slide-figure-intrinsic-width="1286"
+data-slide-figure-intrinsic-height="519"
+data-slide-figure-intrinsic-aspect="2.477842"
 alt="Separate communication and movement-policy contrasts in the declared disjoint-view worlds. A near-ceiling movement contrast does not imply a general navigation advantage." />
 </figure>
 </section>

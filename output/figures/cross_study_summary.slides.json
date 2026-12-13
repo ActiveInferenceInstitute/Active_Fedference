@@ -3,127 +3,127 @@
     {
       "alt": "Study 1\nBelief sharing: mean and seed-bootstrap interval on the shared fraction facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "f3598955264ab23a23b8afce071d50f3a3d1424021e82505dd7cd2460523e51d",
+      "sha256": "286464b5667b7b690ba2a51ecae6476a989c0129cf67f2601b09c7ef77eb890c",
       "src": "../figures/cross_study_summary.slide-fraction-study-1.png"
     },
     {
       "alt": "Study 1 Belief sharing. Mean +0.437; 95% interval [+0.4034, +0.4675] fraction.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "113b29dfb738f745790e03b8176949c8612eec65adffd53bf39323d9b297dbf9",
+      "sha256": "07d7cc4ba62b04bc2763ccd944fc845e14581aee31769a5a6eaddd0768800848",
       "src": "../figures/cross_study_summary.slide-fraction-study-1-values.png"
     },
     {
       "alt": "Study 4\nWithin-run\ndisplay-selected maximum: mean and seed-bootstrap interval on the shared fraction facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "9825baa42d5e25b90a5b5972fa4d1e1cedf66f3f78c713c1329ff03506944651",
+      "sha256": "fdd317f66512ed5c42f75b83a3c5fb39e971fe15a381e36d617ddb9ec8c30369",
       "src": "../figures/cross_study_summary.slide-fraction-study-2.png"
     },
     {
       "alt": "Study 4 Within-run display-selected maximum. Mean +0.1175; 95% interval [+0.109, +0.1262] fraction.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "bc18e7156b693b503256b68a6abfa8fbe880494f0b4486913e6ca9af81102be0",
+      "sha256": "9c98192762995de52b4d00448d91b9e2241935c4ca73dd50074f94aef04b962c",
       "src": "../figures/cross_study_summary.slide-fraction-study-2-values.png"
     },
     {
       "alt": "Study 5\nMoving world (EFE): mean and seed-bootstrap interval on the shared fraction facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "8f13c51137b8cbab150ec5737a48e2ad726a880757768ee042d8d80c355b5fb3",
+      "sha256": "3e91203ad0c711e404e16938f9001ace8073a465c59c72fc87c4d50244fa2d7a",
       "src": "../figures/cross_study_summary.slide-fraction-study-3.png"
     },
     {
       "alt": "Study 5 Moving world (EFE). Mean -0.01758; 95% interval [-0.02305, -0.0125] fraction.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "f1ad54fbf5154f2a49599334635b5f5bb89048e379d3424c2ba4dabdfa4a8077",
+      "sha256": "c48655ca5f48a6ac58354cb84239ae7dfb52ed67ed28bdcbd2087921725b6dd3",
       "src": "../figures/cross_study_summary.slide-fraction-study-3-values.png"
     },
     {
       "alt": "Study 6\n2-level hierarchical POMDP: mean and seed-bootstrap interval on the shared fraction facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "abc976c12c03cd994bfbf7aa57fe07490c74f87826c573051bcca2af229984a7",
+      "sha256": "d91557fbcf8a66550886ce353dd1ba280c0ba3443a36e2a5653727fcce1d0cc9",
       "src": "../figures/cross_study_summary.slide-fraction-study-4.png"
     },
     {
       "alt": "Study 6 2-level hierarchical POMDP. Mean -0.006641; 95% interval [-0.0125, -0.001172] fraction.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "399454b9283a17928cfcff521e218105932080488804ef76cfc2e1435f991123",
+      "sha256": "ec5c727cd204ff787ac6ed2e38453f855c4f6b01975a20ef2f47746c27563ecc",
       "src": "../figures/cross_study_summary.slide-fraction-study-4-values.png"
     },
     {
       "alt": "Study 7\n3-level hierarchical POMDP: mean and seed-bootstrap interval on the shared fraction facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "6b00b5ec0be300f0a9ab43cdde55e4e1a61536ee218982129d29590c52e1671a",
+      "sha256": "2daa9a50d1cf0b5244ceea834297f7f9d11d912a263dcf4fd75edf9193391d14",
       "src": "../figures/cross_study_summary.slide-fraction-study-5.png"
     },
     {
       "alt": "Study 7 3-level hierarchical POMDP. Mean -0.007812; 95% interval [-0.01445, -0.0007813] fraction.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "a10369d791d56dffa9e389d9595d1240fc4be0027ad963725772fe81433fe2c2",
+      "sha256": "dc1eb3e74075c870117cf38ff5dccc44a7e111b4d2160f4df9c96bd3ee672b26",
       "src": "../figures/cross_study_summary.slide-fraction-study-5-values.png"
     },
     {
       "alt": "Study 8\nSensitivity sweep: mean and seed-bootstrap interval on the shared fraction facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "560790b4f6d491b2f939381a5e626008ba0d52554885116f000e2596665f88b7",
+      "sha256": "3eace4d1d0dc634b897e39d3de600fa54e9596a992978c3f8955edc0bbfb0750",
       "src": "../figures/cross_study_summary.slide-fraction-study-6.png"
     },
     {
       "alt": "Study 8 Sensitivity sweep. Mean +0.2433; 95% interval [+0.2411, +0.2455] fraction.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "a2f9f6007747e4f13af40e8214743f2011b0d8e46c07e431eac0c10e19cec2da",
+      "sha256": "2bb709bdc5c12719e954bff3483708bfc7440b0313c07646109dfa8b5b8352df",
       "src": "../figures/cross_study_summary.slide-fraction-study-6-values.png"
     },
     {
       "alt": "Study 2\nLanguage acquisition: mean and seed-bootstrap interval on the shared nats facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "c4e73274d3ee100e6fa5c403fe7fe9224065b863c0ef776e445648d955c1ec33",
+      "sha256": "d598698eb445a33ffe95163feafd7928d67275a27f0c21e45b5e117eb064c6a1",
       "src": "../figures/cross_study_summary.slide-nats-study-1.png"
     },
     {
       "alt": "Study 2 Language acquisition. Mean +3.42; 95% interval [+3.42, +3.421] nats.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "9c82d6109e1313f6ebb88eeccc9c25c822fcb2e300c7d81a7a5506dd4eaab802",
+      "sha256": "54835a3d59656d246965ed461a6d6230eedd9fc7a610dd6166d34c665b534564",
       "src": "../figures/cross_study_summary.slide-nats-study-1-values.png"
     },
     {
       "alt": "Study 3\nConfigured BMR\nsign control: mean and seed-bootstrap interval on the shared nats facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "9c5d711bfd3a23dbb0184c23665490ca0946570fcd781c2ae71bee73ae98aad6",
+      "sha256": "3f1281a03a648a5c737a8cbf177cb207e8fffe5031e5178b4c0492f43d945cd8",
       "src": "../figures/cross_study_summary.slide-nats-study-2.png"
     },
     {
       "alt": "Study 3 Configured BMR sign control. Mean +3.716; 95% interval [+3.71, +3.722] nats.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "ea0883352adb1229f4ec6aa285a3637f598335b1c1078fa0ccc17beea83a5de9",
+      "sha256": "aecd4c5d3aaeb6d8f71a100997c47fdc97f0dbc77276717523f2ba6d749f3864",
       "src": "../figures/cross_study_summary.slide-nats-study-2-values.png"
     },
     {
       "alt": "Study 9\nParameter recovery: mean and seed-bootstrap interval on the shared R-sq facet scale.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "64f3f6ecd076e12747f9bac8ec947124e39603e4081aaa63b577f61fe0a95a32",
+      "sha256": "123a7b08c85927c3ab5d46b3a0e916b5f63ee6bd85010919c0953925c71a0e69",
       "src": "../figures/cross_study_summary.slide-rsq-study-1.png"
     },
     {
       "alt": "Study 9 Parameter recovery. Mean +0.8861; 95% interval [+0.8716, +0.9005] R-sq.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "f7a92c677d0013f88d4b513a7dd7aef2cbc833e539a9940a05bda3c61ebfe068",
+      "sha256": "ea95fd031b1cd5ce1cc50cecc9f6b901f439744193cb89737eb3872c5d12c38d",
       "src": "../figures/cross_study_summary.slide-rsq-study-1-values.png"
     },
     {
       "alt": "Separate harmonized seed-level rerun: n = 128 independent seeds. Whiskers are 95% percentile-bootstrap intervals.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "00e4ec64858c42abbc8929f812df9f8d296f5d81f99c1352a7db4de84db47eab",
+      "sha256": "558af8ae0d01e2b861ebb2f1c2d64fd704e644c6e833c92cd2307596fe5b92a4",
       "src": "../figures/cross_study_summary.slide-uncertainty.png"
     },
     {
       "alt": "/// positive; xxx negative; dots within 0.001 of zero. Hatches describe the mean sign, not statistical significance. Direction remains metric-specific.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "cf12951a20d59ad3bf0a8bf4b5bbc1b6797cff477332e8777f0acde51f5326ad",
+      "sha256": "08cc77bafb2ca6ad84be1ea2362abe52ffb4ce266ee6a1c7be7fd718c4025aa4",
       "src": "../figures/cross_study_summary.slide-direction.png"
     },
     {
       "alt": "Native-unit facets stay separate. R\u00b2 is a fit statistic, not an effect contrast. No cross-unit ranking; Study 4 is a within-run display-selected maximum.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "cb6dccf62d9ba688656b249889b09415f9aafba227204bf39802a8246e00046e",
+      "sha256": "800903c891847dbc6095186c6456cd0d1e9faae380cd354dcb00b88db9acf7bb",
       "src": "../figures/cross_study_summary.slide-scope.png"
     }
   ],

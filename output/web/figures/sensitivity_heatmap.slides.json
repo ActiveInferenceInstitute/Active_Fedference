@@ -3,151 +3,151 @@
     {
       "alt": "Sharing, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "154a48d1f3d7883c1f8a87909739ed74e55f9a550422955e0b2897ba63c7b109",
+      "sha256": "9d87d3f66829a29d60b4e746d8969fe48ba0b715efe13d69e9469908e4921184",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-1-columns-1-3.png"
     },
     {
       "alt": "Sharing, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "6422db1dae382f60f6b0a78817da1c783af35cbe7fc5ff5bdbbd1044b1561e49",
+      "sha256": "7e6cd793aaf37a47287bbaaadf990d718abb66ce8f666fdfb2a8099fdc26a371",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-1-columns-4-5.png"
     },
     {
       "alt": "Sharing, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "f3d6e6cbd5cadfae73f8f3d8176e21cdfed15d28df01663552e3363a0b25eeaf",
+      "sha256": "74b43ca4690abd51cf9877cd5b41a0f04e6e6c6f337c899ca30d9d979f81f4c4",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-2-columns-1-3.png"
     },
     {
       "alt": "Sharing, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "072873a529b6627e518903ba7c9d157de81e28c7f86b92576bf3eae17243c6a9",
+      "sha256": "8d631a9525ee385bd13fe964b18ede6f5d46900f3b8b098614598aa06a9c3762",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-2-columns-4-5.png"
     },
     {
       "alt": "Sharing, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "f83db211b7788ecc5e07b4d37194cb092e16e6b37dfbf171d7c5eab4fe20a6a2",
+      "sha256": "66e464e1eaffcf3675a67389c914a305b84d33e94af6bc338f28128205626fd9",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-3-columns-1-3.png"
     },
     {
       "alt": "Sharing, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "a49213f91d2f28fd0147efaba7ad50ab2c07d798219ac75206054743e0ba2cd9",
+      "sha256": "b83ee1c455545313480b9fe4282d7a088f90c67ef292f7b11eeaada31df60258",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-3-columns-4-5.png"
     },
     {
       "alt": "Sharing, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "ba7583c926f83fd17f841d368acd73622ee8500428b8277483eacf63d7f4827d",
+      "sha256": "b207785a10633dcdb33a2c7273a9437d7c0ed19e6f34f2e27155b5d25db42845",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-4-columns-1-3.png"
     },
     {
       "alt": "Sharing, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "899e5bdd89edf050f7a0666897289f3e12ae321bbb30d0ab1c196634893a8641",
+      "sha256": "2ae8f585d7865ea29e2fbafd12890c593fb83492620e7cad5ea80984b0d79a3b",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-4-columns-4-5.png"
     },
     {
       "alt": "Sharing, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "3dec8c69e2cc85e0678a8af239e759c387f84572cb0f838ddaf7e4cdcf482183",
+      "sha256": "79c5233e10c991b3f71ab14735ef3b408b68657f820cdd6e85d3151df52cc94f",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-5-columns-1-3.png"
     },
     {
       "alt": "Sharing, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "6ae252a6c4bf939b36d5eace32d884893f8d80d20e15a0bd4b0c3329894fa978",
+      "sha256": "ea7325a76603ea3d9533b2602ed9ba7d5587503c284da59ae25aae6df646853d",
       "src": "../figures/sensitivity_heatmap.slide-sharing-acuity-5-columns-4-5.png"
     },
     {
       "alt": "Sharing: max |gap| = 0.586; positive cells above the display band = 19/25.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "0432e9f51cf9c07c5b10a4ba008ccb62fff91bc9acbfb47a8db280d0b6dea373",
+      "sha256": "628040cced35cb1f77c52ccd1a5a3cea7f9dd9725c5fb98c0a727de917129358",
       "src": "../figures/sensitivity_heatmap.slide-sharing-summary.png"
     },
     {
       "alt": "Hierarchy, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "32135c13f0fe6c9f1ba4dba1f123bc5328ddf625195fdb826b5b7d1bcfd5b3a8",
+      "sha256": "a902276f516f882341af5727ef7a61e0e96a632b46eb8f1b57c43d4a1c880930",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-1-columns-1-3.png"
     },
     {
       "alt": "Hierarchy, acuity 0.40: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "861575268b25ee17aa6eb5f42d3fbd3fc44f819b62d1cd4650aa5cfc2f929382",
+      "sha256": "23d879942ac94bedd3c6a3ba59976924f0bd02b9185338723b22445f62e1d449",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-1-columns-4-5.png"
     },
     {
       "alt": "Hierarchy, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "00c035d09cd524c6ab51d9cceaf51fbc5b96f922b76b3633d5afdbb2c2f7cc78",
+      "sha256": "b03b10366ea21fa99a5682eff0d12a6dccfc28d3a86694b1800175c1502e134e",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-2-columns-1-3.png"
     },
     {
       "alt": "Hierarchy, acuity 0.55: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "cb16ad43cfbfb0c5d1e441ca82ce910732ed2a8bbf47c0ac243b5a7c4ee162c3",
+      "sha256": "291e43f221e9f9e4f3219400b952ebe4de2601493128a0bcbe586290b00a017a",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-2-columns-4-5.png"
     },
     {
       "alt": "Hierarchy, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "f9e53403e229c65b189f566590342d08c0b8709199907e43bcbb36dd289be9c5",
+      "sha256": "0b6cd36cf2e8dc496646ab82261f6f14689c45dda6ea74ef7407a5d92e8f12bc",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-3-columns-1-3.png"
     },
     {
       "alt": "Hierarchy, acuity 0.70: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "c7a1525acc036f92f43b32c598888d582597ed2740f76ff5dc36a95076678b28",
+      "sha256": "45d0d3b66af232b8aa0f8f91d51e6e5a6f83cb7884997684fbeb1332135b0221",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-3-columns-4-5.png"
     },
     {
       "alt": "Hierarchy, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "c0e677e86f6964e10f881533d479150263bffb34623ce5fef0215d4588580cd2",
+      "sha256": "123c16d94e2b2c5c5edfe46609e690b9ae9198f16b5be1e60f0e31f835a2d48a",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-4-columns-1-3.png"
     },
     {
       "alt": "Hierarchy, acuity 0.85: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "425d73c3172a2750786deed8df63d774c8a345f382e8fb4a332ee95690a6a696",
+      "sha256": "889c93ea5b6556f867611025f81fa6d0dad29a86537ca929886250b37924ddaf",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-4-columns-4-5.png"
     },
     {
       "alt": "Hierarchy, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "d2cc2671b5c2e89d9763d187976aedd1103f6120f5d550239be2af2a14ea34e6",
+      "sha256": "722fdd1bb710d54a7b4d1c9f4804146c8c8e3000074056e208e8faf8c5767bb5",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-5-columns-1-3.png"
     },
     {
       "alt": "Hierarchy, acuity 0.95: every signed accuracy gap in the displayed colony-size cells; common symmetric color scale and display-band hatch.",
       "minimum_label_px": 91.66666666666667,
-      "sha256": "cade649f8978478db4b6a6be173fbb8221eb9b17c3ac60aef70aabae5bf1252e",
+      "sha256": "ea9e99e5556cf9f00c7b89e662edc13c69365b46a0f0855fc2a41cda11a76da3",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-acuity-5-columns-4-5.png"
     },
     {
       "alt": "Hierarchy: max |gap| = 0.450; positive cells above the display band = 4/25.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "bebcace26cf0fd389783f7a1479004653e1fdf7d1c5f2cc19926282dd7ad647a",
+      "sha256": "fba27390738d3498183a2face57bb1ed614fd9d130c7d528a08f139509f148d0",
       "src": "../figures/sensitivity_heatmap.slide-hierarchy-summary.png"
     },
     {
       "alt": "Sharing: communicating minus isolated accuracy. Hierarchy: hierarchical minus flat location accuracy. Positive and negative values retain their sign.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "713f25212a37f83ef3223d2a0bbdba1402eb51ce6f4eb2121abe74179bfbea8b",
+      "sha256": "6192167dd13edb31dfe61ca071aa0b023d7e9fd0f47ccba786e114cc9c99b1ef",
       "src": "../figures/sensitivity_heatmap.slide-direction.png"
     },
     {
       "alt": "Common signed color scale: [-0.5861, 0.5861]. Every cell prints its value; panels keep original acuity and colony ordering.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "377e6e0b97746779b54c5e02d26bb0fdcf3263784685afa8178673ee447c7684",
+      "sha256": "89909e814811362882c72dbed21d688d6f9d0becb332a79a02644d09ff435f63",
       "src": "../figures/sensitivity_heatmap.slide-scale.png"
     },
     {
       "alt": "Hatching uses unrounded gaps: |gap| \u2264 0.05. Printed values are rounded; equal printed values can have different hatching. It is not a CI, significance test, unreliability flag or proof of zero effect.",
       "minimum_label_px": 67.22222222222223,
-      "sha256": "33141b09983512b3ae7ef0c56cb857f6cc02521b12fef139fa316e3a1a806010",
+      "sha256": "b092bcf3904afcda4452188779e339cf7f1d829da74465aced9e6a75f0bb11a2",
       "src": "../figures/sensitivity_heatmap.slide-hatching.png"
     }
   ],

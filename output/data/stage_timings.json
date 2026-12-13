@@ -1,8 +1,8 @@
 {
-  "complexity": 3.0994415283203125e-06,
-  "hierarchical": 1.4449000358581543,
+  "complexity": 9.5367431640625e-07,
+  "hierarchical": 1.1689720153808594,
   "moving_world": 9.5367431640625e-07,
-  "parameter_recovery": 9.5367431640625e-07,
+  "parameter_recovery": 0.0,
   "sensitivity": 9.5367431640625e-07,
-  "total": 37.582292795181274
+  "total": 31.663285970687866
 }
