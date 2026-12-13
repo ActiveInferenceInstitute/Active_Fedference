@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -568,3 +569,47 @@ def test_github_api_records_and_saved_json_fail_closed(tmp_path: Path) -> None:
     payload_path.write_bytes(b"\xff\xfe\x00\x80")
     with pytest.raises(ReleaseAssetError, match="could not read GitHub release asset JSON"):
         load_github_release_assets(payload_path)
+
+
+def test_fetch_script_reuses_only_verified_files_offline(tmp_path: Path) -> None:
+    """Exercise real checksum tools with no downloader available on PATH."""
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    for name in ("bash", "dirname", "tail", "grep", "sha256sum", "mkdir"):
+        executable = shutil.which(name)
+        assert executable is not None, f"missing prerequisite: {name}"
+        (tools / name).symlink_to(executable)
+
+    script = tmp_path / "scripts" / "fetch_release_assets.sh"
+    script.parent.mkdir()
+    shutil.copyfile(Path(__file__).resolve().parents[1] / "scripts" / script.name, script)
+    asset = tmp_path / "paper.pdf"
+    asset.write_bytes(b"sealed bytes")
+    manifest = tmp_path / "release-manifest.tsv"
+    digest = _sha256(asset)
+    manifest.write_text(
+        "asset\tbytes\tsha256\tpath\n"
+        f"{asset.name}\t{asset.stat().st_size}\t{digest}\t{asset.name}\n",
+        encoding="utf-8",
+    )
+
+    def fetch() -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["bash", str(script)], env={"PATH": str(tools)},
+            capture_output=True, text=True, check=False,
+        )
+
+    cached = fetch()
+    assert cached.returncode == 0, cached.stderr
+    assert not cached.stdout
+    asset.write_bytes(b"changed bytes")
+    rejected = fetch()
+    assert rejected.returncode != 0
+    assert "curl" in rejected.stderr
+    assert asset.read_bytes() == b"changed bytes"
+
+    manifest.write_text(manifest.read_text(encoding="utf-8").replace(digest, "invalid"), encoding="utf-8")
+    malformed = fetch()
+    assert malformed.returncode != 0
+    assert "invalid SHA-256" in malformed.stderr
+    assert "curl" not in malformed.stderr
