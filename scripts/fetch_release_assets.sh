@@ -8,10 +8,20 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 base=https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/download/historical-manuscripts-v1
+# Both GNU and macOS accept an explicit stdin operand. macOS rejects
+# --status and can return success for a malformed checksum line.
+verify_asset() {
+  printf '%s  %s\n' "$1" "$2" | sha256sum -c - >/dev/null
+}
+
 tail -n +2 release-manifest.tsv | grep -E -- "${1:-.}" | while IFS=$'\t' read -r asset bytes sha path; do
-  if [ -f "$path" ] && echo "$sha  $path" | sha256sum -c --status; then continue; fi
+  if [[ ! $sha =~ ^[0-9a-f]{64}$ ]]; then
+    echo "invalid SHA-256 in manifest: $asset" >&2
+    exit 1
+  fi
+  if [ -f "$path" ] && verify_asset "$sha" "$path"; then continue; fi
   mkdir -p "$(dirname "$path")"
   curl -fsSL --retry 3 -o "$path.part" "$base/$asset"
-  echo "$sha  $path.part" | sha256sum -c --status || { echo "checksum mismatch: $asset" >&2; rm -f "$path.part"; exit 1; }
+  verify_asset "$sha" "$path.part" || { echo "checksum mismatch: $asset" >&2; rm -f "$path.part"; exit 1; }
   mv "$path.part" "$path"; echo "fetched $path ($bytes bytes)"
 done
