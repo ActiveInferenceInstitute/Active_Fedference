@@ -5,6 +5,7 @@ from __future__ import annotations
 import gzip
 import importlib.util
 import io
+import json
 import os
 import re
 import shutil
@@ -82,13 +83,15 @@ def _make_lifecycle_build_project(
     root.joinpath("MANIFEST.in").write_text(
         "include _fedference_build_backend.py\n"
         "include LICENSE README.md CITATION.cff .zenodo.json codemeta.json uv.lock\n"
-        "recursive-include manuscript *.yaml\n",
+        "recursive-include docs/manuscript *.yaml\n",
         encoding="utf-8",
     )
     doi_url_line = f'DOI = "https://doi.org/{doi}"\n' if doi is not None else ""
+    project_config = tomllib.loads((_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    build_requirements = project_config["build-system"]["requires"]
     root.joinpath("pyproject.toml").write_text(
         "[build-system]\n"
-        'requires = ["setuptools==81.0.0"]\n'
+        f"requires = {json.dumps(build_requirements)}\n"
         'build-backend = "_fedference_build_backend"\n'
         'backend-path = ["."]\n'
         "[project]\n"
