@@ -1,0 +1,59 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/Active_Fedference",
+  "host_baseline": "65ece7ba65e9b53274cb8d31a136a10269c56bfe",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-compare-inference",
+    "aii-gaussian-perception",
+    "aii-replay-federated-beliefs",
+    "aii-reproduce-artifact",
+    "aii-trace-research-claim",
+    "aii-validate-gnn"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/Active_Fedference",
+    "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
+    "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/docs/development/quickstart.md",
+    "direct_skills": [
+      "aii-compare-inference",
+      "aii-replay-federated-beliefs",
+      "aii-reproduce-artifact"
+    ],
+    "prerequisite_skills": [
+      "aii-gaussian-perception",
+      "aii-trace-research-claim",
+      "aii-validate-gnn"
+    ],
+    "routes": [
+      {
+        "route_id": "fedference-local-boundaries",
+        "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/03_federation_boundaries.py",
+        "runtime": "local",
+        "skills": [
+          "aii-replay-federated-beliefs"
+        ],
+        "qualification": "pass",
+        "run_ids": [
+          "fedference"
+        ]
+      },
+      {
+        "route_id": "repo-1329108882",
+        "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/docs/development/quickstart.md",
+        "runtime": null,
+        "skills": [
+          "aii-compare-inference",
+          "aii-reproduce-artifact"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}
