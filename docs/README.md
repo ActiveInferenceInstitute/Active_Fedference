@@ -138,3 +138,11 @@ uv run --locked python scripts/validate_mermaid.py --render --renderer npx \
 
 Technical file inventory and REQUIRED vs AESTHETIC table:
 [`AGENTS.md`](AGENTS.md).
+
+## How does a local belief enter the aggregate?
+
+Follow one client’s contribution through
+[aggregation](manuscript/07_methods_aggregation.md) and
+[belief sharing](manuscript/08_methods_belief_sharing.md). Record the shared state
+support and the weight of each contribution. If the information overlaps, the number of
+messages alone cannot justify treating their evidence as independent.
