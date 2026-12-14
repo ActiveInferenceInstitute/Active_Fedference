@@ -1,11 +1,7 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "361a9f63b1e8bf6c6fe2fefd116420b879303e12",
   "host_repository": "ActiveInferenceInstitute/Active_Fedference",
-  "host_baseline": "65ece7ba65e9b53274cb8d31a136a10269c56bfe",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-compare-inference",
     "aii-gaussian-perception",
@@ -15,9 +11,6 @@
     "aii-validate-gnn"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/Active_Fedference",
-    "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
-    "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/docs/development/quickstart.md",
     "direct_skills": [
       "aii-compare-inference",
       "aii-replay-federated-beliefs",
@@ -28,32 +21,39 @@
       "aii-trace-research-claim",
       "aii-validate-gnn"
     ],
+    "repository": "ActiveInferenceInstitute/Active_Fedference",
+    "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
     "routes": [
       {
-        "route_id": "fedference-local-boundaries",
+        "qualification": "pass",
         "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
-        "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/03_federation_boundaries.py",
+        "route_id": "fedference-local-boundaries",
+        "run_ids": [
+          "fedference"
+        ],
         "runtime": "local",
         "skills": [
           "aii-replay-federated-beliefs"
         ],
-        "qualification": "pass",
-        "run_ids": [
-          "fedference"
-        ]
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/03_federation_boundaries.py"
       },
       {
-        "route_id": "repo-1329108882",
+        "qualification": "reference",
         "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
-        "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/docs/development/quickstart.md",
+        "route_id": "repo-1329108882",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-compare-inference",
           "aii-reproduce-artifact"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/docs/development/quickstart.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/docs/development/quickstart.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
