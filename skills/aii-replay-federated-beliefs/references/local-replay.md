@@ -29,3 +29,7 @@ The receipt lists rounded method vectors in their common categorical order.
 | Variational | `[0.416799, 0.309848, 0.273353]` |
 
 These values describe the three rules. Use the unrounded arrays from the same configuration to check the zero-robustness identity and transport equality. For a discrepancy, preserve both configurations and identify the first differing adapter, coordinate, or replay finding.
+
+## Tell label alignment from transport parity
+
+Record the ordered support at both the input and aggregate. Replay a synthetic observation after intentionally permuting one sender’s labels and values together. Check alignment by label or expect a typed mismatch according to the selected API. An equal rounded aggregate establishes neither bitwise transport parity nor a correct mapping of the source labels.
