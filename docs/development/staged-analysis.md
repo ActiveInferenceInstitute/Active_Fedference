@@ -127,6 +127,22 @@ signals currently require POSIX (the exercised environments are Darwin/Linux).
 These cooperative local-workspace controls do not qualify the unfinished native
 custody or hostile-filesystem race guarantees.
 
+The supervisor gives each `ps` query two seconds. A failed worker identity
+(`lstart`) or memory (`rss`) observation leaves a failed attempt. Inspect
+`observation_failure` in its `result.json` for the field, exception type,
+timeout, monotonic deadline, elapsed seconds and child return code observed
+before cleanup. A null child code means the child was still running at that
+poll. The outer `returncode` records the reaped child. A successful exit alone
+cannot override a failed observation. Worker deadline expiry, measured excess
+RSS and cancellation retain their own terminal states.
+
+Completion and reuse require a worker start identity, a positive `rss_samples`
+count and consistent `last_sampled_rss_kb` and `peak_sampled_rss_kb` within the
+chosen limit. A disappearing process is accepted as exited only after a child
+poll confirms it. That final poll contributes no sample. If the observer
+fails, retain the attempt, restore access to the observer and run the same
+stage again. A fresh attempt has a separate ID and must pass every check.
+
 An active worker surviving a crashed supervisor blocks a concurrent resume;
 the recorded PID/birth is observed before a new producer starts. Unknown
 liveness fails closed. This observation does not authorize signalling a prior

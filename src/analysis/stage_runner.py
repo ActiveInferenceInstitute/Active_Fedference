@@ -16,9 +16,10 @@ from analysis.stage_checkpoint import load_checkpoint
 from analysis.stage_io import StageError, atomic_bytes, confined, digest, encode, read_json
 from analysis.stage_process import (
     StageCancelled,
-    _process_start,
+    _observe_worker,
     _refuse_live_previous_worker,
     _stop_owned,
+    require_worker_observations,
     workspace_lock,
 )
 from analysis.stage_workspace import admit_workspace
@@ -85,7 +86,7 @@ def run_stage(
         ]
         process: subprocess.Popen[bytes] | None = None
         reason = "failed"
-        peak_rss_kb = 0
+        info.update(rss_samples=0, peak_sampled_rss_kb=0)
 
         def cancelled(signum: int, frame: object) -> None:
             raise StageCancelled(f"stage supervisor received signal {signum}")
@@ -97,7 +98,7 @@ def run_stage(
                     command, stdout=stdout, stderr=stderr, start_new_session=True, pass_fds=(lease_fd,)
                 )
                 info["pid"] = process.pid
-                info["process_start"] = _process_start(process.pid)
+                _observe_worker(process, info, "lstart")
                 atomic_bytes(workspace / "active.json", encode(info))
                 while process.poll() is None:
                     if confined(workspace, f"cancel-{token}.json").exists():
@@ -107,24 +108,17 @@ def run_stage(
                         reason = "timed_out"
                         break
                     # Sample the owned process only; this is not a hard allocation ceiling.
-                    rss = subprocess.run(
-                        ["ps", "-p", str(process.pid), "-o", "rss="],
-                        capture_output=True,
-                        text=True,
-                        timeout=2,
-                        check=False,
-                    )
-                    if rss.returncode == 0 and rss.stdout.strip():
-                        peak_rss_kb = max(peak_rss_kb, int(rss.stdout.strip()))
-                        if peak_rss_kb > max_rss_mb * 1024:
-                            reason = "memory_budget"
-                            break
+                    _observe_worker(process, info, "rss")
+                    if info["peak_sampled_rss_kb"] > max_rss_mb * 1024:
+                        reason = "memory_budget"
+                        break
                     time.sleep(0.05)
                 _stop_owned(process)
                 info["returncode"] = process.returncode
                 if process.returncode == 124 and reason == "failed":
                     reason = "timed_out"
             if process.returncode == 0 and reason == "failed":
+                require_worker_observations(info)
                 # Recheck drift, schema and exact hash before exposing completion.
                 admit_workspace(workspace)
                 marker = read_json(attempt / "complete.json")
@@ -147,7 +141,6 @@ def run_stage(
                 info.update(
                     status="complete",
                     elapsed_seconds=time.monotonic() - started,
-                    peak_sampled_rss_kb=peak_rss_kb,
                 )
                 atomic_bytes(attempt / "result.json", encode(info))
                 marker["result_sha256"] = digest((attempt / "result.json").read_bytes())
@@ -174,9 +167,7 @@ def run_stage(
             for sig, handler in handlers.items():
                 signal.signal(sig, handler)
             if reason != "complete":
-                info.update(
-                    status=reason, elapsed_seconds=time.monotonic() - started, peak_sampled_rss_kb=peak_rss_kb
-                )
+                info.update(status=reason, elapsed_seconds=time.monotonic() - started)
                 atomic_bytes(attempt / "result.json", encode(info))
             atomic_bytes(workspace / "active.json", encode(info))
         return info
