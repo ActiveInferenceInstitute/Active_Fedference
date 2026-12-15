@@ -12,6 +12,7 @@ from typing import Any, Mapping, cast
 
 import pytest
 
+from manuscript_vars.generate import _validation_variables
 from manuscript_vars.loaders import _validation_receipt_variables
 from publication.clean_checkout import IMMUTABLE_RELEASE_PDFS
 from publication.pipeline_freshness import (
@@ -209,6 +210,23 @@ def test_successful_receipt_binds_test_inputs_analysis_and_tokens(tmp_path: Path
         encoding="utf-8",
     )
     assert "validation receipt input hashes are stale" in validation_receipt_findings(tmp_path)
+
+
+def test_only_current_receipt_supports_success_sentences(tmp_path: Path) -> None:
+    """An available receipt alone cannot turn a preview into final evidence."""
+    _make_validation_tree(tmp_path)
+    _write_successful_receipt(tmp_path)
+    final = _validation_variables(tmp_path, require_validation_receipt=True)
+    assert "3 collected cases and zero failures" in final["TEST_EVIDENCE_SENTENCE"]
+    assert "93.25% combined line and branch coverage" in final["COVERAGE_EVIDENCE_SENTENCE"]
+
+    preview = _validation_variables(tmp_path, require_validation_receipt=False)
+    assert "unverified" in preview["TEST_EVIDENCE_SENTENCE"]
+    assert "unverified" in preview["COVERAGE_EVIDENCE_SENTENCE"]
+
+    _write(tmp_path, "tests/test_model.py", "def test_model(): assert 2 == 2\n")
+    with pytest.raises(ValidationReceiptError, match="input hashes are stale"):
+        _validation_variables(tmp_path, require_validation_receipt=True)
 
 
 def test_writer_refuses_post_launch_test_tree_drift(tmp_path: Path) -> None:
