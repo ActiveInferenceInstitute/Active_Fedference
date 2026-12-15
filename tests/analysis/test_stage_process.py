@@ -204,7 +204,8 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
     try:
         wait_for(workspace / "active.json", process)
         active = read_json(workspace / "active.json")
-        wait_for(workspace / "attempts" / active["attempt"] / "producer-started.json", process)
+        attempt = workspace / "attempts" / active["attempt"]
+        wait_for(attempt / "producer-started.json", process)
         (workspace / "active.json").rename(workspace / "retained-active-before-loss.json")
         process.kill()  # Only this test's supervisor; its worker must retain the kernel lock.
         process.communicate(timeout=5)
@@ -213,11 +214,6 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
         with pytest.raises(StageError, match="active writer"):
             with workspace_lock(workspace):
                 pytest.fail("orphan worker lost the workspace lock")
-        status = cli(workspace, "status")
-        assert status.returncode == 0, status.stderr
-        observed = json.loads(status.stdout)
-        assert observed["workspace_writer_held"] is True
-        assert observed["observed_worker"] == "unknown"
         if termination == "own_deadline":
             from analysis.stage_process import writer_held
 
@@ -225,9 +221,22 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
             while writer_held(workspace) and time.monotonic() < deadline:
                 time.sleep(0.02)
             assert not writer_held(workspace), "orphan outlived its independent resource budget"
-            attempt = workspace / "attempts" / active["attempt"]
-            assert "budget expired" in (attempt / "stderr").read_text()
-            assert not (workspace / "completed/robustness_review_grid").exists()
+            assert time.monotonic() >= active["deadline_monotonic"], "orphan released its lock too early"
+            assert "owned worker wall budget expired" in (attempt / "stderr").read_text()
+
+        # Starting the status CLI can consume the remaining five-second budget.
+        # Observe the signal case live and the deadline case after verified expiry.
+        status = cli(workspace, "status")
+        assert status.returncode == 0, status.stderr
+        observed = json.loads(status.stdout)
+        assert observed["last_attempt_record"] is None
+        assert active["stage"] in observed["pending"]
+        expect_held = termination == "signal"
+        assert observed["workspace_writer_held"] is expect_held
+        assert observed["observed_worker"] == ("unknown" if expect_held else "not_running")
+        if termination == "own_deadline":
+            assert not (attempt / "complete.json").exists()
+            assert not (workspace / "completed" / active["stage"]).exists()
     finally:
         if process.poll() is None:
             process.terminate()
