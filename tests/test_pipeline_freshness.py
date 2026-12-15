@@ -192,6 +192,22 @@ def test_receipt_chain_records_and_validates(tmp_path: Path) -> None:
     assert validate_pipeline_freshness(tmp_path) == []
 
 
+@pytest.mark.parametrize("folder", ["docs", "output"])
+def test_hydration_binds_cover_image_at_both_boundaries(tmp_path: Path, folder: str) -> None:
+    _make_stage_tree(tmp_path)
+    name = "manuscript/cover_image.png"
+    original = (Path(__file__).resolve().parents[1] / "docs" / name).read_bytes()
+    for side in ("docs", "output"):
+        (tmp_path / side / name).write_bytes(original)
+    record_pipeline_stage(tmp_path, "analysis")
+    receipt = record_pipeline_stage(tmp_path, "hydration")
+    assert receipt["input_hashes"][f"docs/{name}"] == receipt["output_hashes"][f"output/{name}"]
+    assert validate_pipeline_freshness(tmp_path, stages=("hydration",)) == []
+    (tmp_path / folder / name).write_bytes(original[:-1])
+    findings = validate_pipeline_freshness(tmp_path, stages=("hydration",))
+    assert any(f"{folder}/{name}" in message for message in findings)
+
+
 def test_render_receipt_excludes_machine_local_renderer_logs(tmp_path: Path) -> None:
     _make_stage_tree(tmp_path)
     renderer = _make_renderer(tmp_path)

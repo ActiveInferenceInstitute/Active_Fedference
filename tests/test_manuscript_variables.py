@@ -875,6 +875,9 @@ def test_full_manuscript_tree_is_exactly_hydrated_without_tokens(tmp_path: Path)
         if path.name not in {"AGENTS.md", "README.md", "SYNTAX.md"}
     }
     assert {path.name for path in output.glob("*.md")} == source_names
+    assert (output / "cover_image.png").read_bytes() == (
+        _PROJECT_ROOT / "docs" / "manuscript" / "cover_image.png"
+    ).read_bytes()
     unresolved = {
         path.relative_to(output).as_posix(): _TOKEN_RE.findall(path.read_text(encoding="utf-8"))
         for path in output.rglob("*") if path.suffix in {".md", ".yaml"}
@@ -882,6 +885,63 @@ def test_full_manuscript_tree_is_exactly_hydrated_without_tokens(tmp_path: Path)
     assert not {name: tokens for name, tokens in unresolved.items() if tokens}, (
         "full manuscript hydration left unresolved {{TOKEN}} markers"
     )
+
+
+def test_hydration_stages_configured_png_byte_for_byte(tmp_path: Path) -> None:
+    """Keep the configured title image in the replaced tree without copying unrelated files."""
+    source = tmp_path / "docs" / "manuscript"
+    (source / "art").mkdir(parents=True)
+    cover = (_PROJECT_ROOT / "docs" / "manuscript" / "cover_image.png").read_bytes()
+    (source / "art" / "cover.png").write_bytes(cover)
+    (source / "other.png").write_bytes(cover)
+    (source / "config.yaml").write_text(
+        'paper:\n  cover:\n    image: "{{IMAGE}}"\n    alt: "Consensus example"\n',
+        encoding="utf-8",
+    )
+
+    output = render_manuscript_tree(tmp_path, {"IMAGE": "art/cover.png"})
+    assert (output / "art" / "cover.png").read_bytes() == cover
+    assert not (output / "other.png").exists()
+    (source / "config.yaml").write_text("paper: {}\n", encoding="utf-8")
+    render_manuscript_tree(tmp_path, {})
+    assert not (output / "art" / "cover.png").exists()
+
+
+@pytest.mark.parametrize(
+    "problem", ["missing", "bad_png", "symlink", "linked_dir", "escape", "absolute", "blank_alt"],
+)
+def test_invalid_cover_preserves_hydrated_tree(tmp_path: Path, problem: str) -> None:
+    source = tmp_path / "docs" / "manuscript"
+    source.mkdir(parents=True)
+    valid = (_PROJECT_ROOT / "docs" / "manuscript" / "cover_image.png").read_bytes()
+    external = tmp_path / "docs" / "outside.png"
+    external.write_bytes(valid)
+    image = "cover.png"
+    if problem == "bad_png":
+        (source / image).write_bytes(valid[:24])
+    elif problem == "symlink":
+        (source / image).symlink_to(external)
+    elif problem == "linked_dir":
+        (source / "art").symlink_to(external.parent, target_is_directory=True)
+        image = "art/outside.png"
+    elif problem == "escape":
+        image = "../outside.png"
+    elif problem == "absolute":
+        image = str(external)
+    elif problem == "blank_alt":
+        (source / image).write_bytes(valid)
+    cover = {"image": image, "alt": "  " if problem == "blank_alt" else "Consensus example"}
+    (source / "config.yaml").write_text(yaml.safe_dump({"paper": {"cover": cover}}), encoding="utf-8")
+    previous = tmp_path / "output" / "manuscript"
+    previous.mkdir(parents=True)
+    (previous / "previous.md").write_bytes(b"prior")
+
+    with pytest.raises(ValueError, match="paper.cover"):
+        render_manuscript_tree(tmp_path, {})
+
+    assert {p.name: p.read_bytes() for p in previous.iterdir()} == {"previous.md": b"prior"}
+    assert external.read_bytes() == valid
+    assert not list(previous.parent.glob(".manuscript-*"))
 
 
 def test_render_config_tokens_preserve_nested_yaml_values(tmp_path: Path) -> None:
