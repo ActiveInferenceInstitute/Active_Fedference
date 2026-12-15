@@ -286,9 +286,17 @@ def test_smoke_allowance_scale_defaults_to_identity_and_is_bounded(
     from tests.analysis.stage_fixtures import _scaled
 
     monkeypatch.delenv("FEDFERENCE_TEST_TIME_SCALE", raising=False)
-    assert _scaled("20") == "20"
+    assert _scaled("20") == ("20", 150)
+    assert _scaled("120") == ("120", 150)
     monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", "3")
-    assert _scaled("20") == "60" and _scaled("0.5") == "1.5"
+    assert _scaled("20") == ("60", 150)
+    assert _scaled("0.5") == ("1.5", 150)
+    # The supervisor must have time to record the worker outcome. In
+    # particular, the figures worker used to be killed at the old 150s cap.
+    assert _scaled("90") == ("270", 300)
+    assert _scaled("120") == ("360", 390)
+    monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", "10")
+    assert _scaled("120") == ("1200", 1230)
     for bad in ("0.5", "11", "nan", "inf"):
         monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", bad)
         with pytest.raises(ValueError, match="FEDFERENCE_TEST_TIME_SCALE"):
