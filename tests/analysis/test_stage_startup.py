@@ -132,7 +132,7 @@ def test_rehashed_receipt_cannot_hide_missing_observations(prepared: tuple[Path,
 
 def test_real_rss_timeout_keeps_the_last_sample_and_child_state() -> None:
     """A zero probe allowance deterministically exercises the genuine ps timeout path."""
-    from analysis.stage_process import _observe_worker
+    from analysis.stage_process import _confirm_worker_exit, _observe_worker
 
     with subprocess.Popen(
         [sys.executable, "-ISc", "import sys; print('ready', flush=True); sys.stdin.read()"],
@@ -140,7 +140,9 @@ def test_real_rss_timeout_keeps_the_last_sample_and_child_state() -> None:
         stdout=subprocess.PIPE,
     ) as child:
         assert child.stdout and child.stdout.readline() == b"ready\n"
-        info: dict[str, Any] = {}
+        info: dict[str, Any] = {"deadline_monotonic": time.monotonic() + 10}
+        with pytest.raises(StageError, match="live worker"):
+            _confirm_worker_exit(child, info["deadline_monotonic"])
         _observe_worker(child, info, "rss")
         last = info["last_sampled_rss_kb"]
         with pytest.raises(StageError, match="rss") as err:
@@ -153,19 +155,20 @@ def test_real_rss_timeout_keeps_the_last_sample_and_child_state() -> None:
         assert child.stdin
         child.stdin.close()
         assert child.wait(timeout=10) == 0
+        assert _confirm_worker_exit(child, time.monotonic()) == 0
 
 
 def test_clean_exit_during_missing_rss_query_cannot_authorize_completion(tmp_path: Path) -> None:
     """The child exits during the second ps launch, after a valid sample."""
     script = r"""
-import os, subprocess, sys
+import os, subprocess, sys, time
 sys.path.insert(0, sys.argv[1])
 from analysis.stage_io import StageError
 from analysis.stage_process import _observe_worker, require_worker_observations
 with subprocess.Popen([sys.executable, "-ISc", "import sys; print(1, flush=True); sys.stdin.read()"],
                       stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
     assert child.stdout.readline() == b"1\n"
-    info = {"max_rss_mb": 1024, "pid": child.pid}
+    info = {"max_rss_mb": 1024, "pid": child.pid, "deadline_monotonic": time.monotonic() + 10}
     _observe_worker(child, info, "lstart")
     _observe_worker(child, info, "rss")
     require_worker_observations(info)

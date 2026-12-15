@@ -15,6 +15,7 @@ from typing import Any, Iterator, Literal, Mapping
 from analysis.stage_io import StageError, atomic_bytes, confined, encode, read_json
 
 _OBSERVATION_TIMEOUT_SECONDS = 2.0
+RSS_SAMPLE_INTERVAL_SECONDS = 0.05
 
 
 @contextmanager
@@ -92,6 +93,15 @@ def _process_start(pid: int) -> str | None:
         raise StageError("worker lstart observation timed out") from exc
 
 
+def _confirm_worker_exit(process: subprocess.Popen[bytes], deadline: float) -> int:
+    """A disappearing process can lose its RSS just before the OS exposes its exit."""
+    remaining = max(0.0, deadline - time.monotonic())
+    try:
+        return process.wait(timeout=min(RSS_SAMPLE_INTERVAL_SECONDS, remaining))
+    except subprocess.TimeoutExpired as exc:
+        raise StageError("missing observation for live worker") from exc
+
+
 def _observe_worker(
     process: subprocess.Popen[bytes],
     info: dict[str, Any],
@@ -105,11 +115,10 @@ def _observe_worker(
         value = _process_field(process.pid, field, timeout_seconds)
         if value is None or (field == "rss" and value == "0"):
             # A child can exit between the supervisor's poll and the ps query.
-            code = process.poll()
-            if code is None:
-                raise StageError(f"missing {field} for live worker")
+            code = _confirm_worker_exit(process, info["deadline_monotonic"])
             if code == 0 and not info.get("rss_samples"):
                 raise StageError(f"worker exited before a valid {field} observation")
+            info["exit_observed_during"] = field
             return
         if field == "lstart":
             info["process_start"] = value

@@ -138,8 +138,10 @@ RSS and cancellation retain their own terminal states.
 
 Completion and reuse require a worker start identity, a positive `rss_samples`
 count and consistent `last_sampled_rss_kb` and `peak_sampled_rss_kb` within the
-chosen limit. A disappearing process is accepted as exited only after a child
-poll confirms it. That final poll contributes no sample. If the observer
+chosen limit. During teardown a worker may lose its RSS just before the OS
+exposes its exit. The supervisor uses at most the existing 50 ms sampling
+interval, bounded by the worker deadline, to confirm exit directly. That
+check contributes no sample. If the observer
 fails, retain the attempt, restore access to the observer and run the same
 stage again. A fresh attempt has a separate ID and must pass every check.
 

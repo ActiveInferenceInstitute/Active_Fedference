@@ -15,6 +15,7 @@ from typing import Any
 from analysis.stage_checkpoint import load_checkpoint
 from analysis.stage_io import StageError, atomic_bytes, confined, digest, encode, read_json
 from analysis.stage_process import (
+    RSS_SAMPLE_INTERVAL_SECONDS,
     StageCancelled,
     _observe_worker,
     _refuse_live_previous_worker,
@@ -112,7 +113,9 @@ def run_stage(
                     if info["peak_sampled_rss_kb"] > max_rss_mb * 1024:
                         reason = "memory_budget"
                         break
-                    time.sleep(0.05)
+                    if process.returncode is not None:
+                        break
+                    time.sleep(RSS_SAMPLE_INTERVAL_SECONDS)
                 _stop_owned(process)
                 info["returncode"] = process.returncode
                 if process.returncode == 124 and reason == "failed":
@@ -157,10 +160,12 @@ def run_stage(
         except BaseException as exc:
             if isinstance(exc, (StageCancelled, KeyboardInterrupt)):
                 reason = "cancelled"
-            if process is not None:
-                _stop_owned(process)
-                info["returncode"] = process.returncode
             info["failure_type"] = type(exc).__name__
+            if process is not None:
+                try:
+                    _stop_owned(process)
+                finally:
+                    info["returncode"] = process.returncode
             raise
         finally:
             # Restore process policy even if evidence persistence hits ENOSPC.
