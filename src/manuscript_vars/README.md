@@ -13,6 +13,16 @@ hardcoded in a section.
 | `tokens.py` | Token groups and formatting rules. |
 | `render.py` | Hydrates a manuscript tree from the token map. |
 
+## Configured cover
+
+With `paper.cover` enabled, provide a nonempty `alt` and a relative `image`
+path to a PNG within `docs/manuscript/`. The renderer reads the same path
+under `output/manuscript/`. Hydration checks the selected PNG after token
+substitution and copies its exact bytes into the staged tree. A missing,
+malformed or symlinked cover stops the transaction before the previous
+manuscript is replaced. Coverless manuscripts need no placeholder.
+The hydration receipt hashes both source and staged PNG files.
+
 ## Pipeline
 
 `generate_variables()` reads the analysis JSON reports and
