@@ -77,6 +77,7 @@ _HYDRATION_INPUTS = (
     "ISA.md",
     "docs/manuscript/**/*.md",
     "docs/manuscript/**/*.bib",
+    "docs/manuscript/**/*.png",
     "docs/manuscript/**/*.yaml",
     "docs/manuscript/**/*.tex",
     "src/manuscript_vars/**/*.py",
@@ -95,6 +96,7 @@ _HYDRATION_OUTPUTS = (
     "output/data/manuscript_variables.json",
     "output/manuscript/**/*.md",
     "output/manuscript/**/*.bib",
+    "output/manuscript/**/*.png",
     "output/manuscript/**/*.yaml",
     "output/manuscript/**/*.tex",
 )

@@ -6,10 +6,12 @@ import json
 import re
 import shutil
 import uuid
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
 import yaml
+from PIL import Image
 
 from .loaders import _EXCLUDED_MANUSCRIPT_DOCS
 
@@ -45,6 +47,40 @@ def _hydrate_config(source: Path, destination: Path, variables: dict[str, str]) 
     destination.write_text(resolved, encoding="utf-8")
 
 
+def _stage_cover(root: Path, staging_dir: Path) -> None:
+    """Stage the configured local PNG beside the hydrated config, preserving its exact bytes."""
+    config = yaml.safe_load((staging_dir / "config.yaml").read_bytes())
+    paper = config.get("paper") if isinstance(config, dict) else None
+    if not isinstance(paper, dict) or "cover" not in paper:
+        return
+    cover = paper["cover"]
+    if not isinstance(cover, dict):
+        raise ValueError("paper.cover must contain image and alt fields")
+    image, alt = cover.get("image"), cover.get("alt")
+    if not isinstance(alt, str) or not alt.strip():
+        raise ValueError("paper.cover.alt must describe the cover image")
+    if not isinstance(image, str) or not image.strip():
+        raise ValueError("paper.cover.image must name a local PNG")
+    relative = Path(image)
+    if (
+        relative.is_absolute() or ".." in relative.parts or relative.as_posix() != image
+        or "\\" in image or ":" in image or relative.suffix != ".png"
+    ):
+        raise ValueError("paper.cover.image must be a relative PNG path within docs/manuscript")
+    source = root.resolve() / "docs" / "manuscript" / relative
+    if not source.is_file() or source.resolve() != source:
+        raise ValueError("paper.cover.image must be a regular file without symlink components")
+    payload = source.read_bytes()
+    try:
+        with Image.open(BytesIO(payload), formats=["PNG"]) as png:
+            png.verify()
+    except (OSError, SyntaxError, ValueError) as exc:
+        raise ValueError("paper.cover.image is not a valid PNG") from exc
+    target = staging_dir / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(payload)
+
+
 def save_variables(variables: dict[str, str], output_path: Path) -> Path:
     """Atomically persist *variables* as JSON for rendering and debugging."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -65,7 +101,7 @@ def render_manuscript_tree(project_root: Path, variables: dict[str, str]) -> Pat
     Markdown sections and configuration string values are hydrated before the
     replacement becomes visible. YAML serialization keeps quotes, colons,
     newlines, and non-string values intact. Unresolved config tokens reject the
-    transaction. Preamble and BibTeX files remain source-owned auxiliaries for
+    transaction. Cover PNG, preamble and BibTeX remain source-owned auxiliaries for
     the renderer. The symlink and project-root checks prevent a render from
     writing through an unintended checkout boundary.
     """
@@ -102,6 +138,7 @@ def render_manuscript_tree(project_root: Path, variables: dict[str, str]) -> Pat
         config = manuscript_dir / "config.yaml"
         if config.is_file():
             _hydrate_config(config, staging_dir / config.name, variables)
+            _stage_cover(root, staging_dir)
         preamble = manuscript_dir / "preamble.md"
         if preamble.is_file():
             shutil.copy2(preamble, staging_dir / preamble.name)
