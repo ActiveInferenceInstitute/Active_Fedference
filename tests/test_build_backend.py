@@ -391,6 +391,8 @@ def test_ci_installed_artifact_gate_executes_the_labeled_application_outside_che
         "src/fedference/py.typed",
     ):
         assert required_member in workflow
+    assert workflow.count('tar -tzf "$sdist" > .tmp/sdist-members.txt') == 1
+    assert 'grep -Eq "/$member$" .tmp/sdist-members.txt' in workflow
     assert 'cd "$installed_smoke_root"' in workflow
     assert "LabeledAggregationRequest.from_json" in workflow
     assert "aggregate_labeled(request).aggregation.solver_status == 'nominal'" in workflow
