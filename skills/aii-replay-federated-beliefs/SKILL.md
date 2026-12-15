@@ -17,7 +17,7 @@ Use the committed synthetic categorical example when asked how a change in aggre
 
 ## First check
 
-Ask whether the local transport changes the synthetic consensus. The retained `fedference` receipt has bit-identical direct, process, and loopback arrays under its configuration, valid transcript integrity, a nominal solver, and an empty findings array. Check full arrays for identity. Rounded display values support explanation only.
+Use the synthetic round to compare the same canonical aggregate under direct, process and loopback adapters. Record both the support order and full array comparison. If the displayed means agree but the transcript replay reports a finding, keep the aggregate check and mark transcript integrity separately. For a recipient who excludes its own message, compare against the recipient's effective input set.
 
 ## Return a record
 
