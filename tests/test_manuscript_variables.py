@@ -135,6 +135,27 @@ def test_generate_variables_returns_strings(analyzed_project: Path) -> None:
     assert all(isinstance(k, str) and isinstance(v, str) for k, v in variables.items())
 
 
+@pytest.mark.parametrize("allow_draft", [True, False], ids=["draft", "provisional"])
+def test_unverified_manuscript_does_not_claim_test_results(analyzed_project: Path, allow_draft: bool) -> None:
+    """Collection and the coverage floor cannot establish measured success."""
+    manuscript = Path("docs/manuscript")
+    sections = ("15_results_recovery.md", "26_reproducibility.md")
+    for name in sections:
+        shutil.copyfile(_PROJECT_ROOT / manuscript / name, analyzed_project / manuscript / name)
+    values = generate_variables(analyzed_project, allow_draft=allow_draft, require_validation_receipt=False)
+    out = render_manuscript_tree(analyzed_project, values)
+    recovery, evidence = ((out / name).read_text(encoding="utf-8") for name in sections)
+    for section in (recovery, evidence):
+        assert "Coverage remains unverified" in section
+        assert values["COVERAGE_PERCENT"] + "%" not in section
+        assert "achieved by the bound full gate" not in section
+        assert not _TOKEN_RE.search(section)
+    assert "Test execution remains unverified" in evidence
+    assert f'{values["COVERAGE_GATE_PERCENT"]}% combined line and branch coverage' in evidence
+    assert "zero failed cases" not in evidence
+    assert "collected cases" not in evidence
+
+
 def test_build_timestamp_is_reproducible_and_never_uses_wall_clock() -> None:
     assert _build_timestamp(None) == "omitted (unreleased reproducible build)"
     assert _build_timestamp("0") == "1970-01-01T00:00:00Z"

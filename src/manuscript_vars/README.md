@@ -19,8 +19,11 @@ hardcoded in a section.
 `docs/manuscript/config.yaml`, then writes `output/data/manuscript_variables.json`.
 Final non-draft hydration derives `ISC_TOTAL`/`ISC_PASSED` from `ISA.md` and
 loads `TEST_COUNT`, `COVERAGE_PERCENT` and core environment tokens from the
-fresh test-coverage receipt. Hydration never re-collects the test suite while
-rendering.
+fresh test-coverage receipt. Final hydration never re-collects the test suite.
+Use `TEST_EVIDENCE_SENTENCE` and `COVERAGE_EVIDENCE_SENTENCE` for these claims
+in the manuscript. They mark preview results unverified even if diagnostic
+fields contain a local count or a coverage value. `COVERAGE_GATE_PERCENT` is
+the project minimum in every mode.
 
 `manuscript_vars.render.render_manuscript_tree()` substitutes the tokens into
 the Markdown sections. The label registry is
