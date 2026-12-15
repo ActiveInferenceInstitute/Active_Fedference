@@ -33,3 +33,7 @@ These values describe the three rules. Use the unrounded arrays from the same co
 ## Tell label alignment from transport parity
 
 Record the ordered support at both the input and aggregate. Replay a synthetic observation after intentionally permuting one sender’s labels and values together. Check alignment by label or expect a typed mismatch according to the selected API. An equal rounded aggregate establishes neither bitwise transport parity nor a correct mapping of the source labels.
+
+## Compare the inputs before comparing recipient results
+
+List each contributing belief once, with its sender, ordered probability support, and whether the receiving participant contributes to its own result. For the fixture that excludes a recipient's broadcast, use the smaller contributor set for that recipient's reference calculation. Pass transport parity only across adapters with the same participants and configuration. An equal result from different participant sets calls for a separate aggregation observation.

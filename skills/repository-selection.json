@@ -1,5 +1,5 @@
 {
-  "host_baseline": "9a2c3d7481ba78a9cb36b2728a9aa22116ebaaff",
+  "host_baseline": "17be9c27972527a935e331b07af7bff48fb8692c",
   "host_repository": "ActiveInferenceInstitute/Active_Fedference",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -53,7 +53,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/docs/development/quickstart.md"
   },
   "skills_source": {
-    "commit": "5e8317002b02f17a1f5b97f458027e85953b4a7d",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
