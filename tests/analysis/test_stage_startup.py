@@ -6,10 +6,15 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
-from analysis.stage_io import encode
+import pytest
+
+from analysis.stage_checkpoint import load_checkpoint
+from analysis.stage_io import StageError, digest, encode, read_json
 from analysis.stage_process import workspace_lock
 from analysis.stage_workspace import admit_workspace
+from tests.analysis.stage_fixtures import SCRIPT, run
 from tests.analysis.stage_fixtures import prepared as prepared
 
 
@@ -32,6 +37,7 @@ def test_expired_worker_budget_refuses_before_numerical_imports(prepared: tuple[
     observer = """
 import runpy, sys
 from pathlib import Path
+from typing import Any
 marker, script, workspace, token, descriptor = sys.argv[1:]
 def observe(event, args):
     if event == 'import' and args[0] == 'numpy':
@@ -62,3 +68,129 @@ runpy.run_path(script, run_name='__main__')
     assert not marker.exists(), "numerical imports preceded the worker's own budget admission"
     assert result.returncode == 124 and "budget expired" in result.stderr, result.stderr
     assert not (attempt / "producer-started.json").exists()
+
+
+@pytest.mark.parametrize("field", ["lstart", "rss"])
+def test_missing_observer_fails_closed_then_retries(prepared: tuple[Path, Path], field: str) -> None:
+    """Remove access to ps in the test supervisor only, at the specified real lookup."""
+    _, workspace = prepared
+    stage = "belief_sharing"
+    supervisor = """
+import os, runpy, sys
+field, script, workspace = sys.argv[1:]
+def observe(event, args):
+    if event == "subprocess.Popen" and args[0] == "ps" and args[1][-1] == field + "=":
+        os.environ["PATH"] = os.path.join(workspace, "empty-search-path")
+sys.addaudithook(observe)
+sys.argv = [script, "run", "--workspace", workspace, "--stage", "belief_sharing", "--max-seconds", "60"]
+runpy.run_path(script, run_name="__main__")
+"""
+    result = subprocess.run(
+        [sys.executable, "-IB", "-c", supervisor, field, str(SCRIPT), str(workspace)],
+        capture_output=True,
+        text=True,
+        timeout=90,
+    )
+    assert result.returncode == 2 and "Traceback" not in result.stderr
+    failed = read_json(workspace / "active.json")
+    retained = workspace / "attempts" / failed["attempt"] / "result.json"
+    assert read_json(retained) == failed and failed["status"] == "failed"
+    assert failed["observation_failure"]["field"] == field
+    assert failed["observation_failure"]["type"] == "FileNotFoundError"
+    assert failed["observation_failure"]["timeout_seconds"] == 2
+    assert failed["observation_failure"]["deadline_monotonic"] > 0
+    assert failed["observation_failure"]["elapsed_seconds"] >= 0
+    assert type(failed["returncode"]) is int and failed["max_seconds"] == 60
+    assert not (workspace / "completed" / stage).exists()
+    retry = run(workspace)
+    assert retry["status"] == "complete" and retry["attempt"] != failed["attempt"]
+    assert retry["rss_samples"] > 0 and 0 < retry["last_sampled_rss_kb"] <= retry["peak_sampled_rss_kb"]
+    assert read_json(retained) == failed
+    load_checkpoint(workspace, stage, stage, retry["identity"])
+
+
+def test_rehashed_receipt_cannot_hide_missing_observations(prepared: tuple[Path, Path]) -> None:
+    _, workspace = prepared
+    result = run(workspace)
+    folder = workspace / "completed/belief_sharing"
+    marker = read_json(folder / "complete.json")
+    for change in (
+        {"pid": 0},
+        {"process_start": ""},
+        {"rss_samples": 0},
+        {"rss_samples": True},
+        {"last_sampled_rss_kb": -1},
+        {"peak_sampled_rss_kb": result["max_rss_mb"] * 1024 + 1},
+        {"observation_failure": {}},
+    ):
+        data = encode({**result, **change})
+        (folder / "result.json").write_bytes(data)
+        (folder / "complete.json").write_bytes(encode({**marker, "result_sha256": digest(data)}))
+        with pytest.raises(StageError, match="observation"):
+            load_checkpoint(workspace, "belief_sharing", "belief_sharing", result["identity"])
+
+
+def test_real_rss_timeout_keeps_the_last_sample_and_child_state() -> None:
+    """A zero probe allowance deterministically exercises the genuine ps timeout path."""
+    from analysis.stage_process import _observe_worker
+
+    with subprocess.Popen(
+        [sys.executable, "-ISc", "import sys; print('ready', flush=True); sys.stdin.read()"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    ) as child:
+        assert child.stdout and child.stdout.readline() == b"ready\n"
+        info: dict[str, Any] = {}
+        _observe_worker(child, info, "rss")
+        last = info["last_sampled_rss_kb"]
+        with pytest.raises(StageError, match="rss") as err:
+            _observe_worker(child, info, "rss", timeout_seconds=0)
+        assert isinstance(err.value.__cause__, subprocess.TimeoutExpired)
+        failure = info["observation_failure"]
+        assert failure["child_returncode"] is None and child.poll() is None
+        assert failure["type"] == "TimeoutExpired" and failure["elapsed_seconds"] >= 0
+        assert info["rss_samples"] == 1 and info["last_sampled_rss_kb"] == last > 0
+        assert child.stdin
+        child.stdin.close()
+        assert child.wait(timeout=10) == 0
+
+
+def test_clean_exit_during_missing_rss_query_cannot_authorize_completion(tmp_path: Path) -> None:
+    """The child exits during the second ps launch, after a valid sample."""
+    script = r"""
+import os, subprocess, sys
+sys.path.insert(0, sys.argv[1])
+from analysis.stage_io import StageError
+from analysis.stage_process import _observe_worker, require_worker_observations
+with subprocess.Popen([sys.executable, "-ISc", "import sys; print(1, flush=True); sys.stdin.read()"],
+                      stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
+    assert child.stdout.readline() == b"1\n"
+    info = {"max_rss_mb": 1024, "pid": child.pid}
+    _observe_worker(child, info, "lstart")
+    _observe_worker(child, info, "rss")
+    require_worker_observations(info)
+    def finish(event, args):
+        if event == "subprocess.Popen" and args[0] == "ps":
+            child.stdin.close()
+            assert child.wait(timeout=10) == 0
+            os.environ["PATH"] = sys.argv[2]
+    sys.addaudithook(finish)
+    try:
+        _observe_worker(child, info, "rss")
+    except StageError:
+        assert info["observation_failure"]["child_returncode"] == 0
+        assert info["rss_samples"] == 1
+    else:
+        raise AssertionError("lost observation went unreported")
+    try:
+        require_worker_observations(info)
+    except StageError:
+        pass
+    else:
+        raise AssertionError("observation failure was ignored")
+"""
+    subprocess.run(
+        [sys.executable, "-IB", "-c", script, str(SCRIPT.parents[1] / "src"), str(tmp_path)],
+        check=True,
+        timeout=30,
+    )

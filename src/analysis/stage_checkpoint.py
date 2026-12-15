@@ -8,6 +8,7 @@ from typing import Any, Mapping
 
 from analysis.report_schemas import validate_report
 from analysis.stage_io import StageError, atomic_bytes, confined, digest, encode, read_json
+from analysis.stage_process import require_worker_observations
 from analysis.stage_workspace import admit_workspace
 
 
@@ -64,6 +65,7 @@ def load_checkpoint(workspace: Path, stage: str, schema: str, identity: str) -> 
         or elapsed < 0
     ):
         raise StageError(f"invalid completed process receipt: {stage}")
+    require_worker_observations(result)
     if digest(report.read_bytes()) != marker["report_sha256"]:
         raise StageError(f"checkpoint digest mismatch: {stage}")
     payload = read_json(report)

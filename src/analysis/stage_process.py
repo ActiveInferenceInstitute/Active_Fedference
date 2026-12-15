@@ -7,11 +7,14 @@ import os
 import signal
 import stat
 import subprocess
+import time
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
+from typing import Any, Iterator, Literal, Mapping
 
 from analysis.stage_io import StageError, atomic_bytes, confined, encode, read_json
+
+_OBSERVATION_TIMEOUT_SECONDS = 2.0
 
 
 @contextmanager
@@ -65,16 +68,89 @@ def _stop_owned(process: subprocess.Popen[bytes]) -> None:
         process.wait()
 
 
-def _process_start(pid: int) -> str | None:
-    """Read a narrow OS identity; observation errors cannot mean an absent worker."""
+def _process_field(pid: int, field: Literal["lstart", "rss"], timeout_seconds: float) -> str | None:
+    """Distinguish an absent process from a failed or empty observation."""
     result = subprocess.run(
-        ["ps", "-p", str(pid), "-o", "lstart="], capture_output=True, text=True, timeout=2, check=False
+        ["ps", "-p", str(pid), "-o", f"{field}="],
+        capture_output=True,
+        text=True,
+        timeout=timeout_seconds,
+        check=False,
     )
-    if result.returncode == 1 and not result.stdout.strip():
+    if result.returncode == 1 and not result.stdout.strip() and not result.stderr.strip():
         return None
     if result.returncode != 0 or not result.stdout.strip():
-        raise StageError("cannot establish previous worker identity")
+        raise StageError(f"cannot observe worker {field} (ps exited {result.returncode})")
     return result.stdout.strip()
+
+
+def _process_start(pid: int) -> str | None:
+    """Read a narrow OS identity. Observation errors cannot mean an absent worker."""
+    try:
+        return _process_field(pid, "lstart", _OBSERVATION_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired as exc:
+        raise StageError("worker lstart observation timed out") from exc
+
+
+def _observe_worker(
+    process: subprocess.Popen[bytes],
+    info: dict[str, Any],
+    field: Literal["lstart", "rss"],
+    *,
+    timeout_seconds: float = _OBSERVATION_TIMEOUT_SECONDS,
+) -> None:
+    """Observe an owned worker and record failures before the supervisor stops it."""
+    started = time.monotonic()
+    try:
+        value = _process_field(process.pid, field, timeout_seconds)
+        if value is None or (field == "rss" and value == "0"):
+            # A child can exit between the supervisor's poll and the ps query.
+            code = process.poll()
+            if code is None:
+                raise StageError(f"missing {field} for live worker")
+            if code == 0 and not info.get("rss_samples"):
+                raise StageError(f"worker exited before a valid {field} observation")
+            return
+        if field == "lstart":
+            info["process_start"] = value
+            return
+        if not value.isascii() or not value.isdecimal() or int(value) <= 0:
+            raise StageError("invalid worker RSS")
+        rss_kb = int(value)
+        info["rss_samples"] = info.get("rss_samples", 0) + 1
+        info["last_sampled_rss_kb"] = rss_kb
+        info["peak_sampled_rss_kb"] = max(rss_kb, info.get("peak_sampled_rss_kb", 0))
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        info["observation_failure"] = {
+            "field": field,
+            "type": type(exc).__name__,
+            "timeout_seconds": timeout_seconds,
+            "deadline_monotonic": started + timeout_seconds,
+            "elapsed_seconds": time.monotonic() - started,
+            "child_returncode": process.poll(),
+        }
+        raise StageError(f"worker {field} observation failed: {exc}") from exc
+
+
+def require_worker_observations(info: Mapping[str, Any]) -> None:
+    """Require an identified worker and consistent, in-budget samples before reuse."""
+    pid = info.get("pid")
+    count, limit = info.get("rss_samples"), info.get("max_rss_mb")
+    last, peak = info.get("last_sampled_rss_kb"), info.get("peak_sampled_rss_kb")
+    if (
+        "observation_failure" in info
+        or type(pid) is not int
+        or pid <= 0
+        or not isinstance(info.get("process_start"), str)
+        or not info["process_start"].strip()
+        or type(count) is not int
+        or count < 1
+        or type(limit) is not int
+        or type(last) is not int
+        or type(peak) is not int
+        or not 0 < last <= peak <= limit * 1024
+    ):
+        raise StageError("incomplete or invalid worker observations")
 
 
 def _refuse_live_previous_worker(workspace: Path) -> None:
