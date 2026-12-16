@@ -228,3 +228,55 @@ def test_federation_transport_boundary_is_explicit_not_cross_host():
     assert hasattr(federation, "run_socket_round")
     for forbidden in ("TcpTransport", "SocketServer", "GrpcServer", "HttpTransport"):
         assert not hasattr(federation, forbidden)
+
+
+@pytest.mark.parametrize("admit", [False, True])
+def test_worker_waits_for_parent_before_transport(admit: bool) -> None:
+    """Exercise both outcomes with the real worker and process queues."""
+    from multiprocessing import get_context
+
+    from fedference.federation.process import _worker_round
+
+    context = get_context("spawn")
+    requests, responses, results, ready = (context.Queue() for _ in range(4))
+    start = context.Barrier(2)
+    belief = np.array([0.25, 0.75])
+    worker = context.Process(
+        target=_worker_round,
+        args=(0, belief, requests, responses, results, ready, start, 20.0, 5.0),
+    )
+    worker.start()
+    try:
+        assert ready.get(timeout=20.0) == 0
+        with pytest.raises(queue.Empty):
+            requests.get(timeout=0.2)
+        if admit:
+            server = FederationServer(n_workers=1, robustness=0.0)
+            start.wait(timeout=5.0)
+            expected = server.run_round_result(requests, {0: responses}, timeout=5.0)
+            worker_id, consensus = results.get(timeout=5.0)
+            assert worker_id == 0
+            np.testing.assert_array_equal(consensus, expected.consensus)
+        else:
+            start.abort()
+        worker.join(timeout=5.0)
+        assert worker.exitcode == 0
+        for channel in (requests, results):
+            with pytest.raises(queue.Empty):
+                channel.get_nowait()
+    finally:
+        if worker.is_alive():
+            worker.terminate()
+            worker.join(timeout=5.0)
+        for channel in (requests, responses, results, ready):
+            channel.close()
+            channel.join_thread()
+
+
+def test_expired_startup_aborts_without_a_partial_round() -> None:
+    from multiprocessing import active_children
+
+    before = {child.pid for child in active_children()}
+    with pytest.raises(TimeoutError, match="worker startup"):
+        run_multiprocess_round([np.array([0.25, 0.75])], timeout=5.0, startup_timeout=1e-9)
+    assert {child.pid for child in active_children()} <= before
