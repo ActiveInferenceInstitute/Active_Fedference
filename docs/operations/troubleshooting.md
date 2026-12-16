@@ -109,6 +109,14 @@ as the executable reference. Increase `startup_timeout` only when measured
 process-import latency exceeds the default; do not use an unbounded timeout to
 hide a bootstrap error.
 
+A worker can import the package several seconds before a sibling finishes.
+The parent checks one readiness message from each worker and joins a
+barrier to release them together. The startup budget covers launch and
+readiness. A startup failure breaks the barrier and the parent returns no
+partial consensus. Once admitted, each worker sends its belief and waits
+for a reply under the separate transport timeout. Investigate a transport
+timeout by checking the server and queues before changing either limit.
+
 ## Socket federation rejects the host or round identifier
 
 **Cause:** The convenience transport accepts loopback hosts only, requires a
