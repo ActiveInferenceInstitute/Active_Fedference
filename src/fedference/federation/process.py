@@ -4,6 +4,7 @@ import queue
 from collections.abc import Sequence
 from dataclasses import dataclass
 from multiprocessing import get_context
+from threading import BrokenBarrierError
 from time import monotonic
 from typing import Any
 
@@ -56,10 +57,18 @@ def _worker_round(
     response_queue: Any,
     result_queue: Any,
     ready_queue: Any,
+    start: Any,
+    startup_timeout: float,
     timeout: float,
 ) -> None:
     worker = FederationWorker(worker_id, request_queue, response_queue, timeout=timeout)
     ready_queue.put(worker_id)
+    # Starting a sibling can cost more than an entire transport timeout.
+    # The parent joins only after validating all readiness announcements.
+    try:
+        start.wait(timeout=startup_timeout)
+    except BrokenBarrierError:
+        return
     worker.send_belief(belief)
     consensus = worker.receive_consensus(timeout=timeout)
     result_queue.put((worker_id, consensus))
@@ -89,8 +98,10 @@ def run_multiprocess_round_result(
     child processes are joined, so a transport or lifecycle mismatch fails the
     round rather than returning a partial result. ``timeout`` bounds each
     federation queue operation. ``startup_timeout`` separately bounds the
-    one-time wait for all spawned workers to import and announce readiness;
-    when omitted it is at least ``DEFAULT_STARTUP_TIMEOUT`` so macOS spawn
+    one-time wait for all spawned workers to import and announce readiness.
+    No worker sends a belief or starts waiting for consensus before the
+    parent admits the full set. The startup budget includes process launch.
+    The default is at least ``DEFAULT_STARTUP_TIMEOUT`` so macOS spawn
     latency cannot consume the transport timeout under normal system load.
 
     The helper deliberately uses the ``spawn`` start method on every platform.
@@ -138,6 +149,7 @@ def run_multiprocess_round_result(
     response_queues = {worker_id: context.Queue() for worker_id in range(len(belief_arrays))}
     result_queue = context.Queue()
     ready_queue = context.Queue()
+    start = context.Barrier(len(belief_arrays) + 1)
     processes = [
         context.Process(
             target=_worker_round,
@@ -148,6 +160,8 @@ def run_multiprocess_round_result(
                 response_queues[worker_id],
                 result_queue,
                 ready_queue,
+                start,
+                startup_timeout,
                 float(timeout),
             ),
         )
@@ -156,12 +170,13 @@ def run_multiprocess_round_result(
 
     worker_consensus_by_id: dict[int, np.ndarray] = {}
     started_processes: list[Any] = []
+    admitted = False
+    startup_deadline = monotonic() + startup_timeout
     try:
         for process in processes:
             process.start()
             started_processes.append(process)
         ready_worker_ids: set[int] = set()
-        startup_deadline = monotonic() + startup_timeout
         while len(ready_worker_ids) < len(processes):
             remaining = startup_deadline - monotonic()
             if remaining <= 0.0:
@@ -187,6 +202,11 @@ def run_multiprocess_round_result(
             timeout=timeout,
             config=config,
         )
+        remaining = startup_deadline - monotonic()
+        if remaining <= 0.0:
+            raise TimeoutError("multiprocess federation worker startup timed out")
+        start.wait(timeout=remaining)
+        admitted = True
         server_result = server.run_round_result(
             request_queue,
             response_queues,
@@ -206,9 +226,13 @@ def run_multiprocess_round_result(
                     f"multiprocess worker returned duplicate id: {worker_id}"
                 )
             worker_consensus_by_id[worker_id] = child_consensus
-    except queue.Empty as exc:
+    except (queue.Empty, BrokenBarrierError) as exc:
+        if not admitted:
+            raise TimeoutError("multiprocess federation worker startup timed out") from exc
         raise TimeoutError("multiprocess federation round timed out") from exc
     finally:
+        if not admitted:
+            start.abort()
         _stop_processes(started_processes, timeout)
         for transport_queue in (
             request_queue,
