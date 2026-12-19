@@ -116,13 +116,11 @@ insufficient.
 
 **Acceptance criteria.** {{ISC_TOTAL}} total, {{ISC_PASSED}} passing.
 
-**Project test suite.** {{TEST_COUNT}} collected cases; the bound successful
-receipt records zero failed cases. The project no-mocks policy remains a
-separately executable source contract.
+**Project test suite.** {{TEST_EVIDENCE_SENTENCE}} The project no-mocks
+policy remains a separately executable source contract.
 
-**Combined line and branch coverage on `src/`.** {{COVERAGE_PERCENT}}%,
-achieved by the bound full gate with branch measurement enabled. The shared
-coverage threshold is $\ge 90\%$ on this combined measure.
+**Coverage.** {{COVERAGE_EVIDENCE_SENTENCE}} The project requires at least
+{{COVERAGE_GATE_PERCENT}}% combined line and branch coverage on `src/`.
 
 To regenerate this evidence from a clean checkout, run the project suite under
 the pinned development environment. Local execution and hosted CI are separate

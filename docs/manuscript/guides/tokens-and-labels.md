@@ -16,6 +16,8 @@ Active Fedference uses two registries. **Do not duplicate full tables in
 
 | Group | Examples | Origin |
 | --- | --- | --- |
+| Validation threshold | `COVERAGE_GATE_PERCENT` | Minimum combined coverage required by `publication.validation_receipt.MINIMUM_COVERAGE_THRESHOLD` |
+| Validation claims | `TEST_EVIDENCE_SENTENCE`, `COVERAGE_EVIDENCE_SENTENCE` | Only final hydration reports the count and measured combined coverage from a fresh successful receipt. Draft and provisional manuscripts mark both results unverified. Their diagnostic count and coverage fields cannot substantiate prose. |
 | Provenance | `ISC_TOTAL`, `ISC_PASSED`, `TEST_COUNT`, `COVERAGE_PERCENT`, environment versions, `CONFIG_HASH` | ISC values are parsed from `ISA.md`; final test/coverage and environment values come from the fresh successful validation receipt |
 | Config | `EXPERIMENT_SEED`, `N_AGENTS`, `N_SEEDS` | `docs/manuscript/config.yaml` |
 | Belief sharing | `BELIEF_SHARING_MEAN_F_COMMUNICATE`, `BELIEF_SHARING_FREE_ENERGY_GAP` | `output/reports/belief_sharing.json` |
