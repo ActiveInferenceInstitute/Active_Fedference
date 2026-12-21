@@ -148,6 +148,8 @@ def require_worker_observations(info: Mapping[str, Any]) -> None:
     last, peak = info.get("last_sampled_rss_kb"), info.get("peak_sampled_rss_kb")
     if (
         "observation_failure" in info
+        or "failure_type" in info
+        or ("exit_observed_during" in info and info["exit_observed_during"] != "rss")
         or type(pid) is not int
         or pid <= 0
         or not isinstance(info.get("process_start"), str)
@@ -158,6 +160,7 @@ def require_worker_observations(info: Mapping[str, Any]) -> None:
         or type(last) is not int
         or type(peak) is not int
         or not 0 < last <= peak <= limit * 1024
+        or (count == 1 and last != peak)
     ):
         raise StageError("incomplete or invalid worker observations")
 

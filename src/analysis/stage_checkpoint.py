@@ -30,6 +30,27 @@ def preserve_import_target(
     return target
 
 
+def require_attempt_observations(folder: Path, result: dict[str, Any]) -> None:
+    """Check resource observations before both promotion and reuse."""
+    require_worker_observations(result)
+    # The terminal digest binds one file. Check its resource claims against
+    # the separate record written before launching this attempt as well.
+    started = read_json(confined(folder, "started.json"))
+    fields = (
+        "attempt",
+        "stage",
+        "identity",
+        "max_seconds",
+        "deadline_monotonic",
+        "max_rss_mb",
+        "max_file_bytes",
+    )
+    if any(key not in result for key in fields) or encode(started) != encode(
+        {"status": "running", **{key: result[key] for key in fields}}
+    ):
+        raise StageError("worker observations disagree with start record")
+
+
 def load_checkpoint(workspace: Path, stage: str, schema: str, identity: str) -> dict[str, Any]:
     """A filename alone is never a reusable checkpoint."""
     folder = confined(workspace, f"completed/{stage}")
@@ -65,7 +86,7 @@ def load_checkpoint(workspace: Path, stage: str, schema: str, identity: str) -> 
         or elapsed < 0
     ):
         raise StageError(f"invalid completed process receipt: {stage}")
-    require_worker_observations(result)
+    require_attempt_observations(folder, result)
     if digest(report.read_bytes()) != marker["report_sha256"]:
         raise StageError(f"checkpoint digest mismatch: {stage}")
     payload = read_json(report)
