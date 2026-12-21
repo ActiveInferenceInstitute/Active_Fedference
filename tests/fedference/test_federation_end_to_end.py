@@ -6,7 +6,12 @@ the in-process ``robust_aggregate`` call. The bit-identity rests on the lossless
 float64 serialization in :mod:`fedference.federation.transport`.
 """
 
+from __future__ import annotations
+
 import queue
+import subprocess
+import sys
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -195,9 +200,7 @@ def test_federation_timeouts_reject_boolean_values() -> None:
     with pytest.raises(ValueError, match="timeout"):
         FederationServer(n_workers=1, timeout=True)
     with pytest.raises(ValueError, match="startup_timeout"):
-        run_multiprocess_round(
-            [np.asarray([0.5, 0.5])], timeout=1.0, startup_timeout=True
-        )
+        run_multiprocess_round([np.asarray([0.5, 0.5])], timeout=1.0, startup_timeout=True)
 
 
 def test_federation_adapters_reject_non_configuration_objects() -> None:
@@ -280,3 +283,190 @@ def test_expired_startup_aborts_without_a_partial_round() -> None:
     with pytest.raises(TimeoutError, match="worker startup"):
         run_multiprocess_round([np.array([0.25, 0.75])], timeout=5.0, startup_timeout=1e-9)
     assert {child.pid for child in active_children()} <= before
+
+
+@pytest.mark.parametrize("admit", [False, True])
+def test_worker_transport_preserves_raw_masses_only_after_admission(admit: bool) -> None:
+    """Inspect the actual wire payload at both sides of the startup boundary."""
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    from fedference.federation.process import _worker_round
+
+    requests, responses, results, ready = (queue.Queue() for _ in range(4))
+    start = Barrier(2)
+    belief = np.array([0.0, 2.5, 0.0, 7.5])[1::2]
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        worker = executor.submit(
+            _worker_round, 0, belief, requests, responses, results, ready, start, 5.0, 5.0
+        )
+        assert ready.get(timeout=5) == 0 and requests.empty()
+        if admit:
+            start.wait(timeout=5)
+            worker_id, wire = requests.get(timeout=5)
+            assert worker_id == 0 and wire == serialize_belief(belief)
+            assert deserialize_belief(wire).tobytes() == belief.tobytes()
+            requests.put((worker_id, wire))
+            server = FederationServer(n_workers=1, robustness=0.0)
+            expected = server.run_round_result(requests, {0: responses}, timeout=5)
+            number, received = results.get(timeout=5)
+            assert number == 0 and received.tobytes() == expected.consensus.tobytes()
+        else:
+            start.abort()
+        worker.result(timeout=5)
+        assert all(channel.empty() for channel in (requests, responses, results, ready))
+
+
+def test_multiprocess_rejects_incomplete_inputs_and_inconsistent_results() -> None:
+    """A missing input or a partial result cannot represent a completed round."""
+    from dataclasses import replace
+
+    from fedference import AggregationConfig, aggregate_result
+    from fedference.federation import MultiprocessRoundResult, run_multiprocess_round_result
+
+    beliefs = [np.array([0.25, 0.75])]
+    config = AggregationConfig(method="robust", robustness=0.0)
+    with pytest.raises(TypeError, match="local_posteriors is required"):
+        run_multiprocess_round_result()
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        run_multiprocess_round_result(beliefs, robustness=0.0, config=config)
+    direct = aggregate_result(beliefs, config=config)
+    complete = MultiprocessRoundResult(direct, (direct.consensus,), config, 1, True)
+    with pytest.raises(ValueError, match="one result per worker"):
+        replace(complete, n_workers=2)
+    with pytest.raises(ValueError, match="finite vectors"):
+        replace(complete, worker_consensuses=(np.array([np.nan]),))
+    with pytest.raises(ValueError, match="boolean"):
+        replace(complete, bit_identical=1)
+    with pytest.raises(ValueError, match="AggregationConfig"):
+        replace(complete, config={})
+
+
+@pytest.mark.parametrize("bad", [False, -1, 2, "1", 1.0, 0, np.int64(0)])
+def test_readiness_rejects_foreign_and_repeated_ids(bad: object) -> None:
+    from time import monotonic
+
+    from fedference.federation.process import _wait_for_readiness
+
+    ready: queue.Queue[object] = queue.Queue()
+    ready.put(0)
+    ready.put(bad)
+    with pytest.raises(RuntimeError, match="announced (an invalid|duplicate) id"):
+        _wait_for_readiness(ready, 2, monotonic() + 1.0)
+
+
+def test_readiness_requires_the_full_set_before_the_deadline() -> None:
+    from time import monotonic
+
+    from fedference.federation.process import _wait_for_readiness
+
+    ready: queue.Queue[int] = queue.Queue()
+    ready.put(1)
+    with pytest.raises(queue.Empty):
+        _wait_for_readiness(ready, 2, monotonic() + 0.05)
+    ready.put(1)
+    ready.put(0)
+    with pytest.raises(TimeoutError, match="worker startup"):
+        _wait_for_readiness(ready, 2, monotonic())
+    _wait_for_readiness(ready, 2, monotonic() + 1.0)
+    assert ready.empty()
+
+
+def _wait_with_ignored_term(ready: Any) -> None:
+    import signal
+    import time
+
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    ready.set()
+    time.sleep(30)
+
+
+def test_failure_reaps_a_worker_that_ignores_termination() -> None:
+    """Reap the owned child even when no graceful shutdown time remains."""
+    from multiprocessing import get_context
+
+    from fedference.federation.process import _stop_processes
+
+    context = get_context("spawn")
+    ready = context.Event()
+    child = context.Process(target=_wait_with_ignored_term, args=(ready,))
+    child.start()
+    try:
+        assert ready.wait(timeout=20)
+        _stop_processes([child], timeout=0.0)
+        assert not child.is_alive() and child.exitcode not in (None, 0)
+    finally:
+        if child.is_alive():
+            child.kill()
+        child.join(timeout=5)
+
+
+@pytest.mark.parametrize("case", ["complete", "partial", "large", "transport", "unread"])
+def test_delayed_sibling_respects_both_budgets(tmp_path: Path, case: str) -> None:
+    """Delay only a real second spawn and inspect the public helper at return."""
+    script = tmp_path / "delayed_sibling.py"
+    script.write_text(
+        """
+import multiprocessing as mp
+from pathlib import Path
+import sys
+import threading
+import time
+
+sys.path.insert(0, sys.argv[1])
+case = sys.argv[2]
+if __name__ == "__mp_main__" and mp.current_process().name.endswith("-2"):
+    time.sleep(6.0 if case == "large" else 2.0)
+    Path("sibling-imported").touch()
+
+if __name__ == "__main__":
+    import numpy as np
+    from fedference.aggregation import log_linear_pool
+    from fedference.federation.process import run_multiprocess_round_result
+
+    beliefs = [np.array([0.25, 0.75]), np.array([0.8, 0.2])]
+    if case == "large":
+        # More than a bootstrap pipe's capacity, with no need for numerical work.
+        beliefs = [np.full(131072, 1 / 131072) for _ in range(2)]
+    if case == "unread":
+        # Stall the actual server until workers have stopped waiting for replies.
+        # An undeliverable response can exceed the pipe's capacity.
+        beliefs = [np.full(32768, 1 / 32768) for _ in range(2)]
+        def delay_server(frame, event, arg):
+            if event == "call" and frame.f_code.co_name == "run_round_result":
+                sys.setprofile(None)
+                time.sleep(2.0)
+        sys.setprofile(delay_server)
+    before = set(threading.enumerate())
+    partial = case in ("partial", "large")
+    try:
+        result = run_multiprocess_round_result(
+            beliefs, robustness=0.0, timeout=1e-9 if case == "transport" else 0.75,
+            startup_timeout=0.5 if partial else 20.0,
+        )
+    except TimeoutError as exc:
+        assert case != "complete"
+        assert ("worker startup" if partial else "round timed out") in str(exc)
+        if case == "large":
+            assert not Path("sibling-imported").exists(), "launch blocked waiting for the sibling import"
+    else:
+        assert case == "complete" and Path("sibling-imported").exists()
+        expected = log_linear_pool(beliefs).tobytes()
+        assert result.bit_identical and len(result.worker_consensuses) == 2
+        assert all(item.tobytes() == expected for item in [result.consensus, *result.worker_consensuses])
+    assert not mp.active_children(), "surviving workers at return"
+    for thread in set(threading.enumerate()) - before:
+        if thread.name == "QueueFeederThread":
+            thread.join(timeout=2.0)
+            assert not thread.is_alive(), "unread response left a blocked queue feeder"
+""",
+        encoding="utf-8",
+    )
+    done = subprocess.run(
+        [sys.executable, "-IB", str(script), str(Path(__file__).resolve().parents[2] / "src"), case],
+        capture_output=True,
+        text=True,
+        timeout=45,
+        cwd=tmp_path,
+    )
+    assert done.returncode == 0, (done.stdout, done.stderr)
