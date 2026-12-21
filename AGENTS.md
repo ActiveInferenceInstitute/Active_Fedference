@@ -19,6 +19,9 @@ Work on a `codex/*` branch. Commit, push, and Zenodo publication are separate
 release actions and require explicit authorization; do not force-push or reset
 a dirty worktree.
 
+Consult the [public integration evidence table](.github/AUTOMATION.md#public-integration-evidence)
+before a development push or merge. Record local and hosted outcomes separately.
+
 ## What this project is
 
 Robust federated active inference. **Central project-local identity (tested):**

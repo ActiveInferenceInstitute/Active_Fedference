@@ -20,6 +20,50 @@ The workflow is a thin caller: each step invokes one documented arm from
 [`../scripts/gate.py`](../scripts/gate.py). A command change belongs in that
 arm, not as a second copy in the workflow.
 
+## Public integration evidence
+
+[ISC-242](../ISA.md) and the [testing guide](../docs/development/testing_philosophy.md#coverage-gate)
+require hosted success for the reviewed revision. [PR #57](https://github.com/ActiveInferenceInstitute/Active_Fedference/pull/57)
+identified local checks as evidence during the reported outage. The
+[release ladder](../docs/todo/release-and-verification-ladder.md#candidate-gate-before-each-public-branch-push)
+also describes local reproduction for a specific publication lineage.
+**The scope of an outage exception remains undecided in
+[#93](https://github.com/ActiveInferenceInstitute/Active_Fedference/issues/93).**
+Keep every applicable check while that decision is open.
+
+| Situation | What to verify and retain | Disposition |
+| --- | --- | --- |
+| Before a public push | Refresh the public base. Audit every newly reachable commit, tree, path and blob, including deleted files, under the [standalone rules](../STANDALONE.md#repository-boundary). | Resolve confidentiality, size and ownership findings before pushing. |
+| Ordinary development | Identify the PR head, live base, proposed merge commit and tree, and workflow revision. Record local lint, types, metadata, docs and native tests on the reviewed head. Verify the corresponding integration tree against that base. | Check the live hosted run, applicable review requirements and any explicit draft holds. A local pass alone cannot resolve the open outage decision. |
+| Dependency or workflow change | Verify the actual lock and action pins. Run the full gate and repeat both distribution builds with a fixed source epoch. Compare wheel and source bytes separately and test each installed package outside the checkout. | A successful resolver or isolated build covers only that step. Requalify all affected inputs. |
+| Full gate | Retain the complete collection, four native shards, [pinned GNN](GNN.md) shard, result identities, JUnit, coverage files, Python 3.13 compatibility and final job results. Require every planned ID exactly once, zero skips or failures, and at least 90% combined line and branch coverage. | Check the remaining clean-checkout, invariant, package, reader, freshness and local bundle steps in the workflow. The prerequisite guard alone cannot certify them. |
+| Publication inputs changed | Follow the [producer sequence](../docs/manuscript/guides/rendering_pipeline.md) from the earliest invalidated stage. A changed lock invalidates analysis. Test and workflow edits invalidate validation. | Preserve the old snapshot. Require fresh analysis, real validation, final hydration, render and verification before claiming current publication evidence. |
+| Hosted success | Match the event, run and attempt to the reviewed head and actual tested tree, workflow and base. Check all required jobs and the final gate. | Counts only for the recorded revision and scope. |
+| Failed, pending, skipped, cancelled or superseded | Retain each actual outcome and diagnostics. A superseded run may skip the final job. | No successful result transfers to a replacement head. Resolve live failures and recheck the current candidate. |
+| Stale evidence | A source, base or workflow revision changed. Recompute the proposed merge and compare its inputs with the recorded run. | Repeat applicable checks for the new revision. Never relabel an old green run. |
+| Hosted run never started | Record the observation time, head and base, workflow state, run listing and missing checks. A disabled workflow alone does not establish an organization billing outage. | Record **unavailable**. Keep local evidence separate and hold any integration that depends on an exception. |
+| After integration | Read back the actual public main commit, its tree and resulting checks. Retain the head and merge records separately. | Recheck final main. Tag, release, reviewer verdict and publication authority remain separate under ISC-242. |
+
+Keep the command, environment, source identities, attempt URLs, logs and
+artifact digests together in the review record. Preserve failed attempts as
+well as the successful rerun. Store private diagnostics outside public Git.
+Copy the evidence needed for review before hosted artifacts expire.
+
+An outage decision still needs a named maintainer, evidence of the cause
+and scope, the exact revisions and PR classes covered, the required local
+checks and reviews, and an expiry or restoration condition. Record who
+verified the outage and when ordinary hosted operation resumed. A newly
+available run must be assessed on its own result.
+
+**Worked example, 2026-12-21 UTC.** [PR #91](https://github.com/ActiveInferenceInstitute/Active_Fedference/pull/91)
+at `ba03c746592360e866b25f0a7166be1ebb1314d3` targeted main
+`34dda0fdd4cdf0159d4ab6436becfeb012b90de8`. Its local smoke checks addressed
+the test launcher. The PR was a draft, the CI workflow was manually disabled
+and there were no hosted checks on that head. The base already included the
+lock update tracked by [#85](https://github.com/ActiveInferenceInstitute/Active_Fedference/issues/85).
+The local fixture results could establish neither a hosted pass nor fresh
+analysis. The draft remained on hold. This example applies only to that pair.
+
 ## Workflow jobs
 
 The `ci` workflow runs on pushes to `main`, on every pull request, and on manual
