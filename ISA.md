@@ -1410,3 +1410,11 @@ them.
   by real-process controls. Report-stage recovery is not per-seed recovery,
   scientific acceptance, native-custody qualification or publication authority.
   Full software gates and independent review remain required for closure.
+
+Validation evidence probes for ISC-242 and ISC-292 use
+`tests/test_execution_isolation.py` to compare the shard plan under a caller
+filter with an unfiltered collection. `tests/test_validate_test_coverage.py`
+rejects a coverage report without branch measurement. The writer and reader
+controls in `tests/test_validation_receipt.py` reject empty or skipped runs
+and impossible percentages. These controls leave publication qualification
+and independent review open.

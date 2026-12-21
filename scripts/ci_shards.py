@@ -189,6 +189,9 @@ def main() -> int:
                "Path(sys.argv[2]) if sys.argv[2] else None))",
                str(default_root), str(args.project_root) if args.project_root else ""]
     os.chdir(subprocess.check_output(command, text=True).strip())
+    # The same inherited -k/-m filter at plan and run time could make a
+    # partial inventory appear complete. Only this command selects shards.
+    os.environ.pop("PYTEST_ADDOPTS", None)
     pytest_root = ["-c", str(Path.cwd() / "pyproject.toml"), f"--rootdir={Path.cwd()}"]
     # Supplied plans must fail on their own contract before requiring Git metadata.
     # Valid plans still require the exact checkout HEAD and source digest below.

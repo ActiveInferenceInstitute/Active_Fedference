@@ -50,6 +50,12 @@ plan refusals. Full collection remains authoritative: shard groups must preserve
 the complete collected multiset, with each test executed exactly once. Timing
 weights affect placement only; changing profiles or weights requires comparable
 measurements and must retain the numerical tests and the full coverage floor.
+The gate arms, shard planner and runner, and full validation receipt producer
+ignore inherited `PYTEST_ADDOPTS`. A local `-k` or `-m` selection could otherwise
+remove the same cases from collection and execution. Use direct pytest
+commands for focused runs. The receipt producer requires branch measurement,
+at least one executed case and no skipped or failed cases. Check the planned
+identities against the five shard receipts for exact-once execution.
 
 ## Coverage gate
 
