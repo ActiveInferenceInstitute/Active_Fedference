@@ -8,7 +8,7 @@ its partial reports are preserved. They are not silently adopted as checkpoints.
 ## Prepare, execute, import
 
 Use the existing pinned project environment, with both Python prefixes and all
-TMP/cache paths on GitVault. Set `AF_REPO` to the integration checkout and
+TMP/cache paths outside the checkout. Set `AF_REPO` to the integration checkout and
 `WORKSPACE` to a **new** directory outside it, under the mounted vault's Local
 storage. Preparation refuses an existing directory or a workspace inside the
 project. Run preparation under the supported repository lease:
