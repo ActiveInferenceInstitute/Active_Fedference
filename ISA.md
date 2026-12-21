@@ -1416,5 +1416,6 @@ Validation evidence probes for ISC-242 and ISC-292 use
 filter with an unfiltered collection. `tests/test_validate_test_coverage.py`
 rejects a coverage report without branch measurement. The writer and reader
 controls in `tests/test_validation_receipt.py` reject empty or skipped runs
-and impossible percentages. These controls leave publication qualification
-and independent review open.
+and impossible percentages. `tests/test_ci_shards.py` reconciles real JUnit
+identities and outcomes with shard receipts and rejects extra coverage inputs.
+These controls leave publication qualification and independent review open.
