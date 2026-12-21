@@ -15,6 +15,7 @@ import math
 import os
 import subprocess
 import sys
+import xml.etree.ElementTree as element_tree
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -147,21 +148,66 @@ def record_shard_result(
 ) -> None:
     """Bind actual pytest lifecycle events to the produced coverage bytes."""
     coverage_file = directory / f".coverage.shard-{index}"
+    junit = directory / "junit.xml"
     result = {"index": index, "plan_digest": digest(plan), "exit_code": int(status),
               "finished": inventory.finished, "skipped": inventory.skipped,
+              "junit_sha256": hashlib.sha256(junit.read_bytes()).hexdigest() if junit.is_file() else None,
               "coverage_sha256": hashlib.sha256(coverage_file.read_bytes()).hexdigest()
               if coverage_file.is_file() else None}
     (directory / "receipt.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
+def _junit_identity(node: str) -> tuple[str, str]:
+    """Match pytest's default JUnit class and name without rewriting parameter IDs."""
+    address, bracket, parameters = node.partition("[")
+    module, *classes, name = address.split("::")
+    return ".".join([module.removesuffix(".py").replace("/", "."), *classes]), name + bracket + parameters
+
+
+def _verify_junit(path: Path, result: dict[str, Any], nodes: list[str]) -> None:
+    """Reconcile pytest's written cases with the planned shard and its lifecycle receipt."""
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("Missing or linked shard JUnit report")
+    payload = path.read_bytes()
+    if hashlib.sha256(payload).hexdigest() != result.get("junit_sha256"):
+        raise ValueError("Shard JUnit report digest differs from the receipt")
+    try:
+        root = element_tree.fromstring(payload)
+    except element_tree.ParseError as exc:
+        raise ValueError("Malformed shard JUnit report") from exc
+    # pytest emits one suite, even for a shard spanning multiple test modules.
+    if root.tag != "testsuites" or len(root) != 1 or root[0].tag != "testsuite":
+        raise ValueError("Unexpected shard JUnit report structure")
+    suite = root[0]
+    if suite.get("tests") != str(len(nodes)) or any(
+        suite.get(key) != "0" for key in ("skipped", "errors", "failures")
+    ):
+        raise ValueError("Incomplete or unsuccessful shard JUnit totals")
+    actual = Counter((case.get("classname"), case.get("name")) for case in suite.findall("testcase"))
+    if actual != Counter(map(_junit_identity, nodes)) or any(
+        entry.tag in {"skipped", "error", "failure"} for entry in suite.iter()
+    ):
+        raise ValueError("Missing, repeated, foreign or unsuccessful shard JUnit cases")
+
+
 def verify_shard_artifacts(plan: dict[str, Any], directory: Path) -> None:
     """Verify retained coverage and complete execution through the CLI's boundary."""
     results = []
-    for path in directory.glob("shard-*/receipt.json"):
+    # Inspect exactly the paths that gate.py expands for coverage combine.
+    shards = [directory / f"shard-{index}" for index in range(len(plan["groups"]))]
+    if set(directory.glob("shard-*")) != set(shards):
+        raise ValueError("Missing or foreign shard directories")
+    for index, shard in enumerate(shards):
+        path = shard / "receipt.json"
+        if shard.is_symlink() or path.is_symlink() or not path.is_file():
+            raise ValueError("Missing or linked shard receipt")
         result = json.loads(path.read_text())
+        if not isinstance(result, dict) or type(result.get("index")) is not int or result["index"] != index:
+            raise ValueError("Shard directory differs from receipt index")
+        _verify_junit(shard / "junit.xml", result, plan["groups"][index])
         files = list(path.parent.glob(".coverage*"))
         expected = path.parent / f".coverage.shard-{result['index']}"
-        if (files != [expected]
+        if (files != [expected] or expected.is_symlink() or not expected.is_file()
                 or hashlib.sha256(expected.read_bytes()).hexdigest() != result["coverage_sha256"]):
             raise ValueError("Missing, foreign or corrupted shard coverage data")
         results.append(result)
