@@ -36,11 +36,11 @@ planning, execution, and complete-run verification.
 ```bash
 actionlint .github/workflows/ci.yml
 uv run --locked python scripts/gate.py lint --dry-run
-uv run --locked python scripts/ci_gate.py --results '{}'
+uv run --locked pytest tests/test_ci_gate.py -q
 ```
 
 `actionlint` requires the external binary. `scripts/gate.py lint --dry-run`
 prints the lint arm's command without running it, so a malformed arm fails as a
-syntax/import error before the workflow uses it. The `ci_gate.py` call with
-empty results is a syntax/import smoke; the workflow passes the real `needs`
-JSON.
+syntax/import error before the workflow uses it. The guard tests exercise the
+actual command with complete and incomplete results. An empty `needs` context
+must fail. The workflow passes the real `needs` JSON.
