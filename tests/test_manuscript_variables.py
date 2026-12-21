@@ -14,6 +14,9 @@ import inspect
 import json
 import re
 import shutil
+import subprocess
+import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -908,7 +911,8 @@ def test_hydration_stages_configured_png_byte_for_byte(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "problem", ["missing", "bad_png", "symlink", "linked_dir", "escape", "absolute", "blank_alt"],
+    "problem",
+    ["missing", "bad_png", "bad_pixels", "symlink", "linked_dir", "escape", "absolute", "blank_alt"],
 )
 def test_invalid_cover_preserves_hydrated_tree(tmp_path: Path, problem: str) -> None:
     source = tmp_path / "docs" / "manuscript"
@@ -919,6 +923,14 @@ def test_invalid_cover_preserves_hydrated_tree(tmp_path: Path, problem: str) -> 
     image = "cover.png"
     if problem == "bad_png":
         (source / image).write_bytes(valid[:24])
+    elif problem == "bad_pixels":
+        # A structurally intact PNG can still have an undecodable pixel stream.
+        damaged = bytearray(valid)
+        start = damaged.index(b"IDAT")
+        end = start + 4 + int.from_bytes(damaged[start - 4:start], "big")
+        damaged[start + 4] = 0
+        damaged[end:end + 4] = zlib.crc32(damaged[start:end]).to_bytes(4, "big")
+        (source / image).write_bytes(damaged)
     elif problem == "symlink":
         (source / image).symlink_to(external)
     elif problem == "linked_dir":
@@ -942,6 +954,46 @@ def test_invalid_cover_preserves_hydrated_tree(tmp_path: Path, problem: str) -> 
     assert {p.name: p.read_bytes() for p in previous.iterdir()} == {"previous.md": b"prior"}
     assert external.read_bytes() == valid
     assert not list(previous.parent.glob(".manuscript-*"))
+
+
+def test_rejected_cover_keeps_previous_manuscript_variables(tmp_path: Path) -> None:
+    _make_project(tmp_path)
+    config = tmp_path / "docs/manuscript/config.yaml"
+    settings = yaml.safe_load(config.read_text(encoding="utf-8"))
+    settings["paper"]["cover"] = {"image": "missing.png", "alt": "Consensus example"}
+    config.write_text(yaml.safe_dump(settings), encoding="utf-8")
+    variables = tmp_path / "output/data/manuscript_variables.json"
+    variables.parent.mkdir(parents=True)
+    variables.write_bytes(b'{"retained": "yes"}')
+    completed = subprocess.run(
+        [sys.executable, str(_PROJECT_ROOT / "scripts/z_generate_manuscript_variables.py"),
+         "--allow-draft", "--project-root", str(tmp_path)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert completed.returncode != 0 and "paper.cover.image" in completed.stderr
+    assert variables.read_bytes() == b'{"retained": "yes"}'
+    assert not (tmp_path / "output/manuscript").exists()
+
+
+@pytest.mark.parametrize("previous", [True, False])
+def test_failed_variables_write_rolls_back_the_manuscript(tmp_path: Path, previous: bool) -> None:
+    source = tmp_path / "docs/manuscript"
+    source.mkdir(parents=True)
+    (source / "01.md").write_text("updated", encoding="utf-8")
+    out = tmp_path / "output/manuscript"
+    if previous:
+        out.mkdir(parents=True)
+        (out / "01.md").write_text("retained", encoding="utf-8")
+    # A directory in place of the output file causes a real replace failure.
+    blocked = tmp_path / "output/data/manuscript_variables.json"
+    blocked.mkdir(parents=True)
+    with pytest.raises(OSError):
+        render_manuscript_tree(tmp_path, {}, persist_variables=True)
+    assert out.exists() == previous
+    if previous:
+        assert (out / "01.md").read_text(encoding="utf-8") == "retained"
+    assert not list(out.parent.glob(".manuscript-*"))
+    assert list(blocked.parent.iterdir()) == [blocked]
 
 
 def test_render_config_tokens_preserve_nested_yaml_values(tmp_path: Path) -> None:
