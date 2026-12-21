@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.allow_draft and args.provisional_validation:
         parser.error("--provisional-validation cannot be combined with --allow-draft")
 
-    from manuscript_variables import generate_variables, render_manuscript_tree, save_variables
+    from manuscript_variables import generate_variables, render_manuscript_tree
     from project_paths import resolve_script_project_root
     from publication.pipeline_freshness import (
         record_pipeline_stage,
@@ -85,8 +85,7 @@ def main(argv: list[str] | None = None) -> int:
         require_validation_receipt=(not args.allow_draft and not args.provisional_validation),
     )
     out_path = root / "output" / "data" / "manuscript_variables.json"
-    save_variables(variables, out_path)
-    manuscript_dir = render_manuscript_tree(root, variables)
+    manuscript_dir = render_manuscript_tree(root, variables, persist_variables=True)
     # Do not let draft, provisional, or minimal subprocess hydrations mint a
     # publication receipt. The provisional pass exists only to prepare inputs
     # for the full suite; it cannot make a pre-test render look release-ready.
