@@ -198,7 +198,7 @@ runpy.run_path(script, run_name="__main__")
 
 def test_confirmed_teardown_does_not_add_an_rss_sample() -> None:
     """An actual absent PID after a valid sample can explain a missing final RSS."""
-    from analysis.stage_process import _observe_worker, require_worker_observations
+    from analysis.stage_process import _observe_worker, _require_worker_observations
 
     with subprocess.Popen(
         [sys.executable, "-ISc", "import sys; print('ready', flush=True); sys.stdin.read()"],
@@ -218,7 +218,7 @@ def test_confirmed_teardown_does_not_add_an_rss_sample() -> None:
         child.stdin.close()
         assert child.wait(timeout=10) == 0
         _observe_worker(child, info, "rss")
-        require_worker_observations(info)
+        _require_worker_observations(info)
         assert info["exit_observed_during"] == "rss"
         assert info["rss_samples"] == 1
         assert info["peak_sampled_rss_kb"] == info["last_sampled_rss_kb"] == sample
@@ -258,14 +258,14 @@ def test_clean_exit_during_missing_rss_query_cannot_authorize_completion(tmp_pat
 import os, subprocess, sys, time
 sys.path.insert(0, sys.argv[1])
 from analysis.stage_io import StageError
-from analysis.stage_process import _observe_worker, require_worker_observations
+from analysis.stage_process import _observe_worker, _require_worker_observations
 with subprocess.Popen([sys.executable, "-ISc", "import sys; print(1, flush=True); sys.stdin.read()"],
                       stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
     assert child.stdout.readline() == b"1\n"
     info = {"max_rss_mb": 1024, "pid": child.pid, "deadline_monotonic": time.monotonic() + 10}
     _observe_worker(child, info, "lstart")
     _observe_worker(child, info, "rss")
-    require_worker_observations(info)
+    _require_worker_observations(info)
     def finish(event, args):
         if event == "subprocess.Popen" and args[0] == "ps":
             child.stdin.close()
@@ -280,7 +280,7 @@ with subprocess.Popen([sys.executable, "-ISc", "import sys; print(1, flush=True)
     else:
         raise AssertionError("lost observation went unreported")
     try:
-        require_worker_observations(info)
+        _require_worker_observations(info)
     except StageError:
         pass
     else:

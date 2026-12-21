@@ -12,7 +12,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from analysis.stage_checkpoint import load_checkpoint, require_attempt_observations
+from analysis.stage_checkpoint import _require_attempt_observations, load_checkpoint
 from analysis.stage_io import StageError, atomic_bytes, confined, digest, encode, read_json
 from analysis.stage_process import (
     RSS_SAMPLE_INTERVAL_SECONDS,
@@ -120,7 +120,7 @@ def run_stage(
                 if process.returncode == 124 and reason == "failed":
                     reason = "timed_out"
             if process.returncode == 0 and reason == "failed":
-                require_attempt_observations(attempt, info)
+                _require_attempt_observations(attempt, info)
                 # Recheck drift, schema and exact hash before exposing completion.
                 admit_workspace(workspace)
                 marker = read_json(attempt / "complete.json")
