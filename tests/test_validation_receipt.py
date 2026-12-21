@@ -549,6 +549,21 @@ def test_receipt_findings_fail_closed_on_structural_corruption(
             "validation receipt records failed tests",
         ),
         (
+            "empty run",
+            lambda payload: payload["test_summary"].update(collected=0, passed=0),
+            "validation receipt records no tests",
+        ),
+        (
+            "skipped case",
+            lambda payload: payload["test_summary"].update(passed=2, skipped=1),
+            "validation receipt records skipped tests",
+        ),
+        (
+            "impossible percentage",
+            lambda payload: payload["coverage"].update(percent=100.01),
+            "validation receipt coverage exceeds 100 percent",
+        ),
+        (
             "summary has an invalid count",
             lambda payload: payload.__setitem__(
                 "test_summary",
@@ -697,6 +712,15 @@ def test_writer_rejects_a_nonmapping_pre_run_snapshot(tmp_path: Path) -> None:
         ({"coverage_percent": "not-a-number"}, "coverage values must be numeric"),
         ({"coverage_threshold": float("nan")}, "coverage values must be finite"),
         ({"coverage_percent": 89.0}, "below its coverage threshold"),
+        ({"coverage_percent": 100.01}, "coverage exceeds 100 percent"),
+        (
+            {"test_summary": {"collected": 0, "passed": 0, "failed": 0, "skipped": 0}},
+            "records no tests",
+        ),
+        (
+            {"test_summary": {"collected": 3, "passed": 2, "failed": 0, "skipped": 1}},
+            "records skipped tests",
+        ),
         ({"environment": {"python_version": "3.13"}}, "environment is missing fields"),
     ),
 )
@@ -717,6 +741,7 @@ def test_writer_rejects_invalid_live_gate_inputs(
 
     with pytest.raises(ValidationReceiptError, match=expected):
         write_validation_receipt(tmp_path, **defaults)
+    assert not (tmp_path / "output/data/test_coverage_receipt.json").exists()
 
 
 def test_input_hash_contract_rejects_a_missing_required_source(tmp_path: Path) -> None:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,18 @@ _SPEC = importlib.util.spec_from_file_location("validate_test_coverage", _SCRIPT
 assert _SPEC is not None and _SPEC.loader is not None
 _SCRIPT = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_SCRIPT)
+
+
+@pytest.mark.parametrize("branch_coverage", [None, False, 1, "true", True])
+def test_receipt_requires_branch_measurement(tmp_path: Path, branch_coverage: object) -> None:
+    report = tmp_path / "coverage.json"
+    meta = {} if branch_coverage is None else {"branch_coverage": branch_coverage}
+    report.write_text(json.dumps({"meta": meta, "totals": {"percent_covered": 95.25}}))
+    if branch_coverage is True:
+        assert _SCRIPT._coverage_percent(report) == 95.25
+    else:
+        with pytest.raises(RuntimeError, match="branch coverage"):
+            _SCRIPT._coverage_percent(report)
 
 
 def _write_junit(path: Path, contents: str) -> None:
