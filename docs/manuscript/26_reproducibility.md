@@ -1,21 +1,16 @@
 # Reproducibility: execution record and application integrity {#sec:reproducibility}
 
-This section is a machine-verifiable reproducibility certificate. Every value
-below is computed by the analysis pipeline and injected at render time,
-establishing a chain of custody from configuration through code to publication.
-
-The discipline is the one that gates this project's CI: every prose number is a
-generated token, every token is emitted by one generator function, and any drift
-between narrative and computed result fails the build before a green PDF exists
-[@peng2011reproducible].
+This section records the inputs needed to reproduce the analysis and the
+validation status of this manuscript. Values enter the manuscript through
+generated fields. The final publication checks compare source, analysis and
+validation records before accepting the rendered artifacts
+[@peng2011reproducible]. Draft and provisional copies can precede these checks.
 
 ## Determinism contract for seeded scientific results {#sec:repro-determinism}
 
-Reproducing every reported number requires only two recorded inputs: the global
-seed pinned here and the software environment fingerprinted in the next
-subsection. The determinism contract fixes the first — it states exactly what is
-held constant, what is asserted to machine tolerance, and what is deliberately
-not claimed byte-identical.
+Reproducing a seeded study requires the corresponding source, data,
+configuration, seed and software environment. The determinism contract
+specifies which numerical results are compared and at what tolerance.
 
 **Seed.** The global seed is {{EXPERIMENT_SEED}}, threaded through every
 `np.random.default_rng(seed)`; the global `np.random` state is never used.
@@ -52,19 +47,19 @@ scientific validity, decision correctness, or acceptance.
 
 ![The labeled application path separates fail-closed request and destination checks from retained non-nominal results. Source relation: source-owned labeled-aggregation, solver-health, artifact, and receipt contracts; status: deterministic implementation map, not an experiment. Panel A follows labeled JSON or Python input through strict schema and one-dimensional shape validation, canonical semantic hashing, a destination-and-required-provenance safety gate, and one delegation to the shared aggregation result. Its two dashed rejection branches distinguish an invalid request from an unsafe destination or unavailable required provenance; both exit 2 before directory creation. Panel B classifies convergence and fallback state, then gives the exact two-by-two `solver_status` key: `nominal`, `converged_with_fallback`, `not_converged`, and `not_converged_with_fallback`. Panel C carries the canonical request and rich result into `request.json` and `result.json`, binds both into `receipt.json`, and enters verification. Solid arrows encode data dependency; the dotted sequence records atomic write order; dashed paths mark rejection or a retained warning. The x-axis is left-to-right execution within rows; rows order panels and verification levels. The estimand is validation, artifact, and solver state; the unit is one categorical software state per invocation. No sampling uncertainty or independent replication unit applies. Exit 1 retains non-nominal artifacts, and a mismatch reports its exact finding. Receipt integrity, source equivalence, and nominal health do not establish calibration, domain suitability, scientific validity, downstream decision correctness, or acceptance.](../../output/figures/application_integrity_flow.png){#fig:application-integrity-flow data-slide-manifest="../output/figures/application_integrity_flow.slides.json" width=95%}
 
-## Environment fingerprint for the reported run {#sec:repro-environment}
+## Environment and configuration fingerprint {#sec:repro-environment}
 
-The second reproduction input is the exact toolchain. Every field below is
-captured by the successful full test-and-coverage receipt before final
-variable generation rather than transcribed by hand. The receipt is bound to
-the source, tests, manuscript, source-owned documentation, release metadata,
-ISC tree, dependency lock, and fresh analysis receipt.
+The source of the toolchain fields in [@tbl:repro_env] depends on the
+validation status reported in [@sec:repro-tests]. In a draft or provisional
+manuscript, Python, NumPy, SciPy and platform describe the hydration environment.
+Only final hydration obtains them from the successful full test-and-coverage
+receipt. That receipt binds the source, tests, manuscript, source-owned
+documentation, release metadata, ISC tree, dependency lock and fresh analysis
+receipt. It rejects changes to those inputs during the suite.
 
-It rejects any
-pre/post-suite drift in that boundary, so a reader matching this environment
-and the seed above can reproduce the seeded results; the config hash lets them
-confirm they are running the configuration from which this manuscript was
-rendered.
+The PyTorch field comes from the optional MLP report when available. The
+configuration hash identifies the configuration used for hydration. Readers
+can compare it alongside the seed and software versions when reproducing a run.
 
 | Field | Value |
 |---|---|
@@ -77,8 +72,6 @@ rendered.
 | Reproducible build epoch (UTC) | {{GENERATION_TIMESTAMP}} |
 
 : Software and configuration fingerprint for the hydrated manuscript. The build epoch is derived from `SOURCE_DATE_EPOCH`; an unreleased build records an explicit omitted sentinel rather than wall-clock time. {#tbl:repro_env}
-
-The exact environment used for the reported run is recorded in [@tbl:repro_env].
 
 ## Reader-surface accessibility boundary {#sec:repro-accessibility}
 
@@ -114,7 +107,8 @@ insufficient.
 
 ## Test and coverage evidence for the claim surface {#sec:repro-tests}
 
-**Acceptance criteria.** {{ISC_TOTAL}} total, {{ISC_PASSED}} passing.
+**Acceptance checklist.** The source checklist marks {{ISC_PASSED}} of
+{{ISC_TOTAL}} criteria complete.
 
 **Project test suite.** {{TEST_EVIDENCE_SENTENCE}} The project no-mocks
 policy remains a separately executable source contract.
@@ -122,14 +116,16 @@ policy remains a separately executable source contract.
 **Coverage.** {{COVERAGE_EVIDENCE_SENTENCE}} The project requires at least
 {{COVERAGE_GATE_PERCENT}}% combined line and branch coverage on `src/`.
 
-To regenerate this evidence from a clean checkout, run the project suite under
-the pinned development environment. Local execution and hosted CI are separate
-results; the hosted checks must pass for the exact reviewed commit before
-public integration. Both use the following coverage gate:
+To run the complete suite from a clean checkout, provision the pinned GNN
+runtime and export `GNN_ROOT`, `GNN_PARSER_DEPENDENCIES`, `GNN_PYTHON` and
+`GNN_BACKEND_LOCK` from its environment file. The full profile runs both
+native and GNN tests. The hosted checks must pass for the exact reviewed
+commit before public integration. Keep local and hosted results separate.
 
 ```bash
 uv run --locked --extra dev pytest tests/ \
-  --cov=src --cov-fail-under=90
+  --validation-profile=full --cov=src \
+  --cov-fail-under={{COVERAGE_GATE_PERCENT}}
 ```
 
 For a release-facing hydration, use the receipt-producing wrapper after any
