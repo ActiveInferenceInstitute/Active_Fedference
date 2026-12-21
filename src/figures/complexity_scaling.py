@@ -24,6 +24,7 @@ from figures._common import (
     semantic_style,
 )
 from figures._presentation_estimates import complexity_presentation
+from figures.robustness_review_grid import _spread_endpoint_labels
 
 __all__ = ["generate_complexity_scaling"]
 
@@ -94,6 +95,7 @@ def _plot_measurements(
     title: str,
 ) -> None:
     """Draw median/error-bar observations and normalized reference slopes."""
+    endpoints: list[tuple[str, tuple[float, float], str]] = []
     for row in rows:
         method = str(row["method"])
         sizes = _numbers(row, "sizes")
@@ -136,17 +138,8 @@ def _plot_measurements(
             linestyle=rule.dash,
             alpha=0.65,
         )
-        ax.annotate(
-            _METHOD_DIRECT_LABELS.get(method, label),
-            xy=(float(sizes[-1]), float(medians[-1])),
-            xytext=(5, 0),
-            textcoords="offset points",
-            fontsize=MIN_QUANTITATIVE_FONT_SIZE,
-            color=style.keyline,
-            ha="left",
-            va="center",
-            clip_on=False,
-        )
+        endpoint = (float(sizes[-1]), float(medians[-1]))
+        endpoints.append((_METHOD_DIRECT_LABELS.get(method, label), endpoint, style.keyline))
         slope_raw = row["observed_log_log_slope"]
         if not isinstance(slope_raw, (int, float, str)):
             raise ValueError(f"observed complexity slope is not numeric for {method}")
@@ -162,6 +155,30 @@ def _plot_measurements(
     # Direct end labels identify every series without obscuring timing ranges.
     x_values = np.concatenate([_numbers(row, "sizes") for row in rows])
     ax.set_xlim(float(x_values.min()) / 1.08, float(x_values.max()) * 1.65)
+
+    # Distribute the lettering in display order after setting the log limits.
+    # Keep each anchor on its measured endpoint, even when the medians coincide.
+    to_axes = ax.transData + ax.transAxes.inverted()
+    fractions = [float(to_axes.transform(xy)[1]) for _, xy, _ in endpoints]
+    positions = _spread_endpoint_labels(fractions, minimum_separation=0.09, lower=0.04, upper=0.96)
+    for (text, xy, color), original, position in zip(endpoints, fractions, positions, strict=True):
+        moved = position != original
+        ax.annotate(
+            text,
+            xy=xy,
+            xytext=(10 if moved else 5, position),
+            textcoords=("offset points", "axes fraction"),
+            arrowprops=(
+                {"arrowstyle": "-", "color": color, "linewidth": 0.8, "relpos": (0, 0.5), "shrinkB": 3}
+                if moved
+                else None
+            ),
+            fontsize=MIN_QUANTITATIVE_FONT_SIZE,
+            color=color,
+            ha="left",
+            va="center",
+            clip_on=False,
+        )
 
 
 def generate_complexity_scaling(
