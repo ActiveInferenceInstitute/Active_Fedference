@@ -205,6 +205,8 @@ def _run(command: Command, project_root: Path, extra_env: Env) -> int:
     command = _expand(command, project_root)
     print(f"$ {shlex.join(command)}", flush=True)
     env = dict(os.environ)
+    # Preserve the declared test scope, including the compatibility lane.
+    env.pop("PYTEST_ADDOPTS", None)
     env["ACTIVE_FEDFERENCE_PROJECT_ROOT"] = str(project_root)
     env.update(extra_env)
     return subprocess.run(command, cwd=project_root, env=env).returncode
