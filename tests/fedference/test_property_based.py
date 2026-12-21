@@ -371,19 +371,45 @@ def test_generalized_posterior_kld_nll_equals_bayes(prior, likelihood_row):
 # ===========================================================================
 
 
-@given(_paired_pmf_strategy())
-@settings(max_examples=200, deadline=None)
-def test_cavity_factor_roundtrip(posterior_factor):
-    """cavity(q, t) re-combined with t restores q up to numerical precision."""
+def _assert_cavity_roundtrip(posterior: np.ndarray, factor: np.ndarray) -> np.ndarray:
+    """Check removal by direct division and reconstruction in log space."""
     from fedference.generalized_bayes import cavity, softmax
 
-    posterior, factor = posterior_factor
+    ratio = posterior / factor
     cav = cavity(posterior, factor)
-    # Restore: softmax(log cav + log factor)
-    log_cav = np.log(np.clip(cav, _EPS, None))
-    log_factor = np.log(np.clip(factor, _EPS, None))
-    restored = softmax(log_cav + log_factor)
+    assert cav.shape == posterior.shape
+    assert np.all(np.isfinite(cav)) and np.all(cav > 0.0)
+    np.testing.assert_allclose(cav.sum(), 1.0, rtol=0.0, atol=1e-12)
+    np.testing.assert_allclose(cav, ratio / ratio.sum(), rtol=1e-12, atol=0.0)
+
+    # Both generated inputs exceed the admission floor. A normalized quotient can
+    # be smaller, so applying that floor again would change the posterior.
+    restored = softmax(np.log(cav) + np.log(factor))
     np.testing.assert_allclose(restored, posterior, atol=1e-7, err_msg="cavity roundtrip failed")
+    return cav
+
+
+@given(_paired_pmf_strategy())
+@settings(max_examples=200, deadline=None)
+def test_cavity_factor_roundtrip(posterior_factor: tuple[np.ndarray, np.ndarray]) -> None:
+    """cavity(q, t) re-combined with t restores q up to numerical precision."""
+    _assert_cavity_roundtrip(*posterior_factor)
+
+
+def test_cavity_roundtrip_preserves_subfloor_mass() -> None:
+    """The smallest cavity mass in this five-state example is positive and essential."""
+    from fedference.generalized_bayes import softmax
+
+    posterior_weights = np.array([1.0, 1.0, 234.0, 1000.0, 0.001])
+    factor_weights = np.array([1.0, 1.0, 0.001, 0.001, 911.0])
+    posterior = posterior_weights / posterior_weights.sum()
+    factor = factor_weights / factor_weights.sum()
+    cav = _assert_cavity_roundtrip(posterior, factor)
+    assert 0.0 < cav[4] < _EPS
+
+    # Negative control. The extra floor alone must break the same reconstruction.
+    clipped = softmax(np.log(np.maximum(cav, _EPS)) + np.log(factor))
+    assert not np.allclose(clipped, posterior, rtol=1e-7, atol=1e-7)
 
 
 # ===========================================================================

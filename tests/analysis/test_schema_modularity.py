@@ -444,8 +444,11 @@ _INVALID_CASES = [
 
 @pytest.mark.parametrize("schema", sorted(_REPORT_HASHES))
 def test_all_report_families_byte_stable(schema: str, tmp_path: Path) -> None:
-    # Given a read-only committed report and pre-move source/canonical hashes.
-    raw = (_REPORTS / f"{schema}.json").read_bytes()
+    # Keep the original serializer witness even when the live machine timings change.
+    source = _REPORTS / f"{schema}.json"
+    if schema == "complexity_scaling":
+        source = Path(__file__).resolve().parents[1] / "fixtures/analysis/complexity_scaling-34dda0fd.json"
+    raw = source.read_bytes()
     payload = json.loads(raw)
     expected_source, expected_canonical = _REPORT_HASHES[schema]
     assert hashlib.sha256(raw).hexdigest() == expected_source
@@ -456,7 +459,7 @@ def test_all_report_families_byte_stable(schema: str, tmp_path: Path) -> None:
 
     # Then serialization matches the characterized bytes, with input untouched.
     assert hashlib.sha256(destination.read_bytes()).hexdigest() == expected_canonical
-    assert (_REPORTS / f"{schema}.json").read_bytes() == raw
+    assert source.read_bytes() == raw
 
 
 @pytest.mark.parametrize(("schema", "field", "mutation", "diagnostic"), _INVALID_CASES)

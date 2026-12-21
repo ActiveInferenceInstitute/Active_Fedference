@@ -1,0 +1,1052 @@
+{
+  "analytic_specs": [
+    {
+      "memory_order": "Theta(N S)",
+      "notes": "The implementation normalizes and materializes all belief rows before one weighted log-matrix product.",
+      "operation": "log_linear_pool",
+      "representative_estimate": {
+        "memory_order": "Theta(N S)",
+        "operation": "log_linear_pool",
+        "parameters": {
+          "N": 256,
+          "S": 64
+        },
+        "time_order": "Theta(N S)",
+        "work_units": 16384,
+        "workspace_units": 16384
+      },
+      "source_modules": [
+        "src/fedference/aggregation.py"
+      ],
+      "time_order": "Theta(N S)",
+      "work_formula": "N S",
+      "workspace_formula": "N S"
+    },
+    {
+      "memory_order": "Theta(N S + I S)",
+      "notes": "Each solver iteration evaluates one divergence per agent and one weighted log-matrix product; history is returned.",
+      "operation": "robust_aggregate",
+      "representative_estimate": {
+        "memory_order": "Theta(N S + I S)",
+        "operation": "robust_aggregate",
+        "parameters": {
+          "I": 6,
+          "N": 256,
+          "S": 64
+        },
+        "time_order": "Theta(I N S)",
+        "work_units": 98304,
+        "workspace_units": 16768
+      },
+      "source_modules": [
+        "src/fedference/aggregation.py",
+        "src/fedference/divergences.py"
+      ],
+      "time_order": "Theta(I N S)",
+      "work_formula": "I N S",
+      "workspace_formula": "N S + I S"
+    },
+    {
+      "memory_order": "Theta(N S + I S + B S)",
+      "notes": "B is the number of starts (three in the default multistart path); each start performs cross-entropies and a log-matrix product.",
+      "operation": "variational_aggregate",
+      "representative_estimate": {
+        "memory_order": "Theta(N S + I S + B S)",
+        "operation": "variational_aggregate",
+        "parameters": {
+          "B": 3,
+          "I": 6,
+          "N": 256,
+          "S": 64
+        },
+        "time_order": "Theta(B I N S)",
+        "work_units": 294912,
+        "workspace_units": 16960
+      },
+      "source_modules": [
+        "src/fedference/aggregation.py"
+      ],
+      "time_order": "Theta(B I N S)",
+      "work_formula": "B I N S",
+      "workspace_formula": "N S + I S + B S"
+    },
+    {
+      "memory_order": "Theta(N S)",
+      "notes": "The objective evaluates per-agent cross-entropies over the dense belief matrix.",
+      "operation": "aggregation_free_energy",
+      "representative_estimate": {
+        "memory_order": "Theta(N S)",
+        "operation": "aggregation_free_energy",
+        "parameters": {
+          "N": 256,
+          "S": 64
+        },
+        "time_order": "Theta(N S)",
+        "work_units": 16384,
+        "workspace_units": 16384
+      },
+      "source_modules": [
+        "src/fedference/aggregation.py"
+      ],
+      "time_order": "Theta(N S)",
+      "work_formula": "N S",
+      "workspace_formula": "N S"
+    },
+    {
+      "memory_order": "Theta(N S)",
+      "notes": "With self-exclusion, one global pool plus N leave-one-out pools are computed; this is the naive project log-pool / qualified Eq. 7 bridge path.",
+      "operation": "share_round_naive",
+      "representative_estimate": {
+        "memory_order": "Theta(N S)",
+        "operation": "share_round_naive",
+        "parameters": {
+          "N": 256,
+          "S": 64,
+          "exclude_self": 1
+        },
+        "time_order": "Theta(N^2 S)",
+        "work_units": 4194304,
+        "workspace_units": 16384
+      },
+      "source_modules": [
+        "src/fedference/belief_sharing.py",
+        "src/fedference/aggregation.py"
+      ],
+      "time_order": "Theta(N^2 S)",
+      "work_formula": "N^2 S",
+      "workspace_formula": "N S"
+    },
+    {
+      "memory_order": "Theta(N S + I S)",
+      "notes": "The same leave-one-out fan-out calls the iterative robust server rule; I is its per-call solver budget.",
+      "operation": "share_round_robust",
+      "representative_estimate": {
+        "memory_order": "Theta(N S + I S)",
+        "operation": "share_round_robust",
+        "parameters": {
+          "I": 32,
+          "N": 256,
+          "S": 64,
+          "exclude_self": 1
+        },
+        "time_order": "Theta(I N^2 S)",
+        "work_units": 134217728,
+        "workspace_units": 18432
+      },
+      "source_modules": [
+        "src/fedference/belief_sharing.py",
+        "src/fedference/aggregation.py"
+      ],
+      "time_order": "Theta(I N^2 S)",
+      "work_formula": "I N^2 S",
+      "workspace_formula": "N S + I S"
+    },
+    {
+      "memory_order": "Theta(S)",
+      "notes": "Independent modality log-likelihood messages are accumulated over the shared state vector.",
+      "operation": "infer_states",
+      "representative_estimate": {
+        "memory_order": "Theta(S)",
+        "operation": "infer_states",
+        "parameters": {
+          "M": 8,
+          "S": 16384
+        },
+        "time_order": "Theta(M S)",
+        "work_units": 131072,
+        "workspace_units": 16384
+      },
+      "source_modules": [
+        "src/fedference/belief_updating.py"
+      ],
+      "time_order": "Theta(M S)",
+      "work_formula": "M S",
+      "workspace_formula": "S"
+    },
+    {
+      "memory_order": "Theta(N S)",
+      "notes": "Compute excludes queue/network wait; it includes worker-id sorting, belief deserialization, one robust server aggregation, and one result serialization. If broadcast bytes are counted per recipient, the outgoing volume is Theta(N S + N^2) because agent weights are included in every result.",
+      "operation": "federation_server_round",
+      "representative_estimate": {
+        "memory_order": "Theta(N S)",
+        "operation": "federation_server_round",
+        "parameters": {
+          "I": 6,
+          "N": 256,
+          "S": 64
+        },
+        "time_order": "Theta(N log N + I N S)",
+        "work_units": 100352,
+        "workspace_units": 16384
+      },
+      "source_modules": [
+        "src/fedference/federation/server.py",
+        "src/fedference/federation/transport.py",
+        "src/fedference/aggregation.py"
+      ],
+      "time_order": "Theta(N log N + I N S)",
+      "work_formula": "N log N + I N S",
+      "workspace_formula": "N S"
+    }
+  ],
+  "benchmark": {
+    "agent_sizes": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "fixed_agent_count": 256,
+    "fixed_state_count": 64,
+    "inference_state_count": 16384,
+    "max_iter": 6,
+    "modality_sizes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "observation_count": 4,
+    "repeats": 5,
+    "seed": 20260728,
+    "sharing_agent_sizes": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "state_sizes": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "variational_starts": 3,
+    "warmups": 1
+  },
+  "claim_boundary": "Analytic orders are derived from the current dense NumPy implementation. Timing slopes are descriptive, machine-specific diagnostics on seeded inputs; they are not FLOP counts, inferential statistics, or cross-machine guarantees.",
+  "machine": {
+    "cpu_count": 14,
+    "machine": "arm64",
+    "numpy": "2.4.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "python_implementation": "CPython",
+    "sys_executable": "python",
+    "system": "Darwin",
+    "timer": "time.perf_counter"
+  },
+  "measurements": [
+    {
+      "axis": "agents",
+      "expected_exponent": 1.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "2c4f81f3efd0f75d16d2b838b4a755a01d967b89450aa31c904640c8ebe85ba0",
+        "44d6a47d34d153d0a04d7ad1a94e716bd6cf567f3dd1f77e3d01a4ab04257a17",
+        "9a29896f20b2923b2b4ee2a2bd12fd6e0083ad8e681ddb8c3cc50e1d835887f1",
+        "f6d47d266c8f1d62a621a06ccd232b0a2b4f4f19b6d8d7fa64cb05ce5ab9a8a2",
+        "75de18cbe6f835d2fa34fac25b13f4e04a82b6433493e2c8041ebc0b37cdb8b3"
+      ],
+      "max_seconds": [
+        0.00010370799282100052,
+        0.00016908299585338682,
+        0.00043941701005678624,
+        0.0006447919877246022,
+        0.001372166007058695
+      ],
+      "median_seconds": [
+        8.891598554328084e-05,
+        0.00016562499513383955,
+        0.0003283340047346428,
+        0.0006347089947666973,
+        0.0012347909942036495
+      ],
+      "method": "log_linear_pool",
+      "min_seconds": [
+        8.508400060236454e-05,
+        0.0001654579973546788,
+        0.0003121659974567592,
+        0.0006203749944688752,
+        0.0012137079902458936
+      ],
+      "note": "N-scaling with fixed state cardinality; I and B are held constant.",
+      "observed_log_log_slope": 0.9529535359680791,
+      "parameters": {
+        "B": 1,
+        "I": 6,
+        "S": 64
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.00010370799282100052,
+          9.35420102905482e-05,
+          8.891598554328084e-05,
+          8.7417007307522e-05,
+          8.508400060236454e-05
+        ],
+        [
+          0.00016795900592114776,
+          0.00016562499513383955,
+          0.00016554200556129217,
+          0.0001654579973546788,
+          0.00016908299585338682
+        ],
+        [
+          0.00032900000223889947,
+          0.0003231250011594966,
+          0.0003283340047346428,
+          0.00043941701005678624,
+          0.0003121659974567592
+        ],
+        [
+          0.0006447919877246022,
+          0.0006347089947666973,
+          0.0006390830094460398,
+          0.0006203749944688752,
+          0.0006272079917835072
+        ],
+        [
+          0.0012347909942036495,
+          0.0012138750025769696,
+          0.0012137079902458936,
+          0.001372166007058695,
+          0.0013034159928793088
+        ]
+      ],
+      "sizes": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "warmups": 1,
+      "work_units": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ]
+    },
+    {
+      "axis": "states",
+      "expected_exponent": 1.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "a6bb7e1648a3c924214dab22ed5c09674b3654479853d53511b21e32411ef4b3",
+        "ed8ad84bf97861a3a10ca6698acd7ca736f09687780fc01d1cd847508a3f17f5",
+        "6c20c62811509dc5cdc5d4466220483df36d69f8653fcf906fccd509fd109856",
+        "d24de81c2ad1fe64f87655ba857ba06adbf5cff1268163b59f704844947ec4d2",
+        "5f93310d49cb2ae48a0924c0de2241e842606fbec91561de1bb45c9992315120"
+      ],
+      "max_seconds": [
+        0.016138833001605235,
+        0.029903165996074677,
+        0.058163334004348144,
+        0.10932429200329352,
+        0.2202641250041779
+      ],
+      "median_seconds": [
+        0.016019665999920107,
+        0.02961466700071469,
+        0.05774379200011026,
+        0.10837645801075269,
+        0.2157811670040246
+      ],
+      "method": "log_linear_pool",
+      "min_seconds": [
+        0.015075207993504591,
+        0.02942787499341648,
+        0.056543208003859036,
+        0.10811966699839104,
+        0.2150314580067061
+      ],
+      "note": "S-scaling with fixed agent count; I and B are held constant.",
+      "observed_log_log_slope": 0.9374973594537226,
+      "parameters": {
+        "B": 1,
+        "I": 6,
+        "N": 256
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.016019665999920107,
+          0.015308207992347889,
+          0.016138833001605235,
+          0.016099250002298504,
+          0.015075207993504591
+        ],
+        [
+          0.02942787499341648,
+          0.029903165996074677,
+          0.029440291997161694,
+          0.02961466700071469,
+          0.029664084009709768
+        ],
+        [
+          0.058083583004190587,
+          0.05774379200011026,
+          0.058163334004348144,
+          0.0565646249888232,
+          0.056543208003859036
+        ],
+        [
+          0.10884387500118464,
+          0.10830312500183936,
+          0.10837645801075269,
+          0.10932429200329352,
+          0.10811966699839104
+        ],
+        [
+          0.2202641250041779,
+          0.21774304199789185,
+          0.2154614579922054,
+          0.2150314580067061,
+          0.2157811670040246
+        ]
+      ],
+      "sizes": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "warmups": 1,
+      "work_units": [
+        65536,
+        131072,
+        262144,
+        524288,
+        1048576
+      ]
+    },
+    {
+      "axis": "agents",
+      "expected_exponent": 1.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "2c4f81f3efd0f75d16d2b838b4a755a01d967b89450aa31c904640c8ebe85ba0",
+        "44d6a47d34d153d0a04d7ad1a94e716bd6cf567f3dd1f77e3d01a4ab04257a17",
+        "9a29896f20b2923b2b4ee2a2bd12fd6e0083ad8e681ddb8c3cc50e1d835887f1",
+        "f6d47d266c8f1d62a621a06ccd232b0a2b4f4f19b6d8d7fa64cb05ce5ab9a8a2",
+        "75de18cbe6f835d2fa34fac25b13f4e04a82b6433493e2c8041ebc0b37cdb8b3"
+      ],
+      "max_seconds": [
+        0.0014452920004259795,
+        0.0025804159959079698,
+        0.004939291000482626,
+        0.010385707995737903,
+        0.018902625000919215
+      ],
+      "median_seconds": [
+        0.0014278750022640452,
+        0.0025657080113887787,
+        0.004874165999353863,
+        0.009831167000811547,
+        0.018766041001072153
+      ],
+      "method": "robust_aggregate",
+      "min_seconds": [
+        0.0014254590059863403,
+        0.00255441598710604,
+        0.004851707999478094,
+        0.009479916989221238,
+        0.018638333000126295
+      ],
+      "note": "N-scaling with fixed state cardinality; I and B are held constant.",
+      "observed_log_log_slope": 0.9370371140984167,
+      "parameters": {
+        "B": 1,
+        "I": 6,
+        "S": 64
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.0014444580010604113,
+          0.0014254590059863403,
+          0.0014278750022640452,
+          0.0014268749946495518,
+          0.0014452920004259795
+        ],
+        [
+          0.0025657080113887787,
+          0.002567707997513935,
+          0.0025645409914432094,
+          0.00255441598710604,
+          0.0025804159959079698
+        ],
+        [
+          0.004881125001702458,
+          0.004865750001044944,
+          0.004874165999353863,
+          0.004851707999478094,
+          0.004939291000482626
+        ],
+        [
+          0.009991958999307826,
+          0.010385707995737903,
+          0.009831167000811547,
+          0.009628374988096766,
+          0.009479916989221238
+        ],
+        [
+          0.018638333000126295,
+          0.018766041001072153,
+          0.018860374999349006,
+          0.018902625000919215,
+          0.018713165991357528
+        ]
+      ],
+      "sizes": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "warmups": 1,
+      "work_units": [
+        1536,
+        3072,
+        6144,
+        12288,
+        24576
+      ]
+    },
+    {
+      "axis": "states",
+      "expected_exponent": 1.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "a6bb7e1648a3c924214dab22ed5c09674b3654479853d53511b21e32411ef4b3",
+        "ed8ad84bf97861a3a10ca6698acd7ca736f09687780fc01d1cd847508a3f17f5",
+        "6c20c62811509dc5cdc5d4466220483df36d69f8653fcf906fccd509fd109856",
+        "d24de81c2ad1fe64f87655ba857ba06adbf5cff1268163b59f704844947ec4d2",
+        "5f93310d49cb2ae48a0924c0de2241e842606fbec91561de1bb45c9992315120"
+      ],
+      "max_seconds": [
+        0.23143133299890906,
+        0.43349395800032653,
+        0.8479635839903494,
+        1.6637211670022225,
+        3.2983525000017835
+      ],
+      "median_seconds": [
+        0.2273986660002265,
+        0.42834008298814297,
+        0.8347337500017602,
+        1.6579036670009373,
+        3.280348915999639
+      ],
+      "method": "robust_aggregate",
+      "min_seconds": [
+        0.22342291599488817,
+        0.42512420800630935,
+        0.8298095420032041,
+        1.6546679169987328,
+        3.2441503750014817
+      ],
+      "note": "S-scaling with fixed agent count; I and B are held constant.",
+      "observed_log_log_slope": 0.9653638748577168,
+      "parameters": {
+        "B": 1,
+        "I": 6,
+        "N": 256
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.22352116700494662,
+          0.2273986660002265,
+          0.22342291599488817,
+          0.22893041599309072,
+          0.23143133299890906
+        ],
+        [
+          0.42834008298814297,
+          0.43349395800032653,
+          0.4321371250116499,
+          0.42819941700145137,
+          0.42512420800630935
+        ],
+        [
+          0.8350472500023898,
+          0.8334846249927068,
+          0.8298095420032041,
+          0.8347337500017602,
+          0.8479635839903494
+        ],
+        [
+          1.6577954160020454,
+          1.6593487080099294,
+          1.6546679169987328,
+          1.6579036670009373,
+          1.6637211670022225
+        ],
+        [
+          3.2735974160023034,
+          3.280348915999639,
+          3.2983525000017835,
+          3.29402874999505,
+          3.2441503750014817
+        ]
+      ],
+      "sizes": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "warmups": 1,
+      "work_units": [
+        393216,
+        786432,
+        1572864,
+        3145728,
+        6291456
+      ]
+    },
+    {
+      "axis": "agents",
+      "expected_exponent": 1.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "2c4f81f3efd0f75d16d2b838b4a755a01d967b89450aa31c904640c8ebe85ba0",
+        "44d6a47d34d153d0a04d7ad1a94e716bd6cf567f3dd1f77e3d01a4ab04257a17",
+        "9a29896f20b2923b2b4ee2a2bd12fd6e0083ad8e681ddb8c3cc50e1d835887f1",
+        "f6d47d266c8f1d62a621a06ccd232b0a2b4f4f19b6d8d7fa64cb05ce5ab9a8a2",
+        "75de18cbe6f835d2fa34fac25b13f4e04a82b6433493e2c8041ebc0b37cdb8b3"
+      ],
+      "max_seconds": [
+        0.001284958008909598,
+        0.001439708998077549,
+        0.0013622920087072998,
+        0.001679208013229072,
+        0.002418957999907434
+      ],
+      "median_seconds": [
+        0.0011697080044541508,
+        0.0011195410043001175,
+        0.0013201249967096373,
+        0.0016598750080447644,
+        0.0023335839941864833
+      ],
+      "method": "variational_aggregate",
+      "min_seconds": [
+        0.0009439999994356185,
+        0.0010724580060923472,
+        0.0013009579997742549,
+        0.0016555000038351864,
+        0.0023264999908860773
+      ],
+      "note": "N-scaling with fixed state cardinality; I and B are held constant.",
+      "observed_log_log_slope": 0.2560965164392486,
+      "parameters": {
+        "B": 3,
+        "I": 6,
+        "S": 64
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.0011697080044541508,
+          0.001073624996934086,
+          0.001284958008909598,
+          0.0012260420044185594,
+          0.0009439999994356185
+        ],
+        [
+          0.001272832989343442,
+          0.001439708998077549,
+          0.0010724580060923472,
+          0.0011195410043001175,
+          0.0011011659953510389
+        ],
+        [
+          0.0013201249967096373,
+          0.0013622920087072998,
+          0.0013009579997742549,
+          0.0013158340007066727,
+          0.0013277079997351393
+        ],
+        [
+          0.001679208013229072,
+          0.0016568749997531995,
+          0.001666833006311208,
+          0.0016555000038351864,
+          0.0016598750080447644
+        ],
+        [
+          0.0023264999908860773,
+          0.002418957999907434,
+          0.002326750007341616,
+          0.002350833994569257,
+          0.0023335839941864833
+        ]
+      ],
+      "sizes": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "warmups": 1,
+      "work_units": [
+        4608,
+        9216,
+        18432,
+        36864,
+        73728
+      ]
+    },
+    {
+      "axis": "states",
+      "expected_exponent": 1.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "a6bb7e1648a3c924214dab22ed5c09674b3654479853d53511b21e32411ef4b3",
+        "ed8ad84bf97861a3a10ca6698acd7ca736f09687780fc01d1cd847508a3f17f5",
+        "6c20c62811509dc5cdc5d4466220483df36d69f8653fcf906fccd509fd109856",
+        "d24de81c2ad1fe64f87655ba857ba06adbf5cff1268163b59f704844947ec4d2",
+        "5f93310d49cb2ae48a0924c0de2241e842606fbec91561de1bb45c9992315120"
+      ],
+      "max_seconds": [
+        0.017860250009107403,
+        0.03323370800353587,
+        0.06251195800723508,
+        0.12196233299619053,
+        0.2439603749953676
+      ],
+      "median_seconds": [
+        0.01760191698849667,
+        0.03272191600990482,
+        0.06191279199265409,
+        0.12184824999712873,
+        0.24168670800281689
+      ],
+      "method": "variational_aggregate",
+      "min_seconds": [
+        0.017459374997997656,
+        0.03201154200360179,
+        0.06147620799310971,
+        0.12112954100302886,
+        0.2405505409988109
+      ],
+      "note": "S-scaling with fixed agent count; I and B are held constant.",
+      "observed_log_log_slope": 0.9455423735478458,
+      "parameters": {
+        "B": 3,
+        "I": 6,
+        "N": 256
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.01776933399378322,
+          0.017860250009107403,
+          0.01760191698849667,
+          0.017577708000317216,
+          0.017459374997997656
+        ],
+        [
+          0.03201154200360179,
+          0.03323370800353587,
+          0.03272191600990482,
+          0.03291762499429751,
+          0.03257395900436677
+        ],
+        [
+          0.06191279199265409,
+          0.06172316700394731,
+          0.06147620799310971,
+          0.06251195800723508,
+          0.06198383298760746
+        ],
+        [
+          0.12112954100302886,
+          0.12196233299619053,
+          0.12184824999712873,
+          0.12153179099550471,
+          0.12186250000377186
+        ],
+        [
+          0.2439603749953676,
+          0.24199795800086576,
+          0.2415459589974489,
+          0.2405505409988109,
+          0.24168670800281689
+        ]
+      ],
+      "sizes": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "warmups": 1,
+      "work_units": [
+        1179648,
+        2359296,
+        4718592,
+        9437184,
+        18874368
+      ]
+    },
+    {
+      "axis": "agents",
+      "expected_exponent": 2.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "0c62359968c1d7bb02cd211b468d448562614ff63511646577a62c1b72ed0ccd",
+        "7067612e585e9227626be783509f6e614fdbebfcb390496a993fda6e068c7f3c",
+        "5578c34f9fb379376956264155eee7c0030dcdb6600a822eea4bf5b87098fc46",
+        "029a14a98cdd4e5a6dad0123f5457f45a126e9fdc46f25ab3f164b4812746a49"
+      ],
+      "max_seconds": [
+        0.000807707998319529,
+        0.002079458994558081,
+        0.00679041699913796,
+        0.022804499996709637
+      ],
+      "median_seconds": [
+        0.0007845830114092678,
+        0.0020689579978352413,
+        0.0066582500003278255,
+        0.022785958004533313
+      ],
+      "method": "share_round_naive",
+      "min_seconds": [
+        0.000764458003686741,
+        0.0020568339969031513,
+        0.006548499994096346,
+        0.02275437500793487
+      ],
+      "note": "N-scaling of one self-excluding sharing round; one global plus N leave-one-out pools.",
+      "observed_log_log_slope": 1.626646404596856,
+      "parameters": {
+        "I": 1,
+        "S": 64,
+        "exclude_self": 1
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.0007846670050639659,
+          0.0007792079995851964,
+          0.0007845830114092678,
+          0.000764458003686741,
+          0.000807707998319529
+        ],
+        [
+          0.0020568339969031513,
+          0.0020781670027645305,
+          0.002058874990325421,
+          0.002079458994558081,
+          0.0020689579978352413
+        ],
+        [
+          0.006586667004739866,
+          0.006548499994096346,
+          0.0066582500003278255,
+          0.006755583002814092,
+          0.00679041699913796
+        ],
+        [
+          0.02280441700713709,
+          0.022804499996709637,
+          0.02275437500793487,
+          0.022785958004533313,
+          0.02277841699833516
+        ]
+      ],
+      "sizes": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "warmups": 1,
+      "work_units": [
+        1024,
+        4096,
+        16384,
+        65536
+      ]
+    },
+    {
+      "axis": "agents",
+      "expected_exponent": 2.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "0c62359968c1d7bb02cd211b468d448562614ff63511646577a62c1b72ed0ccd",
+        "7067612e585e9227626be783509f6e614fdbebfcb390496a993fda6e068c7f3c",
+        "5578c34f9fb379376956264155eee7c0030dcdb6600a822eea4bf5b87098fc46",
+        "029a14a98cdd4e5a6dad0123f5457f45a126e9fdc46f25ab3f164b4812746a49"
+      ],
+      "max_seconds": [
+        0.025852999999187887,
+        0.09521891699114349,
+        0.35882391600171104,
+        1.397891125001479
+      ],
+      "median_seconds": [
+        0.025812499996391125,
+        0.09406116699392442,
+        0.355330624995986,
+        1.3822491669998271
+      ],
+      "method": "share_round_robust",
+      "min_seconds": [
+        0.025485541991656646,
+        0.09265666700957809,
+        0.3535602500051027,
+        1.3743307089898735
+      ],
+      "note": "N-scaling of one self-excluding sharing round; one global plus N leave-one-out pools.",
+      "observed_log_log_slope": 1.9145902946590443,
+      "parameters": {
+        "I": 32,
+        "S": 64,
+        "exclude_self": 1
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.025812499996391125,
+          0.025829000005614944,
+          0.025541791997966357,
+          0.025485541991656646,
+          0.025852999999187887
+        ],
+        [
+          0.09521891699114349,
+          0.09406116699392442,
+          0.09265666700957809,
+          0.09328649999224581,
+          0.09476045799965505
+        ],
+        [
+          0.3535602500051027,
+          0.355330624995986,
+          0.35882391600171104,
+          0.35433229099726304,
+          0.3563531249965308
+        ],
+        [
+          1.3806471670104656,
+          1.3743307089898735,
+          1.397891125001479,
+          1.3853900829999475,
+          1.3822491669998271
+        ]
+      ],
+      "sizes": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "warmups": 1,
+      "work_units": [
+        32768,
+        131072,
+        524288,
+        2097152
+      ]
+    },
+    {
+      "axis": "modalities",
+      "expected_exponent": 1.0,
+      "fit_method": "ordinary least squares on log(size) versus log(median wall time)",
+      "input_digests": [
+        "87ea678e8663b331aed6bb2ec0eb021e8f9b168a7a984755dc8b165a05649207",
+        "1b3831cf2bde53a03715155918e10578dda023907144bb7df5d7614d99d6b7fe",
+        "ffc9f8e4e29881a6032ac376ed92df53a2a1b2b35179efc58696810811a8530d",
+        "c8495d4cbc82c3b3536480edc68ebf478e7729aeda93d90b0eba45dc1141b3ba"
+      ],
+      "max_seconds": [
+        0.0001205000007757917,
+        0.00018570901011116803,
+        0.0002859999949578196,
+        0.0005320420023053885
+      ],
+      "median_seconds": [
+        0.00011145799362566322,
+        0.00018129099044017494,
+        0.0002825419942382723,
+        0.0005127500044181943
+      ],
+      "method": "infer_states",
+      "min_seconds": [
+        0.00011033299961127341,
+        0.00016808300279080868,
+        0.00028229199233464897,
+        0.0005123750015627593
+      ],
+      "note": "M-scaling with fixed state cardinality and observation-row count.",
+      "observed_log_log_slope": 0.7245424613345016,
+      "parameters": {
+        "S": 16384,
+        "n_observations": 4
+      },
+      "repeats": 5,
+      "samples_seconds": [
+        [
+          0.00011545799497980624,
+          0.0001205000007757917,
+          0.00011062499834224582,
+          0.00011145799362566322,
+          0.00011033299961127341
+        ],
+        [
+          0.00018570901011116803,
+          0.00016887499077711254,
+          0.00018129099044017494,
+          0.00016808300279080868,
+          0.00018491700757294893
+        ],
+        [
+          0.0002859999949578196,
+          0.0002836659987224266,
+          0.0002825419942382723,
+          0.00028229199233464897,
+          0.00028237499645911157
+        ],
+        [
+          0.0005254169955151156,
+          0.0005127500044181943,
+          0.0005320420023053885,
+          0.00051254199934192,
+          0.0005123750015627593
+        ]
+      ],
+      "sizes": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "warmups": 1,
+      "work_units": [
+        16384,
+        32768,
+        65536,
+        131072
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "seed": 20260728,
+  "status": "ok"
+}
