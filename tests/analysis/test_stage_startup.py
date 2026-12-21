@@ -130,6 +130,100 @@ def test_rehashed_receipt_cannot_hide_missing_observations(prepared: tuple[Path,
             load_checkpoint(workspace, "belief_sharing", "belief_sharing", result["identity"])
 
 
+def test_rehashed_observations_must_agree_with_the_real_attempt(prepared: tuple[Path, Path]) -> None:
+    """Recomputing a checksum cannot change the original attempt or make an impossible sample valid."""
+    _, workspace = prepared
+    result = run(workspace)
+    folder = workspace / "completed/belief_sharing"
+    marker = read_json(folder / "complete.json")
+    receipt = folder / "result.json"
+    changes = {
+        "single-sample": {"rss_samples": 1, "last_sampled_rss_kb": 1, "peak_sampled_rss_kb": 2},
+        "failed": {"failure_type": "TimeoutExpired"},
+        "exit-before-identity": {"exit_observed_during": "lstart"},
+        "attempt": {"attempt": "other-attempt"},
+        "wall-limit": {"max_seconds": result["max_seconds"] + 1},
+        "memory-limit": {"max_rss_mb": result["max_rss_mb"] + 1},
+        "file-limit": {"max_file_bytes": result["max_file_bytes"] + 1},
+        "deadline": {"deadline_monotonic": result["deadline_monotonic"] + 1},
+    }
+    admitted = []
+    for label, change in changes.items():
+        data = encode({**result, **change})
+        receipt.write_bytes(data)
+        (folder / "complete.json").write_bytes(encode({**marker, "result_sha256": digest(data)}))
+        try:
+            load_checkpoint(workspace, "belief_sharing", "belief_sharing", result["identity"])
+        except StageError as exc:
+            assert "observation" in str(exc)
+        else:
+            admitted.append(label)
+    assert not admitted
+    receipt.write_bytes(encode(result))
+    (folder / "complete.json").write_bytes(encode(marker))
+    load_checkpoint(workspace, "belief_sharing", "belief_sharing", result["identity"])
+    (folder / "started.json").unlink()
+    with pytest.raises(StageError, match="started.json"):
+        load_checkpoint(workspace, "belief_sharing", "belief_sharing", result["identity"])
+
+
+def test_changed_worker_start_record_blocks_promotion(prepared: tuple[Path, Path]) -> None:
+    """Exercise the real worker with an altered resource record before it starts."""
+    _, workspace = prepared
+    supervisor = """
+import json, pathlib, runpy, sys
+script, workspace = sys.argv[1:]
+def change_budget(event, args):
+    if event == "subprocess.Popen" and "worker" in args[1]:
+        token = args[1][args[1].index("--attempt") + 1]
+        path = pathlib.Path(workspace, "attempts", token, "started.json")
+        record = json.loads(path.read_text())
+        path.write_text(json.dumps({**record, "max_rss_mb": record["max_rss_mb"] + 1}))
+sys.addaudithook(change_budget)
+sys.argv = [script, "run", "--workspace", workspace, "--stage", "belief_sharing", "--max-seconds", "60"]
+runpy.run_path(script, run_name="__main__")
+"""
+    result = subprocess.run(
+        [sys.executable, "-IB", "-c", supervisor, str(SCRIPT), str(workspace)],
+        capture_output=True,
+        text=True,
+        timeout=90,
+    )
+    assert result.returncode == 2 and "observations disagree" in result.stderr, result.stderr
+    failed = read_json(workspace / "active.json")
+    assert failed["status"] == "failed" and failed["returncode"] == 0
+    assert read_json(workspace / "attempts" / failed["attempt"] / "result.json") == failed
+    assert not (workspace / "completed/belief_sharing").exists()
+
+
+def test_confirmed_teardown_does_not_add_an_rss_sample() -> None:
+    """An actual absent PID after a valid sample can explain a missing final RSS."""
+    from analysis.stage_process import _observe_worker, require_worker_observations
+
+    with subprocess.Popen(
+        [sys.executable, "-ISc", "import sys; print('ready', flush=True); sys.stdin.read()"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    ) as child:
+        assert child.stdout and child.stdout.readline() == b"ready\n"
+        info: dict[str, Any] = {
+            "pid": child.pid,
+            "deadline_monotonic": time.monotonic() + 10,
+            "max_rss_mb": 1024,
+        }
+        _observe_worker(child, info, "lstart")
+        _observe_worker(child, info, "rss")
+        sample = info["last_sampled_rss_kb"]
+        assert child.stdin
+        child.stdin.close()
+        assert child.wait(timeout=10) == 0
+        _observe_worker(child, info, "rss")
+        require_worker_observations(info)
+        assert info["exit_observed_during"] == "rss"
+        assert info["rss_samples"] == 1
+        assert info["peak_sampled_rss_kb"] == info["last_sampled_rss_kb"] == sample
+
+
 def test_real_rss_timeout_keeps_the_last_sample_and_child_state() -> None:
     """A zero probe allowance deterministically exercises the genuine ps timeout path."""
     from analysis.stage_process import _confirm_worker_exit, _observe_worker
