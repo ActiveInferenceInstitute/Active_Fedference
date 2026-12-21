@@ -8,10 +8,13 @@ its partial reports are preserved. They are not silently adopted as checkpoints.
 ## Prepare, execute, import
 
 Use the existing pinned project environment, with both Python prefixes and all
-TMP/cache paths outside the checkout. Set `AF_REPO` to the integration checkout and
-`WORKSPACE` to a **new** directory outside it, under the mounted vault's Local
-storage. Preparation refuses an existing directory or a workspace inside the
-project. Run preparation under the supported repository lease:
+TMP/cache paths outside the checkout. Set `AF_REPO` to the designated Git
+worktree and `WORKSPACE` to a **new** directory on approved storage outside it.
+Preparation refuses an existing directory, an overlapping project path or a
+workspace reached through a symlink. Confirm the supported workspace and
+exclusive repository access with the checkout owner before a publication run.
+Hold that access during preparation and again during validated import. The
+workspace writer lock covers only the external workspace.
 
 ```bash
 uv run --locked python scripts/analysis_stages.py prepare \
@@ -33,8 +36,8 @@ uv run --locked --no-sync python scripts/analysis_stages.py status \
 
 The catalog exposes each existing report independently. Calling `run` again
 reuses its admitted completion without starting another producer. No command
-implicitly schedules every report. Do not wrap numerical execution in
-`vault with-repo`: the source and output namespace are already independent.
+implicitly schedules every report. Numerical execution uses the independent
+source and output namespace after the repository lease has ended.
 Report-only workers defer figure generators and their plotting dependencies
 until the figure-assembly boundary. The optional Torch report therefore uses
 its RSS allowance for its numerical backend instead of loading every plot
@@ -126,6 +129,29 @@ bound, and sampling stops if that supervisor dies. Filesystem/process groups and
 signals currently require POSIX (the exercised environments are Darwin/Linux).
 These cooperative local-workspace controls do not qualify the unfinished native
 custody or hostile-filesystem race guarantees.
+
+The supervisor gives each `ps` query two seconds. A failed worker identity
+(`lstart`) or memory (`rss`) observation leaves a failed attempt. Inspect
+`observation_failure` in its `result.json` for the field, exception type,
+timeout, monotonic deadline, elapsed seconds and child return code observed
+before cleanup. A null child code means the child was still running at that
+poll. The outer `returncode` records the reaped child. A successful exit alone
+cannot override a failed observation. Worker deadline expiry, measured excess
+RSS and cancellation retain their own terminal states.
+
+Completion and reuse require a worker start identity, a positive `rss_samples`
+count and consistent `last_sampled_rss_kb` and `peak_sampled_rss_kb` within the
+chosen limit. A single sample must equal the peak. The completed attempt ID,
+stage, source identity, deadline and resource budgets must match the separate
+start record. Recomputing the terminal checksum cannot reconcile contradictory
+observations. These consistency checks assume a cooperative workspace.
+
+During teardown a worker may lose its RSS just before the OS
+exposes its exit. The supervisor uses at most the existing 50 ms sampling
+interval, bounded by the worker deadline, to confirm exit directly. That
+check contributes no sample. If the observer
+fails, retain the attempt, restore access to the observer and run the same
+stage again. A fresh attempt has a separate ID and must pass every check.
 
 An active worker surviving a crashed supervisor blocks a concurrent resume;
 the recorded PID/birth is observed before a new producer starts. Unknown
