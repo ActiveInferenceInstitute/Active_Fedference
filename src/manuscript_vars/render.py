@@ -74,7 +74,10 @@ def _stage_cover(root: Path, staging_dir: Path) -> None:
     try:
         with Image.open(BytesIO(payload), formats=["PNG"]) as png:
             png.verify()
-    except (OSError, SyntaxError, ValueError) as exc:
+        # verify() checks the PNG chunks. Reopen to decode the pixels as well.
+        with Image.open(BytesIO(payload), formats=["PNG"]) as png:
+            png.load()
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise ValueError("paper.cover.image is not a valid PNG") from exc
     target = staging_dir / relative
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -84,18 +87,23 @@ def _stage_cover(root: Path, staging_dir: Path) -> None:
 def save_variables(variables: dict[str, str], output_path: Path) -> Path:
     """Atomically persist *variables* as JSON for rendering and debugging."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    if output_path.is_symlink():
+    if output_path.is_symlink() or output_path.parent.is_symlink():
         raise RuntimeError(f"Refusing to write variables through symlink: {output_path}")
     temporary = output_path.with_name(f".{output_path.name}.{uuid.uuid4().hex}.tmp")
-    temporary.write_text(
-        json.dumps(variables, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n",
-        encoding="utf-8",
-    )
-    temporary.replace(output_path)
+    try:
+        temporary.write_text(
+            json.dumps(variables, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
+        temporary.replace(output_path)
+    finally:
+        temporary.unlink(missing_ok=True)
     return output_path
 
 
-def render_manuscript_tree(project_root: Path, variables: dict[str, str]) -> Path:
+def render_manuscript_tree(
+    project_root: Path, variables: dict[str, str], *, persist_variables: bool = False,
+) -> Path:
     """Hydrate manuscript tokens into a guarded ``output/manuscript`` tree.
 
     Markdown sections and configuration string values are hydrated before the
@@ -103,7 +111,8 @@ def render_manuscript_tree(project_root: Path, variables: dict[str, str]) -> Pat
     newlines, and non-string values intact. Unresolved config tokens reject the
     transaction. Cover PNG, preamble and BibTeX remain source-owned auxiliaries for
     the renderer. The symlink and project-root checks prevent a render from
-    writing through an unintended checkout boundary.
+    writing through an unintended checkout boundary. When the CLI requests
+    persistence, keep the previous manuscript until the variables write succeeds.
     """
     root = Path(project_root)
     manuscript_dir = root / "docs" / "manuscript"
@@ -149,6 +158,12 @@ def render_manuscript_tree(project_root: Path, variables: dict[str, str]) -> Pat
             out_dir.replace(backup_dir)
         try:
             staging_dir.replace(out_dir)
+            if persist_variables:
+                try:
+                    save_variables(variables, output_root / "data" / "manuscript_variables.json")
+                except BaseException:
+                    out_dir.replace(staging_dir)
+                    raise
         except BaseException:
             if backup_dir.exists():
                 backup_dir.replace(out_dir)
