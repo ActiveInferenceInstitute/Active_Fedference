@@ -16,7 +16,9 @@ Active Fedference uses two registries. **Do not duplicate full tables in
 
 | Group | Examples | Origin |
 | --- | --- | --- |
-| Provenance | `ISC_TOTAL`, `ISC_PASSED`, `TEST_COUNT`, `COVERAGE_PERCENT`, environment versions, `CONFIG_HASH` | ISC values are parsed from `ISA.md`; final test/coverage and environment values come from the fresh successful validation receipt |
+| Validation threshold | `COVERAGE_GATE_PERCENT` | Minimum combined coverage required by `publication.validation_receipt.MINIMUM_COVERAGE_THRESHOLD` |
+| Validation claims | `TEST_EVIDENCE_SENTENCE`, `COVERAGE_EVIDENCE_SENTENCE` | Only final hydration reports the count and measured combined coverage from a fresh successful receipt. Draft and provisional manuscripts mark both results unverified. Their diagnostic count and coverage fields cannot substantiate prose. |
+| Provenance | `ISC_TOTAL`, `ISC_PASSED`, `TEST_COUNT`, `COVERAGE_PERCENT`, environment versions, `CONFIG_HASH` | ISC counts reflect checkboxes in `ISA.md`. Final test results, coverage, Python, NumPy, SciPy and platform come from the fresh validation receipt. Previews use local environment diagnostics. PyTorch comes from the optional MLP report. The configuration hash identifies the hydration inputs. |
 | Config | `EXPERIMENT_SEED`, `N_AGENTS`, `N_SEEDS` | `docs/manuscript/config.yaml` |
 | Belief sharing | `BELIEF_SHARING_MEAN_F_COMMUNICATE`, `BELIEF_SHARING_FREE_ENERGY_GAP` | `output/reports/belief_sharing.json` |
 | Language | `LANGUAGE_FINAL_KL`, `LANGUAGE_MONOTONE` | `output/reports/language_acquisition.json` |

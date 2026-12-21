@@ -20,6 +20,7 @@ from experiment_config import (
 )
 from fedference.experiments import run_belief_sharing, run_emergence
 from publication.identifiers import doi_url, normalize_doi, publication_identity_sentence
+from publication.validation_receipt import MINIMUM_COVERAGE_THRESHOLD
 
 from .loaders import (
     _BOOTSTRAP_ALPHA,
@@ -67,6 +68,28 @@ from .tokens import (
 )
 
 _log = logging.getLogger(__name__)
+
+
+def _validation_variables(root: Path, *, require_validation_receipt: bool) -> dict[str, str]:
+    """Keep provisional diagnostics separate from verified manuscript claims."""
+    if not require_validation_receipt:
+        # Preserve the existing diagnostic fields for library consumers. A
+        # collection count or a local coverage file cannot attest a test run.
+        return {
+            "TEST_COUNT": _count_tests(root),
+            "COVERAGE_PERCENT": _coverage_percent(root),
+            "TEST_EVIDENCE_SENTENCE": "Test execution remains unverified in this version.",
+            "COVERAGE_EVIDENCE_SENTENCE": "Coverage remains unverified in this version.",
+        }
+
+    values = _validation_receipt_variables(root)
+    values["TEST_EVIDENCE_SENTENCE"] = (
+        f"The validation receipt records {values['TEST_COUNT']} collected cases and zero failures."
+    )
+    values["COVERAGE_EVIDENCE_SENTENCE"] = (
+        f"The full suite measured {values['COVERAGE_PERCENT']}% combined line and branch coverage on `src/`."
+    )
+    return values
 
 
 def _apply_report_tokens(
@@ -156,11 +179,8 @@ def generate_variables(
     _isc_total, _isc_passed = _count_isc(root)
     v["ISC_TOTAL"] = _isc_total
     v["ISC_PASSED"] = _isc_passed
-    if require_validation_receipt:
-        v.update(_validation_receipt_variables(root))
-    else:
-        v["TEST_COUNT"] = _count_tests(root)
-        v["COVERAGE_PERCENT"] = _coverage_percent(root)
+    v["COVERAGE_GATE_PERCENT"] = f"{MINIMUM_COVERAGE_THRESHOLD:g}"
+    v.update(_validation_variables(root, require_validation_receipt=require_validation_receipt))
     v["EXPERIMENT_SEED"] = str(cfg.seeds[0])
     # Every frozen experiment-config value as a token — no hardcoded numbers
     # downstream. (Some are echoed from the sweep report below as the *executed*

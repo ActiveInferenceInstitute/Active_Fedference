@@ -110,10 +110,9 @@ at the level of the recovery limits is what lets the robustness claims of
 [@sec:results-robustness] and [@sec:results-baseline] rest on the per-agent axis
 without leaning on the heuristic.
 
-{{ISC_PASSED}} of {{ISC_TOTAL}} acceptance criteria are verified. The
-pure-NumPy/SciPy core carries project test coverage of
-{{COVERAGE_PERCENT}}% (gate $\ge 90\%$), with every stochastic step threaded
-through a single seeded `np.random.default_rng({{EXPERIMENT_SEED}})`.
-[@sec:reproducibility] records the full environment fingerprint, and the
+The source checklist marks {{ISC_PASSED}} of {{ISC_TOTAL}} criteria complete.
+{{COVERAGE_EVIDENCE_SENTENCE}} The NumPy/SciPy core threads every stochastic
+step through a single seeded `np.random.default_rng({{EXPERIMENT_SEED}})`.
+[@sec:reproducibility] describes the provenance of the environment fields, and the
 expected-free-energy identity that underwrites the active-inference substrate is
 proven and visualized in [@sec:formalism-efe] ([@fig:efe-decomp]).
