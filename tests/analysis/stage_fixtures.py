@@ -60,7 +60,10 @@ def _scaled(seconds: str) -> tuple[str, float]:
     scaled; tests that pass --max-seconds themselves to exercise expiry are not.
     """
     raw = os.environ.get("FEDFERENCE_TEST_TIME_SCALE", "1")
-    scale = float(raw)
+    try:
+        scale = float(raw)
+    except ValueError as exc:
+        raise ValueError(f"FEDFERENCE_TEST_TIME_SCALE must be in [1, 10], got {raw!r}") from exc
     if not math.isfinite(scale) or not 1 <= scale <= 10:
         raise ValueError(f"FEDFERENCE_TEST_TIME_SCALE must be in [1, 10], got {raw!r}")
     budget = seconds if scale == 1 else f"{float(seconds) * scale:g}"
