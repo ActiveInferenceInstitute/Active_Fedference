@@ -1,9 +1,8 @@
 # Repository reconciliation — 2026-10-30
 
-This review resumes the GitVault improvement wave. It supersedes stale
+This review resumes the repository review. It supersedes stale
 current-state descriptions in the [2026-10-27 review](repository-review-2026-10-27.md)
-without changing that historical evidence. GitVault remains the working
-collection. SanDisk is an independent GitHub-seeded collection and supplies
+without changing that historical evidence. SanDisk is an independent GitHub-seeded collection and supplies
 neither local WIP nor runtime/reproduction evidence for this work.
 
 ## Integration update after the cancelled analysis
@@ -48,7 +47,7 @@ passing full suite. Earlier 3,858/3,864 collections are superseded inventory
 observations, not test passes. Required exact-once native/GNN execution and
 whole-source coverage are still pending.
 
-Evidence is retained under GitVault `Local/reviews/`:
+Evidence is retained in the original `Local/reviews/` directory:
 `fedference-main-integration-20261030-hggHfk` (command receipts, JUnit, coverage,
 source hashes and commit mapping), `fedference-modular-final-independent-FJ7GkHP4`
 (bounded independent source review), and `template-frontmatter-port-20261030-01`
@@ -85,7 +84,7 @@ under the supported repository/common-store lease before integration.
 | GNN upstream | Local main and observed public main both `4582f99cec57b802cdbb7ee28d73eab2902b3013` |
 | GNN peer ownership | One dashboard-template edit and two locked dependency worktrees preserved |
 | Canonical GNN consumer | Backend lock still pins `e7cad532b5a0dea156fa39c9e918cd80f0ef99bb`; current public GNN is not yet integrated |
-| Default Python | CPython 3.14.9; both project environment and base interpreter resolve on GitVault |
+| Default Python | CPython 3.14.9; both project environment and base interpreter resolve on external storage |
 | Locked environment | 38 installed distributions including project 1.1.0; `uv.lock` SHA-256 `f537963f5925093d5183ad3e34a06d04808fcb681e252f839fab0be204ebb4ea` |
 | Storage | 547 GiB available at intake; no storage reclamation or recovery-evidence removal performed |
 
@@ -107,7 +106,7 @@ for a future commit. No commit, push, tag, or publication occurs in this refresh
 | Installed GNN model-validation command | Not implemented | Earlier scope/binding refusals and cancellation are retained. A fresh implementation must bind the current loader/sites admission and installed CLI; prior collection or extraction cannot substitute for model validation. |
 | Current-public GNN pin candidate | Historical scoped engineering evidence retained; canonical migration still open | Prior 245 GNN/native contracts plus 12 profile/bootstrap cases passed externally. Whole-source 10.69% coverage, compatibility/typing and procedure limitations were not erased by that selection. |
 
-Local evidence locators above are directory basenames under GitVault's
+Local evidence locators above are directory basenames under the original run’s
 `Local/reviews/`; they are not public distribution artifacts. The fresh root is
 `fedference-refresh-20261030-Z3pPJA`. It retains command argv, raw streams and exit
 receipts, including failed fixture and manager-launch attempts. Historical
