@@ -141,7 +141,7 @@ def _observe_worker(
         raise StageError(f"worker {field} observation failed: {exc}") from exc
 
 
-def require_worker_observations(info: Mapping[str, Any]) -> None:
+def _require_worker_observations(info: Mapping[str, Any]) -> None:
     """Require an identified worker and consistent, in-budget samples before reuse."""
     pid = info.get("pid")
     count, limit = info.get("rss_samples"), info.get("max_rss_mb")
