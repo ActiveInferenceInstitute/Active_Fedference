@@ -21,6 +21,9 @@ a dirty worktree.
 
 Consult the [public integration evidence table](.github/AUTOMATION.md#public-integration-evidence)
 before a development push or merge. Record local and hosted outcomes separately.
+While the hosted `ci` workflow is disabled, the complete local merge gate defined
+there permits an ordinary development merge. It never permits a tag, release or
+publication.
 
 ## What this project is
 

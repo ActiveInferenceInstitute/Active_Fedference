@@ -72,7 +72,10 @@ For a release-facing hydration, run
 same full coverage gate and writes the source-bound
 `output/data/test_coverage_receipt.json` required by final non-draft hydration.
 Local execution and hosted CI are separate results. The hosted checks must pass
-for the exact reviewed commit before public integration.
+for the exact reviewed commit before public integration. The one exception is an
+ordinary development merge while the hosted `ci` workflow is disabled, which
+needs the complete [local merge gate](../../.github/AUTOMATION.md#local-merge-gate)
+on the exact candidate instead. A release or publication has no such exception.
 Use the [public integration evidence table](../../.github/AUTOMATION.md#public-integration-evidence)
 to identify the revision under test and record unavailable or superseded runs.
 
