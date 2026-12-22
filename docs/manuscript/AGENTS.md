@@ -56,10 +56,13 @@ Every numeric value in prose **must** be a `{{TOKEN}}` resolved by
    source-owned documentation and release metadata, `ISA.md`, `uv.lock`, and
    fresh analysis digests; it rejects pre/post-suite boundary drift. No
    signpost is hardcoded.
-3. The mapping is written to `output/data/manuscript_variables.json`.
-4. `manuscript_vars.render.render_manuscript_tree()` hydrates Markdown sections
-   and configuration string values into `output/manuscript/`, without editing
-   the source configuration or importing the sibling renderer.
+3. `manuscript_vars.render.render_manuscript_tree()` hydrates Markdown sections
+   and configuration string values and stages any configured PNG cover under
+   `output/manuscript/`, without editing the source configuration or importing
+   the sibling renderer.
+4. The CLI requests `persist_variables=True` to save the mapping to
+   `output/data/manuscript_variables.json`. If the write fails, the renderer
+   restores the preceding manuscript.
 5. The renderer consumes the substituted copies.
 
 Token groups: provenance (`ISC_*`, `TEST_COUNT`, `COVERAGE_PERCENT`, versions,
