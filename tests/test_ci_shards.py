@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as element_tree
 from pathlib import Path
 
 import pytest
@@ -126,7 +128,10 @@ def bounded_shard_artifacts(tmp_path_factory: pytest.TempPathFactory) -> tuple[P
         "def add(a, b):\n    return a + b\ndef multiply(a, b):\n    return a * b\n"
     )
     (root / "tests/test_a.py").write_text(
-        "from arithmetic_sample import add\ndef test_add():\n    assert add(2, 3) == 5\n"
+        "import pytest\nfrom arithmetic_sample import add\n"
+        "class TestExample:\n"
+        "    @pytest.mark.parametrize('a', [2], ids=['path/to::example'])\n"
+        "    def test_add(self, a):\n        assert add(a, 3) == 5\n"
     )
     (root / "tests/test_b.py").write_text(
         "import os,pytest\nfrom arithmetic_sample import multiply\n"
@@ -134,7 +139,7 @@ def bounded_shard_artifacts(tmp_path_factory: pytest.TempPathFactory) -> tuple[P
         "    if os.environ.get('SKIP_SAMPLE'):\n        pytest.skip('negative skip control')\n"
         "    assert multiply(2, 3) == 6\n"
     )
-    nodes = ["tests/test_a.py::test_add", "tests/test_b.py::test_multiply"]
+    nodes = ["tests/test_a.py::TestExample::test_add[path/to::example]", "tests/test_b.py::test_multiply"]
     plan = {"nodes": nodes, "groups": [[nodes[0]], [nodes[1]]],
             "collection_digest": digest(nodes), "scope": "bounded-runner-control"}
     (root / "plan.json").write_text(json.dumps(plan))
@@ -149,7 +154,8 @@ def bounded_shard_artifacts(tmp_path_factory: pytest.TempPathFactory) -> tuple[P
         "directory.mkdir(parents=True)\n"
         "os.environ['COVERAGE_FILE']=str((directory/f'.coverage.shard-{index}').resolve())\n"
         "inventory=Inventory(plan,index)\n"
-        "status=pytest.main(['tests','--cov=src','--cov-fail-under=0','-q'],plugins=[inventory])\n"
+        "status=pytest.main(['tests','--cov=src','--cov-fail-under=0','-q',"
+        "f'--junitxml={directory}/junit.xml'],plugins=[inventory])\n"
         "record_shard_result(plan,index,directory,inventory,int(status))\n"
         "raise SystemExit(status)\n"
     )
@@ -191,7 +197,11 @@ def test_real_receipts_bind_complete_fixture_execution(bounded_shard_artifacts: 
         assert result.returncode == 0, result.stdout + result.stderr
 
 
-@pytest.mark.parametrize("fault", ["missing", "duplicate", "coverage", "skipped"])
+@pytest.mark.parametrize(
+    "fault",
+    ["missing", "duplicate", "coverage", "skipped", "orphan", "renamed", "no_xml", "wrong_xml",
+     "stale_xml", "failed_xml", "counts", "malformed_xml"],
+)
 def test_real_artifact_verifier_refuses_incomplete_evidence(
     bounded_shard_artifacts: tuple[Path, dict], tmp_path: Path, fault: str,
 ) -> None:
@@ -207,6 +217,35 @@ def test_real_artifact_verifier_refuses_incomplete_evidence(
     elif fault == "coverage":
         with (target / "shard-1/.coverage.shard-1").open("ab") as stream:
             stream.write(b"tampered")
+    elif fault == "orphan":
+        # The coverage combiner expands every shard-* path, even without a receipt.
+        (target / "shard-orphan").mkdir()
+        shutil.copy(target / "shard-1/.coverage.shard-1", target / "shard-orphan")
+    elif fault == "renamed":
+        (target / "shard-1").rename(target / "shard-2")
+    elif fault == "no_xml":
+        (target / "shard-1/junit.xml").unlink()
+    elif fault in {"wrong_xml", "stale_xml", "failed_xml", "counts", "malformed_xml"}:
+        report = target / "shard-1/junit.xml"
+        if fault == "wrong_xml":
+            shutil.copyfile(target / "shard-0/junit.xml", report)
+        elif fault == "malformed_xml":
+            report.write_text("<testsuite")
+        elif fault in {"failed_xml", "counts"}:
+            xml = element_tree.parse(report)
+            if fault == "failed_xml":
+                element_tree.SubElement(next(xml.iter("testcase")), "failure")
+            else:
+                next(xml.iter("testsuite")).set("tests", "2")
+            xml.write(report)
+        else:
+            report.write_bytes(report.read_bytes() + b"\n")
+        # A matching digest cannot make the wrong test identity or outcome valid.
+        if fault != "stale_xml":
+            path = report.with_name("receipt.json")
+            result = json.loads(path.read_text())
+            result["junit_sha256"] = hashlib.sha256(report.read_bytes()).hexdigest()
+            path.write_text(json.dumps(result))
     else:
         (target / "shard-1").rename(target / "original-shard-1")
         environment = dict(os.environ, SKIP_SAMPLE="1")

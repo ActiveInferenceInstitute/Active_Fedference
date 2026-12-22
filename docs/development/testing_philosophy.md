@@ -50,6 +50,12 @@ plan refusals. Full collection remains authoritative: shard groups must preserve
 the complete collected multiset, with each test executed exactly once. Timing
 weights affect placement only; changing profiles or weights requires comparable
 measurements and must retain the numerical tests and the full coverage floor.
+The gate arms, shard planner and runner, and full validation receipt producer
+ignore inherited `PYTEST_ADDOPTS`. A local `-k` or `-m` selection could otherwise
+remove the same cases from collection and execution. Use direct pytest
+commands for focused runs. The receipt producer requires branch measurement,
+at least one executed case and no skipped or failed cases. Check the planned
+identities against the five shard receipts for exact-once execution.
 
 ## Coverage gate
 
@@ -256,7 +262,10 @@ per-test copies. Each job gets a separate checkout; no generated scientific
 results are cached between jobs or commits.
 
 Every shard rechecks the complete collection and declared validation inputs,
-then records completed node IDs, skips, exit status, and its coverage-file hash.
+then records completed node IDs, skips, exit status and hashes of the coverage
+database and JUnit report. Verification requires exactly the planned shard
+directories, even if an extra directory contains only coverage data. It
+matches the cases and outcomes in each JUnit report to the planned node IDs.
 The final `gate` requires successful fast checks, all shards, and the Python 3.13
 compatibility job. The workflow invokes the named arms of `scripts/gate.py`;
 `scripts/ci_shards.py` remains the shard implementation those arms call. It
