@@ -41,11 +41,12 @@ releases still waiting for the rebuilt results. The President agreed. Two rules 
   a full validation receipt, final hydration and rendering, and its own tag and
   release approvals.
 
-The answer did not cover the operating details below. They are **working
-defaults**, chosen to permit the least, and stay in force until a maintainer
-changes them.
+That question did not cover the five operating details below. They were first
+written as working defaults, chosen to permit the least. On 22 December 2026
+**the President confirmed all five as written**. They stay in force until a
+maintainer changes them.
 
-| Detail | Working default |
+| Detail | Confirmed rule |
 | --- | --- |
 | Who verifies the outage | The person merging. They read the state from `GET /repos/ActiveInferenceInstitute/Active_Fedference/actions/workflows/ci.yml` immediately before the merge and record it, with the time, in the pull request. |
 | What counts as an outage | The API reports `ci` as disabled. A slow, queued or failing run on an enabled workflow does not count. The state shows that the checks are off. It does not show why. |
@@ -63,7 +64,7 @@ changes them.
 | Hosted success | Match the event, run and attempt to the reviewed head and actual tested tree, workflow and base. Check all required jobs and the final gate. | Counts only for the recorded revision and scope. |
 | Failed, pending, skipped, cancelled or superseded | Retain each actual outcome and diagnostics. A superseded run may skip the final job. | No successful result transfers to a replacement head. Resolve live failures and recheck the current candidate. |
 | Stale evidence | A source, base or workflow revision changed. Recompute the proposed merge and compare its inputs with the recorded run. | Repeat applicable checks for the new revision, hosted or local. Never relabel an old green run. |
-| Hosted run never started | Record the observation time, head and base, workflow state, run listing and missing checks. A disabled workflow alone does not establish an organization billing outage. | Record **unavailable**. It is never a pass. Integration then depends on the local merge gate and the outage defaults above. |
+| Hosted run never started | Record the observation time, head and base, workflow state, run listing and missing checks. A disabled workflow alone does not establish an organization billing outage. | Record **unavailable**. It is never a pass. Integration then depends on the local merge gate and the outage rules above. |
 | After integration | Read back the actual public main commit, its tree and resulting checks. Retain the head and merge records separately. | Recheck final main. Tag, release, reviewer verdict and publication authority remain separate under ISC-242. |
 
 Keep the command, environment, source identities, attempt URLs, logs and
