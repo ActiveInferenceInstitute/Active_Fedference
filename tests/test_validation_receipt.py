@@ -237,7 +237,9 @@ def test_writer_refuses_post_launch_test_tree_drift(tmp_path: Path) -> None:
 def test_final_hydration_cli_rechecks_receipt_after_output_writes() -> None:
     """Guard the final post-write receipt check against a TOCTOU regression."""
     source = _HYDRATE_SCRIPT.read_text(encoding="utf-8")
-    render_index = source.index("manuscript_dir = render_manuscript_tree(root, variables)")
+    render_index = source.index(
+        "manuscript_dir = render_manuscript_tree(root, variables, persist_variables=True)"
+    )
     post_write_check = source.rindex("require_fresh_validation_receipt(root)")
     stage_record = source.index('record_pipeline_stage(root, "hydration", timestamp=timestamp)')
     assert render_index < post_write_check < stage_record

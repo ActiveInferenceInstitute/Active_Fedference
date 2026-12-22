@@ -916,6 +916,17 @@ def test_renderer_receipt_examples_use_source_locked_template_checkout() -> None
     assert all("--renderer" not in arguments for _, arguments in examples)
 
 
+def test_render_guide_distinguishes_recorded_inputs_from_a_current_build() -> None:
+    """The retained receipt has source attribution even when its inputs are stale."""
+    guide = _read("docs/manuscript/guides/rendering_pipeline.md")
+    for field in ("source_commit", "source_tree_state", "output_hashes", "output_sizes"):
+        assert field in guide
+    assert "predates source attribution" not in guide
+    assert "predates the source commit" not in guide
+    assert "paper.cover.image" in guide
+    assert "paper.cover.alt" in guide
+
+
 def test_copyable_config_documents_accessible_slides_and_renderer_lock() -> None:
     """Keep projection constraints and immutable renderer identity copyable."""
     example_path = ROOT / "docs" / "manuscript" / "config.yaml.example"
