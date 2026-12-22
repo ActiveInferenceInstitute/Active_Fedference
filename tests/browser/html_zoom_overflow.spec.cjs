@@ -26,6 +26,42 @@ async function settleReader(page) {
   });
 }
 
+// Load at one viewport, then resize live to each width in turn. Every resize
+// must keep the equation source, the body width and the equations in view.
+async function checkLiveResizes(page, htmlPage, initial, widths) {
+  await page.setViewportSize(initial);
+  await page.goto(pathToFileURL(htmlPage).href, { waitUntil: "domcontentloaded" });
+  await settleReader(page);
+  const source = await page.evaluate(() => window.MathJax?.startup?.document
+    ?.getMathItemsWithin(document.body).map((item) => item.math) || []);
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await settleReader(page);
+    const geometry = await page.evaluate(() => ({
+      viewportWidth: document.documentElement.clientWidth,
+      bodyScrollWidth: document.body.scrollWidth,
+      source: window.MathJax?.startup?.document
+        ?.getMathItemsWithin(document.body).map((item) => item.math) || [],
+      clippedMath: [...document.querySelectorAll("mjx-math")]
+        .filter((element) => !element.closest(".table-scroll"))
+        .filter((element) => {
+          for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+            const style = getComputedStyle(ancestor);
+            if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return false;
+          }
+          const rect = element.getBoundingClientRect();
+          return rect.width > 0 && (rect.left < -1 || rect.right > innerWidth + 1);
+        })
+        .map((element) => ({ text: element.textContent, bounds: element.getBoundingClientRect().toJSON() })),
+    }));
+    expect(geometry.source).toEqual(source);
+    // Desktop figures intentionally extend beyond the centered text column.
+    // The reader viewport, not that narrower column, is the clipping boundary.
+    expect(geometry.bodyScrollWidth).toBeLessThanOrEqual(geometry.viewportWidth + 1);
+    expect(geometry.clippedMath).toEqual([]);
+  }
+}
+
 const ROOT = process.cwd();
 const defaultPage = path.join(
   ROOT,
@@ -73,38 +109,13 @@ for (const htmlPage of HTML_PAGES) {
     });
     expect(clipped).toEqual([]);
   });
-  test(`${pageName} reflows completed equations after live zoom changes`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto(pathToFileURL(htmlPage).href, { waitUntil: "domcontentloaded" });
-    await settleReader(page);
-    const source = await page.evaluate(() => window.MathJax?.startup?.document
-      ?.getMathItemsWithin(document.body).map((item) => item.math) || []);
-    for (const width of [640, 320, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      await settleReader(page);
-      const geometry = await page.evaluate(() => ({
-        viewportWidth: document.documentElement.clientWidth,
-        bodyScrollWidth: document.body.scrollWidth,
-        source: window.MathJax?.startup?.document
-          ?.getMathItemsWithin(document.body).map((item) => item.math) || [],
-        clippedMath: [...document.querySelectorAll("mjx-math")]
-          .filter((element) => !element.closest(".table-scroll"))
-          .filter((element) => {
-            for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
-              const style = getComputedStyle(ancestor);
-              if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return false;
-            }
-            const rect = element.getBoundingClientRect();
-            return rect.width > 0 && (rect.left < -1 || rect.right > innerWidth + 1);
-          })
-          .map((element) => ({ text: element.textContent, bounds: element.getBoundingClientRect().toJSON() })),
-      }));
-      expect(geometry.source).toEqual(source);
-      // Desktop figures intentionally extend beyond the centered text column.
-      // The reader viewport, not that narrower column, is the clipping boundary.
-      expect(geometry.bodyScrollWidth).toBeLessThanOrEqual(geometry.viewportWidth + 1);
-      expect(geometry.clippedMath).toEqual([]);
-    }
+  // Two tests keep all three transitions live. Together in one test, the largest
+  // page needs about as long as the 90-second limit on a slower machine.
+  test(`${pageName} reflows completed equations after live narrowing`, async ({ page }) => {
+    await checkLiveResizes(page, htmlPage, { width: 1440, height: 1000 }, [640, 320]);
+  });
+  test(`${pageName} reflows completed equations after live widening`, async ({ page }) => {
+    await checkLiveResizes(page, htmlPage, { width: 320, height: 900 }, [1440]);
   });
   for (const zoom of [2, 4]) {
     test(`${pageName} keeps overflow local at ${zoom * 100}% zoom`, async ({ browser }) => {
