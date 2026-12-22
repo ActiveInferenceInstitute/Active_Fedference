@@ -18,14 +18,27 @@ _NODE_PROJECT = _ROOT / ".tmp" / "playwright-node"
 _PLAYWRIGHT = _NODE_PROJECT / "node_modules" / ".bin" / "playwright"
 
 
-def test_every_rendered_html_surface_contains_zoom_overflow_locally() -> None:
-    """Check completed desktop, initial zoom, and live reflow on every reader page."""
-
+def _reader_pages() -> dict[str, list[Path]]:
+    """Split the rendered reader into the large combined page and its sections."""
     index = _WEB / "index.html"
     manuscript_pages = sorted(_WEB.glob("manuscript__*.html"))
     assert index.is_file(), "the rendered reader index is required for browser reflow QA"
     assert manuscript_pages, "rendered per-section manuscript pages are required for browser reflow QA"
-    html_pages = [index, *manuscript_pages]
+    return {"index": [index], "sections": manuscript_pages}
+
+
+def test_browser_groups_cover_every_reader_page_once() -> None:
+    """A new page of any name must reach the browser probe, in exactly one group."""
+
+    grouped = [page for pages in _reader_pages().values() for page in pages]
+    assert sorted(grouped) == sorted(_WEB.glob("*.html"))
+
+
+@pytest.mark.parametrize("group", ("index", "sections"))
+def test_every_rendered_html_surface_contains_zoom_overflow_locally(group: str) -> None:
+    """Check completed desktop, initial zoom, and live reflow on every reader page."""
+
+    html_pages = _reader_pages()[group]
     environment = os.environ.copy()
     environment["FEDFERENCE_HTML_PAGES"] = json.dumps([str(page.resolve()) for page in html_pages])
     environment["NODE_PATH"] = str(_NODE_PROJECT / "node_modules")
@@ -82,7 +95,7 @@ def test_every_rendered_html_surface_contains_zoom_overflow_locally() -> None:
         check=False,
         capture_output=True,
         text=True,
-        # Four real-browser cases per page now await MathJax, fonts, and images;
+        # Five real-browser cases per page now await MathJax, fonts, and images;
         # retain the individual 90-second limits while allowing the full matrix.
         timeout=900,
     )
