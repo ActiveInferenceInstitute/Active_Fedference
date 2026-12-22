@@ -146,10 +146,11 @@ stage, source identity, deadline and resource budgets must match the separate
 start record. Recomputing the terminal checksum cannot reconcile contradictory
 observations. These consistency checks assume a cooperative workspace.
 
-During teardown a worker may lose its RSS just before the OS
-exposes its exit. The supervisor uses at most the existing 50 ms sampling
-interval, bounded by the worker deadline, to confirm exit directly. That
-check contributes no sample. If the observer
+During teardown a worker may lose its RSS before the OS exposes its exit.
+On Linux the gap grows with the memory being freed. The supervisor waits at
+most two seconds, bounded by the worker deadline, to confirm the exit
+directly. That check contributes no sample, and a worker still running
+afterwards fails the attempt. If the observer
 fails, retain the attempt, restore access to the observer and run the same
 stage again. A fresh attempt has a separate ID and must pass every check.
 
