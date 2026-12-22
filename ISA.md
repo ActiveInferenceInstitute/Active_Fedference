@@ -424,8 +424,8 @@ Wave 9 (public research platform foundation):
 - [ ] ISC-242: Before any public development-branch push, the approved sanitized history, including additive corrective commits, based on refreshed `public/main` passes the confidentiality gate over every newly reachable commit and blob, including deleted paths, with explicit size and publishability dispositions; the retained private evidence branch remains unchanged, and any further history-policy change requires new approval. Hosted checks govern development PR integration while the hosted `ci` workflow is enabled. While it is disabled, the complete local merge gate on the exact candidate permits an ordinary development merge under the 22 December 2026 decision for #93, and every release requirement in this criterion still applies. After the separate release-identity PR merges and public `main` is green, that exact final-main commit passes the full coverage/type/lint/layer/package/publication-freshness/render/release ladder twice from isolated fresh clones with at least 40 GiB of safe headroom before tagging. Tagging then requires one structured `pass` from either an identified human or genuinely different-vendor reviewer; a local subagent is ineligible, and a Daniel Ari Friedman verdict is identified owner-author human review rather than independent external replication. This release checkpoint does not close ISC-89 or the broader independent-reproduction lane. Probe: sanitized-history audit record, two final-main commit-bound clone receipts, eligible verdict record, and explicit external-gate dispositions in the verification record.
 
 The [public integration evidence table](.github/AUTOMATION.md#public-integration-evidence)
-records the 22 December 2026 outage decision for ISC-242 and labels its
-working defaults. The real guard probes in
+records the 22 December 2026 outage decision for ISC-242 and the President's
+confirmation of its five operating details. The real guard probes in
 `tests/test_ci_gate.py` reject missing, unexpected and unsuccessful live jobs.
 `tests/test_docs_contract.py` checks the shared guidance and hosted requirement.
 

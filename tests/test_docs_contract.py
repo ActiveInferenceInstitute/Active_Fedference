@@ -107,7 +107,8 @@ def test_outage_rule_is_bounded_and_keeps_release_requirements() -> None:
     for clause in ("While the hosted `ci` workflow is enabled, its checks govern.",
                    "permits an ordinary development merge. A release or publication still needs",
                    "One failed, skipped or missing test means the gate has not passed",
-                   "**working defaults**",
+                   "On 22 December 2026 **the President confirmed all five as written**.",
+                   "| Detail | Confirmed rule |",
                    "As soon as `ci` is enabled, new merges wait for hosted results."):
         assert clause in guide, clause
     for command in ("lint", "plan", "bootstrap", "verify", "fast"):
