@@ -94,6 +94,9 @@ unverified. These boundaries are detailed in
 ## Fastest own-data path
 
 The default runtime supports Python 3.11 or newer and does not import Torch.
+The workflow tests 3.12 and 3.13. In a source checkout `.python-version` selects
+3.12. To use another version, pass it explicitly, for example
+`uv sync --locked --python 3.13`.
 From the source checkout:
 
 ```bash
