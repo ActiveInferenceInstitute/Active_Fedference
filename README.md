@@ -365,7 +365,7 @@ Run the local checks on the exact commit you want reviewed. Start with
 `uv run --locked python scripts/gate.py lint`, `types`, `metadata`, `docs`, and
 the native test profile below. Keep the output even if hosted CI never starts.
 The [public integration evidence table](.github/AUTOMATION.md#public-integration-evidence)
-lists the remaining checks and the open question about outage authority.
+says when that output permits a merge and what a release still needs.
 
 From the project root:
 
