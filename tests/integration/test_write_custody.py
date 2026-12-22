@@ -794,6 +794,26 @@ def test_evidence_facade_preserves_direct_import_identity() -> None:
     assert evidence.make_artifact_record is custody.make_artifact_record
 
 
+def test_interrupt_checks_pass_when_the_suite_starts_with_sigint_ignored() -> None:
+    """A background launcher that ignores SIGINT must not look like a custody failure."""
+    launcher = (
+        "import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_IGN); "
+        "os.execv(sys.executable, [sys.executable, '-m', 'pytest', '-q', *sys.argv[1:]])"
+    )
+    completed = subprocess.run(
+        [
+            sys.executable, "-c", launcher,
+            "tests/integration/test_write_custody.py"
+            "::test_sigint_before_descriptor_ownership_preserves_resources[directory-open]",
+            "tests/test_web_publication_contract.py"
+            "::test_normalize_web_xrefs_rolls_back_when_replace_raises_after_commit",
+        ],
+        cwd=ROOT, capture_output=True, text=True, timeout=120, check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert "2 passed" in completed.stdout
+
+
 @pytest.mark.parametrize("phase", ("directory-open", "directory-register", "read-open", "stage-open"))
 def test_sigint_before_descriptor_ownership_preserves_resources(tmp_path: Path, phase: str) -> None:
     """A surviving caller retains no descriptor or signal-mask change after SIGINT."""
@@ -823,6 +843,8 @@ root = Path(location)
 source = Path(atomic.__file__).resolve()
 assert source == Path(expected_source).resolve()
 assert hashlib.sha256(source.read_bytes()).hexdigest() == expected_hash
+# A parent that ignores SIGINT passes that on, and CPython then installs no handler.
+signal.signal(signal.SIGINT, signal.default_int_handler)
 signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGINT})
 signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGUSR1})
 initial_mask = signal.pthread_sigmask(signal.SIG_BLOCK, set())

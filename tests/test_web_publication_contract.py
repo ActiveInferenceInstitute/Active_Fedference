@@ -33,6 +33,16 @@ _COMPLEX_TARGET_DESCRIPTION = (
 )
 
 
+@pytest.fixture
+def _default_sigint() -> Iterator[None]:
+    """Raise KeyboardInterrupt on SIGINT even if the suite started with it ignored."""
+    previous = signal.signal(signal.SIGINT, signal.default_int_handler)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGINT, previous)
+
+
 def _complex_label(generator: str) -> str:
     return f"fig:test-{generator.replace('_', '-')}"
 
@@ -1257,6 +1267,7 @@ def test_normalize_web_xrefs_rechecks_each_destination_and_rolls_back(
     assert not tuple(web.glob(".*.xref-*.tmp"))
 
 
+@pytest.mark.usefixtures("_default_sigint")
 def test_normalize_web_xrefs_rolls_back_when_replace_raises_after_commit(
     tmp_path: Path,
 ) -> None:
@@ -1372,6 +1383,7 @@ def test_normalize_web_xrefs_captures_edit_after_freshness_check(
 
 
 @pytest.mark.parametrize("interruption_stage", ["rollback_move", "rollback_link"])
+@pytest.mark.usefixtures("_default_sigint")
 def test_normalize_web_xrefs_retains_recovery_after_rollback_baseexception(
     tmp_path: Path,
     interruption_stage: str,
