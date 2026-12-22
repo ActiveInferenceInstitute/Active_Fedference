@@ -16,6 +16,9 @@ from analysis.stage_io import StageError, atomic_bytes, confined, encode, read_j
 
 _OBSERVATION_TIMEOUT_SECONDS = 2.0
 RSS_SAMPLE_INTERVAL_SECONDS = 0.05
+# Linux reports zero RSS while it is still freeing an exiting worker's memory.
+# That can outlast one sampling interval for a worker using several hundred MiB.
+_EXIT_CONFIRMATION_SECONDS = 2.0
 
 
 @contextmanager
@@ -97,7 +100,7 @@ def _confirm_worker_exit(process: subprocess.Popen[bytes], deadline: float) -> i
     """A disappearing process can lose its RSS just before the OS exposes its exit."""
     remaining = max(0.0, deadline - time.monotonic())
     try:
-        return process.wait(timeout=min(RSS_SAMPLE_INTERVAL_SECONDS, remaining))
+        return process.wait(timeout=min(_EXIT_CONFIRMATION_SECONDS, remaining))
     except subprocess.TimeoutExpired as exc:
         raise StageError("missing observation for live worker") from exc
 

@@ -224,6 +224,19 @@ def test_confirmed_teardown_does_not_add_an_rss_sample() -> None:
         assert info["peak_sampled_rss_kb"] == info["last_sampled_rss_kb"] == sample
 
 
+def test_exit_confirmation_outlasts_one_sampling_interval() -> None:
+    """A worker freeing a large address space exits after more than one interval."""
+    from analysis.stage_process import RSS_SAMPLE_INTERVAL_SECONDS, _confirm_worker_exit
+
+    delay = 8 * RSS_SAMPLE_INTERVAL_SECONDS
+    with subprocess.Popen(
+        [sys.executable, "-ISc", f"import time; print('ready', flush=True); time.sleep({delay})"],
+        stdout=subprocess.PIPE,
+    ) as child:
+        assert child.stdout and child.stdout.readline() == b"ready\n"
+        assert _confirm_worker_exit(child, time.monotonic() + 10) == 0
+
+
 def test_real_rss_timeout_keeps_the_last_sample_and_child_state() -> None:
     """A zero probe allowance deterministically exercises the genuine ps timeout path."""
     from analysis.stage_process import _confirm_worker_exit, _observe_worker
