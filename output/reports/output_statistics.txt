@@ -8,24 +8,24 @@ Inventory Scope: stage5-delivery-mirror
 Inventory Root: output/working/active_fedference
 
 Total Files: 2808
-Total Size: 155.95 MB
+Total Size: 155.56 MB
 
 Files by Category:
-  • pdf: 1 files (12.21 MB)
-  • web: 1337 files (48.25 MB)
-  • slides: 94 files (33.49 MB)
-  • figures: 1285 files (43.83 MB)
+  • pdf: 1 files (12.03 MB)
+  • web: 1337 files (48.24 MB)
+  • slides: 94 files (33.47 MB)
+  • figures: 1285 files (43.82 MB)
   • data: 5 files (1.04 MB)
   • reports: 29 files (3.06 MB)
   • docs: 2 files (0.07 MB)
   • manuscript: 51 files (0.84 MB)
   • release: 3 files (0.96 MB)
-  • root: 1 files (12.21 MB)
+  • root: 1 files (12.03 MB)
 
 Largest Files:
-  • active_fedference_combined.pdf: 12.21 MB (root)
-  • active_fedference_combined.pdf: 12.21 MB (pdf)
-  • 13_methods_statistics_slides.pdf: 3.75 MB (slides)
+  • active_fedference_combined.pdf: 12.03 MB (root)
+  • active_fedference_combined.pdf: 12.03 MB (pdf)
+  • 13_methods_statistics_slides.pdf: 3.74 MB (slides)
   • 26_reproducibility_provenance_slides.pdf: 2.80 MB (slides)
   • 19_results_robustness_slides.pdf: 2.75 MB (slides)
 

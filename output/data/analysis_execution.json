@@ -1,6 +1,6 @@
 {
   "analysis_input_snapshot": {
-    "input_digest": "ddc5a6c50f524518d444ff7700dcf811c2ed43d8ecafc84424dba3a6bf445a3f",
+    "input_digest": "ae6fe21318bce5dc6c820b26fb0012a0659dbba3c51ecd396b56e1ad44146862",
     "input_hashes": {
       "docs/manuscript/00_abstract.md": "a548727e798efe857410e77da64173246e14e5fe1b3da690b5a0b5e7a8b72ee8",
       "docs/manuscript/00a_graphical_model.md": "53898d2cf1b0d24c12baf82067508d939ba2955cf0611c4bbd3c218700b10c8a",
@@ -38,7 +38,7 @@
       "docs/manuscript/29_supplement_federation_protocol.md": "55e5c7414d91e5d8ea77cb11734c89c6735a51b2a88d21b39312342335023552",
       "docs/manuscript/30_supplement_notation.md": "730dacd24e5debd74652355d5cc905befa81a9f081c9a9769ee6b91027567cda",
       "docs/manuscript/99_references.md": "29666184d1e934cfcab58c16ee9bde46a600a325ecd25305171dfe970ef6e4de",
-      "docs/manuscript/AGENTS.md": "a5482e0f82bb0830ecbbf10013a61e9b3319807dcbb8aaba58c59294c60c30a1",
+      "docs/manuscript/AGENTS.md": "66f0946dee2cc727083afaa5483b6e7e91be2be26f29a15d8d7bf68ef529c1ec",
       "docs/manuscript/README.md": "560ac9fd28e352e4ad83d3cf0b4b74007a83f37b5e21efb23ebc415a10db4685",
       "docs/manuscript/S05_results_moving_world.md": "b55abba0bab52987780df6524fdbfa16471faecc4c22356b84f4a3a1f7599632",
       "docs/manuscript/S06_supp_moving_world.md": "2f89f49d37d5d4ad0acfdd373a12e5ebda1e09ae6b6b6f670ba53409c0fa85a4",
@@ -55,7 +55,7 @@
       "docs/manuscript/config.yaml": "b6f30ddce65c6a1891c62abd338d8d0d922ab3d1b8913443ce57dec78e3073fe",
       "docs/manuscript/guides/README.md": "e86309aff5e1defdfbbfbd97b8054c4f00bee34f04102a7aa97395a81079db5f",
       "docs/manuscript/guides/accessibility.md": "b7aea1e09d5ee13904660199ab459a3747e2654124c5147d45ce57da916307a5",
-      "docs/manuscript/guides/rendering_pipeline.md": "5381faa2fef6f618366214bbe8dfab17ff54e8d75496b33d9736f86ed963b580",
+      "docs/manuscript/guides/rendering_pipeline.md": "cbd59412172fd58a8731456471a60702debe789db4c475da1b78abe5340e657f",
       "docs/manuscript/guides/tokens-and-labels.md": "1f4efe7f8d9ae6d56ea62c642f1aba5752bb7f54ebf78d44512b70c6222ae554",
       "docs/manuscript/preamble.md": "e75ada000c3ceeb452e9a840d5469d747ebd616747864a08df3b94ba51a9942d",
       "experiment_plan.yaml": "9c3f279e61fc31da6dd40b5f49061cf3db9d9ba8ba228d817ac8fdf14ee7b76f",
@@ -239,7 +239,7 @@
       "src/figures/belief_quality.py": "07839d44eeb2d0fc2bcf5de62a27e812fca9cca800968814a3b66372e1ebc3f4",
       "src/figures/bnn_robustness.py": "ea1ac5ce453f058c705465815852354f0a5c6584374185bc443989de37c43005",
       "src/figures/bounded_influence.py": "815a6b8d100e7abc15cf704b9384e54323c47563cd078700157407a7d45a910c",
-      "src/figures/complexity_scaling.py": "16add6fea1176eaa37f9e39ede59a4d8f17000c873945c9415f56417ba3d26ef",
+      "src/figures/complexity_scaling.py": "c20a4603e8fb4140f9f767f6cb4160d1dfdf0a7f66adc9039377d10f74aa47bc",
       "src/figures/conditional_world.py": "73cc020e27a08abea547ed1df3ce1821e081cdc5262fd3e9fb00576e5f94b107",
       "src/figures/contamination_gallery.py": "a97e685cf3a2ee53f2049ab4277a1fe5dbba47b01e99dc1026a1c2bb364b7d27",
       "src/figures/cross_study_summary.py": "316ff7c560aff06d0d1f6ccb6cbabe933b1238b4e6f5ceb07e65a21256dc1071",
@@ -274,14 +274,14 @@
       "src/manuscript_vars/__init__.py": "0a574c069fc4e5645a50fa8bf9c7de0dbb59b7fd104104b41eb4c21ffd977d34",
       "src/manuscript_vars/generate.py": "80ae65e57e1d8facdc39df50f6f9293631f2a543ce0ff63b2b33554163296444",
       "src/manuscript_vars/loaders.py": "f263245ac4b21558f4c42877675d79382e8a5de5093ebec4fd3376844ae53821",
-      "src/manuscript_vars/render.py": "3de9cdb29c12ba6ef9ad1cc59bcc58f9b929c3ae4dedec045f2162e14eef559d",
+      "src/manuscript_vars/render.py": "f84f4c4ccb7bee73190d2ef04df04d21f204e02861ea6c8a692fcd5ab8212b0e",
       "src/manuscript_vars/tokens.py": "7bb920da2c99acb7ace12f1d3644011db1057cb319470668853a1d8495f7fcfb",
       "src/project_paths.py": "4118f3d1738c11c0d07717154ecebc310879b8d7ebaa25334609e1668f30799f",
       "src/publication/__init__.py": "96f053b1a089d320354c4316d15e44dce3de5b0ff921edfcc21227503b3e49ff",
       "src/publication/clean_checkout.py": "4d99b5b3ccdd43110eb680b4788900e9afccc2586c647e07cbd77bbba2a65e6b",
       "src/publication/identifiers.py": "416ae23be367c5a10c9f03c235f4d5a221ea70a75e54b75a89afdd05affafaef",
       "src/publication/metadata.py": "39d38055d4e0db51094aff363bd111c1e62c99f37ed03de797843e9c6089c9ae",
-      "src/publication/pipeline_freshness.py": "e4446afea3e7fa99a78c8697e6fd4652c462ad7904ca5c68469f2bb4f2fced84",
+      "src/publication/pipeline_freshness.py": "584b824fa08ce7ec8e21bf0f68801b845c9474ff51c74f820a9f0b65562de9f0",
       "src/publication/release_assets.py": "1711c2a671b158b33b46790167997e71d42223d0205186bfec4050d6300fdd4d",
       "src/publication/release_manifest.py": "2089cb918ef987ae4811ab35c9ac4994b3a5baee3feffe649ec73caf4e9b4d6c",
       "src/publication/surface_validation.py": "a056753565bd652060daecace26fa2692f3c70eeb0722376cd76c6ad363758d3",
@@ -324,7 +324,7 @@
       "src/publication/zenodo_response.py": "c530593d5f7a4c1bfeb5569b13667b10b40122ba5dd971cc76a2e09fb7602a40",
       "src/publication/zenodo_transport.py": "100586d10f03f1e90ec61668d1e352b6ba7f072b64bb08e460bdffc8160fba39",
       "src/publication/zenodo_versions.py": "3712532f47f3184dc71a75300e948f4e16d7aa1dbfb54bffda60d358e239870c",
-      "uv.lock": "a5f1ea7b43d420de5d7e77508493ddadcde348dbbfa6f48aba32b66a000ba661"
+      "uv.lock": "d47040e60663e13ce8d58a4c71a4f76287b59a5564aa3f322ee37af248ef95da"
     }
   },
   "configured_profile": "publication",

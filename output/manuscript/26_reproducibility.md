@@ -74,7 +74,7 @@ rendered.
 | PyTorch (MLP complement) | 2.15.0 |
 | Platform | Darwin arm64 |
 | Config hash (SHA-256, first 16) | b6f30ddce65c6a18 |
-| Reproducible build epoch (UTC) | 2026-12-13T00:33:04Z |
+| Reproducible build epoch (UTC) | 2026-12-21T21:37:51Z |
 
 : Software and configuration fingerprint for the hydrated manuscript. The build epoch is derived from `SOURCE_DATE_EPOCH`; an unreleased build records an explicit omitted sentinel rather than wall-clock time. {#tbl:repro_env}
 
@@ -116,11 +116,11 @@ insufficient.
 
 **Acceptance criteria.** 287 total, 283 passing.
 
-**Project test suite.** 4156 collected cases; the bound successful
+**Project test suite.** 4189 collected cases; the bound successful
 receipt records zero failed cases. The project no-mocks policy remains a
 separately executable source contract.
 
-**Combined line and branch coverage on `src/`.** 92.41%,
+**Combined line and branch coverage on `src/`.** 92.47%,
 achieved by the bound full gate with branch measurement enabled. The shared
 coverage threshold is $\ge 90\%$ on this combined measure.
 

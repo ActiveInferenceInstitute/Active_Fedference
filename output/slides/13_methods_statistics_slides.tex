@@ -1304,14 +1304,14 @@ Python \(3.12.15\) and NumPy \(2.4.6\).
 
 \begin{frame}{Computational complexity\ldots{} (part 15)}
 The measured log--log slopes are descriptive checks of the expected
-orders, not performance guarantees: agent-axis slopes are 0.95
-(log-linear), 0.94 (iterative robust), 0.26 (variational), 1.63 (naive
-self-excluding sharing), and 1.91 (robust self-excluding sharing);
-state-axis slopes are 0.94, 0.97, and 0.95;
+orders, not performance guarantees: agent-axis slopes are 0.94
+(log-linear), 0.95 (iterative robust), 0.33 (variational), 1.69 (naive
+self-excluding sharing), and 1.96 (robust self-excluding sharing);
+state-axis slopes are 0.96, 0.97, and 0.94;
 \end{frame}
 
 \begin{frame}{Computational complexity\ldots{} (part 16)}
-the modality-axis inference slope is 0.72.
+the modality-axis inference slope is 0.84.
 
 The slope fit is a timing diagnostic on this machine, not an inferential
 test and not evidence that the same constants hold under another BLAS,
@@ -1347,7 +1347,7 @@ scales.}]{../figures/complexity_scaling.slide-group-1-log-linear-pool.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={log
 pool by agents. Expected exponent: 1. Observed log-log slope:
-0.953.}]{../figures/complexity_scaling.slide-group-1-log-linear-pool-guide.png}
+0.9396.}]{../figures/complexity_scaling.slide-group-1-log-linear-pool-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-2}
 \end{figure}
 \end{frame}
@@ -1368,7 +1368,7 @@ scales.}]{../figures/complexity_scaling.slide-group-1-robust-aggregate.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={heuristic
 robust by agents. Expected exponent: 1. Observed log-log slope:
-0.937.}]{../figures/complexity_scaling.slide-group-1-robust-aggregate-guide.png}
+0.9534.}]{../figures/complexity_scaling.slide-group-1-robust-aggregate-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-4}
 \end{figure}
 \end{frame}
@@ -1389,7 +1389,7 @@ scales.}]{../figures/complexity_scaling.slide-group-1-variational-aggregate.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={variational
 by agents. Expected exponent: 1. Observed log-log slope:
-0.2561.}]{../figures/complexity_scaling.slide-group-1-variational-aggregate-guide.png}
+0.333.}]{../figures/complexity_scaling.slide-group-1-variational-aggregate-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-6}
 \end{figure}
 \end{frame}
@@ -1410,7 +1410,7 @@ scales.}]{../figures/complexity_scaling.slide-group-2-share-round-naive.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={sharing:
 reference by agents. Expected exponent: 2. Observed log-log slope:
-1.627.}]{../figures/complexity_scaling.slide-group-2-share-round-naive-guide.png}
+1.69.}]{../figures/complexity_scaling.slide-group-2-share-round-naive-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-8}
 \end{figure}
 \end{frame}
@@ -1431,7 +1431,7 @@ scales.}]{../figures/complexity_scaling.slide-group-2-share-round-robust.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={sharing:
 robust by agents. Expected exponent: 2. Observed log-log slope:
-1.915.}]{../figures/complexity_scaling.slide-group-2-share-round-robust-guide.png}
+1.956.}]{../figures/complexity_scaling.slide-group-2-share-round-robust-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-10}
 \end{figure}
 \end{frame}
@@ -1452,7 +1452,7 @@ scales.}]{../figures/complexity_scaling.slide-group-3-log-linear-pool.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={log
 pool by states. Expected exponent: 1. Observed log-log slope:
-0.9375.}]{../figures/complexity_scaling.slide-group-3-log-linear-pool-guide.png}
+0.9646.}]{../figures/complexity_scaling.slide-group-3-log-linear-pool-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-12}
 \end{figure}
 \end{frame}
@@ -1473,7 +1473,7 @@ scales.}]{../figures/complexity_scaling.slide-group-3-robust-aggregate.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={heuristic
 robust by states. Expected exponent: 1. Observed log-log slope:
-0.9654.}]{../figures/complexity_scaling.slide-group-3-robust-aggregate-guide.png}
+0.9702.}]{../figures/complexity_scaling.slide-group-3-robust-aggregate-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-14}
 \end{figure}
 \end{frame}
@@ -1494,7 +1494,7 @@ scales.}]{../figures/complexity_scaling.slide-group-3-variational-aggregate.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={variational
 by states. Expected exponent: 1. Observed log-log slope:
-0.9455.}]{../figures/complexity_scaling.slide-group-3-variational-aggregate-guide.png}
+0.9442.}]{../figures/complexity_scaling.slide-group-3-variational-aggregate-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-16}
 \end{figure}
 \end{frame}
@@ -1515,7 +1515,7 @@ scales.}]{../figures/complexity_scaling.slide-group-4-infer-states.png}
 \centering
 \includegraphics[keepaspectratio,width=0.98\linewidth,height=0.8\textheight,alt={state
 inference by modalities. Expected exponent: 1. Observed log-log slope:
-0.7245.}]{../figures/complexity_scaling.slide-group-4-infer-states-guide.png}
+0.8422.}]{../figures/complexity_scaling.slide-group-4-infer-states-guide.png}
 \refstepcounter{figure}\label{fig:complexity-scaling-slide-panel-18}
 \end{figure}
 \end{frame}

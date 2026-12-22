@@ -946,11 +946,11 @@ on the <span class="math inline">\(arm64\)</span> machine using Python
 <span class="math inline">\(3.12.15\)</span> and NumPy <span
 class="math inline">\(2.4.6\)</span>.</p>
 <p>The measured log–log slopes are descriptive checks of the expected
-orders, not performance guarantees: agent-axis slopes are 0.95
-(log-linear), 0.94 (iterative robust), 0.26 (variational), 1.63 (naive
-self-excluding sharing), and 1.91 (robust self-excluding sharing);
-state-axis slopes are 0.94, 0.97, and 0.95; the modality-axis inference
-slope is 0.72.</p>
+orders, not performance guarantees: agent-axis slopes are 0.94
+(log-linear), 0.95 (iterative robust), 0.33 (variational), 1.69 (naive
+self-excluding sharing), and 1.96 (robust self-excluding sharing);
+state-axis slopes are 0.96, 0.97, and 0.94; the modality-axis inference
+slope is 0.84.</p>
 <p>The slope fit is a timing diagnostic on this machine, not an
 inferential test and not evidence that the same constants hold under
 another BLAS, accelerator, process topology, or distributed network.</p>

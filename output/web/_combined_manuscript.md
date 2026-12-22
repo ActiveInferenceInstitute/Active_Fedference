@@ -2530,14 +2530,14 @@ The fixed input seed is $20260728$ on the $arm64$
 machine using Python $3.12.15$ and NumPy $2.4.6$.
 
 The measured log--log slopes are descriptive checks of the expected orders, not
-performance guarantees: agent-axis slopes are 0.95
-(log-linear), 0.94 (iterative robust),
-0.26 (variational), 1.63
-(naive self-excluding sharing), and 1.91
+performance guarantees: agent-axis slopes are 0.94
+(log-linear), 0.95 (iterative robust),
+0.33 (variational), 1.69
+(naive self-excluding sharing), and 1.96
 (robust self-excluding sharing); state-axis slopes
-are 0.94, 0.97, and
-0.95; the modality-axis inference slope is
-0.72.
+are 0.96, 0.97, and
+0.94; the modality-axis inference slope is
+0.84.
 
 The slope fit is a timing diagnostic on this
 machine, not an inferential test and not evidence that the same constants hold
@@ -3038,7 +3038,7 @@ without leaning on the heuristic.
 
 283 of 287 acceptance criteria are verified. The
 pure-NumPy/SciPy core carries project test coverage of
-92.41% (gate $\ge 90\%$), with every stochastic step threaded
+92.47% (gate $\ge 90\%$), with every stochastic step threaded
 through a single seeded `np.random.default_rng(0)`.
 [@sec:reproducibility] records the full environment fingerprint, and the
 expected-free-energy identity that underwrites the active-inference substrate is
@@ -4713,7 +4713,7 @@ rendered.
 | PyTorch (MLP complement) | 2.15.0 |
 | Platform | Darwin arm64 |
 | Config hash (SHA-256, first 16) | b6f30ddce65c6a18 |
-| Reproducible build epoch (UTC) | 2026-12-13T00:33:04Z |
+| Reproducible build epoch (UTC) | 2026-12-21T21:37:51Z |
 
 : Software and configuration fingerprint for the hydrated manuscript. The build epoch is derived from `SOURCE_DATE_EPOCH`; an unreleased build records an explicit omitted sentinel rather than wall-clock time. {#tbl:repro_env}
 
@@ -4755,11 +4755,11 @@ insufficient.
 
 **Acceptance criteria.** 287 total, 283 passing.
 
-**Project test suite.** 4156 collected cases; the bound successful
+**Project test suite.** 4189 collected cases; the bound successful
 receipt records zero failed cases. The project no-mocks policy remains a
 separately executable source contract.
 
-**Combined line and branch coverage on `src/`.** 92.41%,
+**Combined line and branch coverage on `src/`.** 92.47%,
 achieved by the bound full gate with branch measurement enabled. The shared
 coverage threshold is $\ge 90\%$ on this combined measure.
 
