@@ -33,7 +33,9 @@ troubleshooting.
 
 The default runtime requires Python 3.11 or newer and
 [`uv`](https://docs.astral.sh/uv/getting-started/installation/); it does not
-require Torch or a GPU. These commands use a POSIX shell. To validate the
+require Torch or a GPU. The workflow tests 3.12 and 3.13. `.python-version`
+selects 3.12, so `uv sync` does not pick a newer interpreter that the locked
+packages have no wheels for. These commands use a POSIX shell. To validate the
 included labeled request, aggregate it, and verify its application receipt from
 the root of the source revision containing this guide:
 
