@@ -109,6 +109,29 @@ as the executable reference. Increase `startup_timeout` only when measured
 process-import latency exceeds the default; do not use an unbounded timeout to
 hide a bootstrap error.
 
+A worker can import the package several seconds before a sibling finishes.
+The parent checks one readiness message from each worker and joins a
+barrier to release them together. The startup budget covers launch and
+readiness. A startup failure breaks the barrier and the parent returns no
+partial consensus. Once admitted, each worker sends its belief and waits
+for a reply under the separate transport timeout. Investigate a transport
+timeout by checking the server and queues before changing either limit.
+The parent gives each child a handle to a separate copy of its input, so
+large beliefs cannot fill the spawn pipe while a sibling is importing.
+Workers serialize the original float64 masses after the barrier.
+
+On CPython the parent closes its unused copy of each response pipe's read
+end after spawning the worker. This lets the queue feeder exit if a worker
+times out before reading a large response. The queue has no public half-close
+operation. When qualifying a new runtime, exercise the unread-response
+regression in `tests/fedference/test_federation_end_to_end.py`.
+
+Failure cleanup terminates only the processes started for that round. The
+group shares one second to exit after termination and two more seconds for
+forced cleanup. A successful round allows five seconds for ordinary worker
+exit before escalation. These intervals are independent of queue timeouts
+and worker count. A cleanup failure raises an error and yields no consensus.
+
 ## Socket federation rejects the host or round identifier
 
 **Cause:** The convenience transport accepts loopback hosts only, requires a
