@@ -8,6 +8,7 @@ from typing import Any, Mapping
 
 from analysis.report_schemas import validate_report
 from analysis.stage_io import StageError, atomic_bytes, confined, digest, encode, read_json
+from analysis.stage_process import _require_worker_observations
 from analysis.stage_workspace import admit_workspace
 
 
@@ -27,6 +28,27 @@ def preserve_import_target(
         if not backup.exists():
             atomic_bytes(backup, old)
     return target
+
+
+def _require_attempt_observations(folder: Path, result: dict[str, Any]) -> None:
+    """Check resource observations before both promotion and reuse."""
+    _require_worker_observations(result)
+    # The terminal digest binds one file. Check its resource claims against
+    # the separate record written before launching this attempt as well.
+    started = read_json(confined(folder, "started.json"))
+    fields = (
+        "attempt",
+        "stage",
+        "identity",
+        "max_seconds",
+        "deadline_monotonic",
+        "max_rss_mb",
+        "max_file_bytes",
+    )
+    if any(key not in result for key in fields) or encode(started) != encode(
+        {"status": "running", **{key: result[key] for key in fields}}
+    ):
+        raise StageError("worker observations disagree with start record")
 
 
 def load_checkpoint(workspace: Path, stage: str, schema: str, identity: str) -> dict[str, Any]:
@@ -64,6 +86,7 @@ def load_checkpoint(workspace: Path, stage: str, schema: str, identity: str) -> 
         or elapsed < 0
     ):
         raise StageError(f"invalid completed process receipt: {stage}")
+    _require_attempt_observations(folder, result)
     if digest(report.read_bytes()) != marker["report_sha256"]:
         raise StageError(f"checkpoint digest mismatch: {stage}")
     payload = read_json(report)
