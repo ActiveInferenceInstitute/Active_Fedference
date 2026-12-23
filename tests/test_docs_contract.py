@@ -83,6 +83,44 @@ def _read(relative_path: str) -> str:
     return (ROOT / relative_path).read_text(encoding="utf-8")
 
 
+def test_integration_guides_route_to_one_evidence_table() -> None:
+    target = ".github/AUTOMATION.md#public-integration-evidence"
+    guide = _read(".github/AUTOMATION.md")
+    assert guide.count("## Public integration evidence") == 1
+    for name in ("README.md", "AGENTS.md", "ISA.md", "TODO.md", "docs/development/testing_philosophy.md"):
+        source = _read(name)
+        assert f"]({os.path.relpath(target, Path(name).parent)})" in source, name
+        normalized = " ".join(source.casefold().split())
+        for claim in ("that output is the merge evidence", "local checks alone authorize",
+                      "a skipped run counts as success"):
+            assert claim not in normalized, (name, claim)
+    assert "Hosted checks govern development PR integration" in _read("ISA.md")
+    for name in ("README.md", "AGENTS.md", "docs/development/testing_philosophy.md"):
+        assert "pytest tests/ --validation-profile=full" in _read(name), name
+    assert "the exact reviewed commit before public integration" in _read(
+        "docs/development/testing_philosophy.md"
+    )
+
+
+def test_outage_rule_is_bounded_and_keeps_release_requirements() -> None:
+    guide = " ".join(_read(".github/AUTOMATION.md").split())
+    for clause in ("While the hosted `ci` workflow is enabled, its checks govern.",
+                   "permits an ordinary development merge. A release or publication still needs",
+                   "One failed, skipped or missing test means the gate has not passed",
+                   "On 22 December 2026 **the President confirmed all five as written**.",
+                   "| Detail | Confirmed rule |",
+                   "As soon as `ci` is enabled, new merges wait for hosted results."):
+        assert clause in guide, clause
+    for command in ("lint", "plan", "bootstrap", "verify", "fast"):
+        assert f"`scripts/gate.py {command}`" in guide, command
+    assert "while the hosted `ci` workflow is enabled" in _read("ISA.md")
+    for name in ("AGENTS.md", "ISA.md", "docs/development/testing_philosophy.md"):
+        source = " ".join(_read(name).split())
+        assert "while the hosted `ci` workflow is disabled" in source.casefold() or (
+            "While it is disabled, the complete local merge gate" in source), name
+        assert "ordinary development merge" in source, name
+
+
 def test_application_guide_has_no_duplicate_table_separator_rows() -> None:
     guide = _read("docs/development/application-guide.md")
     assert "| --- | --- | --- |\n| --- | --- | --- |" not in guide
@@ -877,6 +915,17 @@ def test_renderer_receipt_examples_use_source_locked_template_checkout() -> None
     assert examples
     assert all("--template-root" in arguments for _, arguments in examples)
     assert all("--renderer" not in arguments for _, arguments in examples)
+
+
+def test_render_guide_distinguishes_recorded_inputs_from_a_current_build() -> None:
+    """The retained receipt has source attribution even when its inputs are stale."""
+    guide = _read("docs/manuscript/guides/rendering_pipeline.md")
+    for field in ("source_commit", "source_tree_state", "output_hashes", "output_sizes"):
+        assert field in guide
+    assert "predates source attribution" not in guide
+    assert "predates the source commit" not in guide
+    assert "paper.cover.image" in guide
+    assert "paper.cover.alt" in guide
 
 
 def test_copyable_config_documents_accessible_slides_and_renderer_lock() -> None:

@@ -50,13 +50,21 @@ plan refusals. Full collection remains authoritative: shard groups must preserve
 the complete collected multiset, with each test executed exactly once. Timing
 weights affect placement only; changing profiles or weights requires comparable
 measurements and must retain the numerical tests and the full coverage floor.
+The gate arms, shard planner and runner, and full validation receipt producer
+ignore inherited `PYTEST_ADDOPTS`. A local `-k` or `-m` selection could otherwise
+remove the same cases from collection and execution. Use direct pytest
+commands for focused runs. The receipt producer requires branch measurement,
+at least one executed case and no skipped or failed cases. Check the planned
+identities against the five shard receipts for exact-once execution.
 
 ## Coverage gate
 
-Configured in [`pyproject.toml`](../../pyproject.toml). Authoritative command:
+The combined coverage floor is configured in [`pyproject.toml`](../../pyproject.toml).
+Select the [pinned GNN environment](../../AGENTS.md#validation-commands) and run
+both profiles together to measure it.
 
 ```bash
-uv run --locked pytest tests/ \
+uv run --locked --extra dev pytest tests/ --validation-profile=full \
   --cov=src \
   --cov-fail-under=90
 ```
@@ -70,7 +78,12 @@ For a release-facing hydration, run
 same full coverage gate and writes the source-bound
 `output/data/test_coverage_receipt.json` required by final non-draft hydration.
 Local execution and hosted CI are separate results. The hosted checks must pass
-for the exact reviewed commit before public integration.
+for the exact reviewed commit before public integration. The one exception is an
+ordinary development merge while the hosted `ci` workflow is disabled, which
+needs the complete [local merge gate](../../.github/AUTOMATION.md#local-merge-gate)
+on the exact candidate instead. A release or publication has no such exception.
+Use the [public integration evidence table](../../.github/AUTOMATION.md#public-integration-evidence)
+to identify the revision under test and record unavailable or superseded runs.
 
 Pytest profiles are explicit and complementary:
 
@@ -249,7 +262,10 @@ per-test copies. Each job gets a separate checkout; no generated scientific
 results are cached between jobs or commits.
 
 Every shard rechecks the complete collection and declared validation inputs,
-then records completed node IDs, skips, exit status, and its coverage-file hash.
+then records completed node IDs, skips, exit status and hashes of the coverage
+database and JUnit report. Verification requires exactly the planned shard
+directories, even if an extra directory contains only coverage data. It
+matches the cases and outcomes in each JUnit report to the planned node IDs.
 The final `gate` requires successful fast checks, all shards, and the Python 3.13
 compatibility job. The workflow invokes the named arms of `scripts/gate.py`;
 `scripts/ci_shards.py` remains the shard implementation those arms call. It

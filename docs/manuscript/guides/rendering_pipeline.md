@@ -43,10 +43,11 @@ for path, byte_count in sorted(render["output_sizes"].items()):
 PY
 ```
 
-The older tracked render snapshot predates source attribution and byte counts;
-it cannot be retroactively certified by guessing a source commit. Regenerate
-the source-current producer chain before recording a new receipt. Validation
-rejects render receipts missing these fields; non-render stage receipts are unchanged.
+The retained reviewer receipt includes the source commit, working tree state
+and byte counts. It records a dirty Active Fedference tree and a clean Template
+checkout. Compare the recorded input hashes with the files under review.
+Matching the archived outputs alone cannot establish source freshness.
+Regenerate the producer chain before recording a new receipt.
 
 ## Pipeline at a glance
 
@@ -122,6 +123,13 @@ The pinned Template renderer preserves this project-resolved configuration and
 rejects any unresolved token that reaches its configuration boundary. Preamble
 and BibTeX files retain their existing source-owned renderer contract.
 
+When a cover is configured, `paper.cover.image` names a relative PNG beneath
+`docs/manuscript/` and `paper.cover.alt` supplies nonblank alternative text.
+Hydration verifies the PNG chunks, decodes the pixels and stages the original
+bytes at the same relative path. Invalid covers leave the previous manuscript
+and variable file intact. The CLI retains the previous manuscript until the
+variable file is saved. Manuscripts without covers need no image.
+
 The `HIER_*` and `NLEVEL3_*` token groups are strict loads from the hierarchical
 and three-level reports generated in Phase 1. Variable hydration does not rerun
 either study or silently synthesize missing report values.
@@ -131,6 +139,7 @@ either study or silently synthesize missing report values.
 - `output/data/manuscript_variables.json`
 - `output/manuscript/*.md` (token-resolved)
 - `output/manuscript/config.yaml` (configuration string values resolved)
+- The configured PNG under `output/manuscript/`, when present
 
 All `{{TOKEN}}` placeholders must resolve before PDF render.
 
@@ -430,7 +439,7 @@ and its contents begin on page 2.
 [Published v1.1.0](https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/tag/v1.1.0)
 
 The tracked render receipt binds the PDF and HTML hashes to the pinned Template
-commit. It predates the source commit, source tree state, and output byte counts
-required by current validation. For a current-source reviewer edition, run the
+commit. The cover and ordered opening sections are among its manuscript inputs.
+For a current-source reviewer edition, run the
 [two-pass build](#source-current-two-pass-sequence), verify the combined PDF and
 HTML placement, and record a fresh render receipt.

@@ -12,11 +12,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "ci_gate.py"
 WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
+PREREQUISITES = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]["gate"]["needs"]
 
 
 def run_gate(
@@ -30,9 +32,35 @@ def run_gate(
 
 
 def test_live_run_passes_when_every_prerequisite_succeeds() -> None:
-    completed = run_gate({"fast-checks": "success", "test-shards": "success"})
+    completed = run_gate(dict.fromkeys(PREREQUISITES, "success"))
     assert completed.returncode == 0
     assert "live run" in completed.stdout
+
+
+def test_gate_requires_exact_workflow_prerequisites() -> None:
+    from scripts.ci_gate import REQUIRED_JOBS
+
+    assert REQUIRED_JOBS == set(PREREQUISITES)
+    result = run_gate({})
+    assert result.returncode != 0 and "empty needs" in result.stderr
+    extra = run_gate({**dict.fromkeys(PREREQUISITES, "success"), "unexpected": "success"})
+    assert extra.returncode != 0 and "unexpected" in extra.stderr
+
+
+@pytest.mark.parametrize("job", PREREQUISITES)
+def test_live_run_refuses_one_never_started_job(job: str) -> None:
+    jobs = dict.fromkeys(PREREQUISITES, "success")
+    del jobs[job]
+    result = run_gate(jobs)
+    assert result.returncode != 0 and job in result.stderr
+
+
+@pytest.mark.parametrize("result", ["failure", "cancelled", "skipped", "pending", "stale"])
+def test_one_unmet_prerequisite_blocks_an_otherwise_successful_run(result: str) -> None:
+    jobs = dict.fromkeys(PREREQUISITES, "success")
+    jobs["gnn-shard"] = result
+    completed = run_gate(jobs)
+    assert completed.returncode != 0 and "gnn-shard" in completed.stderr
 
 
 def test_live_run_rejects_a_failed_prerequisite() -> None:
@@ -54,6 +82,7 @@ def test_superseded_run_accepts_cancelled_and_skipped_prerequisites() -> None:
     )
     assert completed.returncode == 0
     assert "superseded" in completed.stdout
+    assert "no integration evidence" in completed.stdout
 
 
 def test_superseded_run_still_rejects_a_failed_prerequisite() -> None:
