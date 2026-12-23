@@ -224,11 +224,9 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
         with pytest.raises(StageError, match="active writer"):
             with workspace_lock(workspace):
                 pytest.fail("orphan worker lost the workspace lock")
-        status = cli(workspace, "status")
-        assert status.returncode == 0, status.stderr
-        observed = json.loads(status.stdout)
-        assert observed["workspace_writer_held"] is True
-        assert observed["observed_worker"] == "unknown"
+        # Both cases proved the live writer directly above. A fresh status
+        # interpreter can outlast the five-second worker, so inspect the
+        # short-lived case only after independently verifying its expiry.
         if termination == "own_deadline":
             from analysis.stage_process import writer_held
 
@@ -238,7 +236,18 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
             assert not writer_held(workspace), "orphan outlived its independent resource budget"
             attempt = workspace / "attempts" / active["attempt"]
             assert "budget expired" in (attempt / "stderr").read_text()
+            assert not (attempt / "complete.json").exists()
             assert not (workspace / "completed/robustness_review_grid").exists()
+        status = cli(workspace, "status")
+        assert status.returncode == 0, status.stderr
+        observed = json.loads(status.stdout)
+        assert observed["last_attempt_record"] is None
+        if termination == "own_deadline":
+            assert observed["workspace_writer_held"] is False
+            assert observed["observed_worker"] == "not_running"
+        else:
+            assert observed["workspace_writer_held"] is True
+            assert observed["observed_worker"] == "unknown"
     finally:
         if process.poll() is None:
             process.terminate()
@@ -288,10 +297,23 @@ def test_smoke_allowance_scale_defaults_to_identity_and_is_bounded(
     from tests.analysis.stage_fixtures import _scaled
 
     monkeypatch.delenv("FEDFERENCE_TEST_TIME_SCALE", raising=False)
-    assert _scaled("20") == "20"
+    assert _scaled("20") == ("20", 150)
+    assert _scaled("120") == ("120", 150)
+    assert _scaled("180") == ("180", 210)
+    monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", "1.25")
+    assert _scaled("90") == ("112.5", 150)
+    assert _scaled("120") == ("150", 180)
     monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", "3")
-    assert _scaled("20") == "60" and _scaled("0.5") == "1.5"
-    for bad in ("0.5", "11", "nan", "inf"):
+    assert _scaled("20") == ("60", 150)
+    assert _scaled("0.5") == ("1.5", 150)
+    # The supervisor must have time to record the worker outcome. In
+    # particular, the figures worker used to be killed at the old 150s cap.
+    assert _scaled("90") == ("270", 300)
+    assert _scaled("120") == ("360", 390)
+    monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", "10")
+    assert _scaled("120") == ("1200", 1230)
+    assert _scaled("360") == ("3600", 3630)
+    for bad in ("0.5", "11", "nan", "inf", "-inf", "", "not-a-scale"):
         monkeypatch.setenv("FEDFERENCE_TEST_TIME_SCALE", bad)
         with pytest.raises(ValueError, match="FEDFERENCE_TEST_TIME_SCALE"):
             _scaled("20")

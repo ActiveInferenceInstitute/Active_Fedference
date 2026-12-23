@@ -13,9 +13,10 @@ repository remains the private/interim evidence mirror; aliases such as
 “Push to main” therefore means: fix an
 exact candidate SHA, pass the applicable confidentiality and verification
 gates, push a `codex/*` branch to the required remotes, obtain the applicable
-review checks, and merge into public `main` with a normal merge commit. Hosted
-Actions is billing-locked org-wide, so those checks mean the same gates
-reproduced locally unless a run actually executed. It never means
+review checks, and merge into public `main` with a normal merge commit. While the
+hosted `ci` workflow is disabled, those checks mean the complete local merge gate
+in the [public integration evidence table](.github/AUTOMATION.md#public-integration-evidence).
+It never means
 a direct, forced, squashed, rebased, stale-head, or check-bypassing main push.
 
 Every open item has one owner page under
@@ -81,8 +82,8 @@ The active post-publication path is:
    checkout, use its exact merged commit, and finish the source-only visual-
    scholarship candidate as post-v1.1.0 documentation work;
 4. run the candidate-specific portion of MIN-2, push the exact visual branch to
-   both remotes, and merge it normally into public `main`; hosted Actions is
-   billing-locked org-wide, so the applicable gate must be reproduced locally;
+   both remotes, and merge it normally into public `main`; while hosted `ci` is
+   disabled, the applicable gate must be reproduced locally;
 5. complete and normally merge MIN-3's public documentation and repository-
    discovery handoff, including removal of its closed forward-backlog entry;
 6. finish MED-5 by synchronizing that final public `main` into private
@@ -143,14 +144,16 @@ implementation authority until a separate governance review promotes it.
 ## Shared verification floor
 
 Each item runs the smallest relevant tests during implementation and the full
-applicable gate before integration. The command of record remains:
+applicable gate before integration. The
+[public integration evidence table](.github/AUTOMATION.md#public-integration-evidence)
+decides which evidence permits a merge. The command of record remains:
 
 ```bash
 uv run --locked pytest tests/ -m "not slow" -q
 uv run --locked pytest tests/ -m integration -q
 uv run --locked pytest tests/ -m publication -q
 uv run --locked pytest tests/test_examples.py -q
-uv run --locked --extra dev pytest tests/ --cov=src --cov-fail-under=90
+uv run --locked --extra dev pytest tests/ --validation-profile=full --cov=src --cov-fail-under=90
 uv run --locked ruff check src/ tests/ scripts/ examples/ _fedference_build_backend.py
 uv run --locked mypy src/
 uv run --locked python scripts/validate_mermaid.py

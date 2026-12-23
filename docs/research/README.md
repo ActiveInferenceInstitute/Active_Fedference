@@ -22,7 +22,7 @@ specialized audits relevant to the change under review.
 ## Architecture and implementation reviews
 
 - [`repository-reconciliation-2026-10-30.md`](repository-reconciliation-2026-10-30.md)
-  — refreshed GitVault/GNN state, interrupted-handoff dispositions, collection
+  — refreshed checkout and GNN state, interrupted-handoff dispositions, collection
   versus execution evidence, and a resource-bounded validation plan.
 
 - [`release-state-20261027.md`](release-state-20261027.md) — dated hosted-byte

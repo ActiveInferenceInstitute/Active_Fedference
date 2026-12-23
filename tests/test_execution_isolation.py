@@ -42,12 +42,15 @@ def test_outside_checkout_and_complete_shard_inventory(tmp_path: Path) -> None:
     config.write_text("[pytest]\naddopts = --ancestor-option-must-not-be-used\n")
     environment["PYTEST_ADDOPTS"] = (
         f"-c {config} --rootdir={ancestor} -o cache_dir={tmp_path / 'cache'}"
+        ' -k "not test_outside_checkout_and_complete_shard_inventory"'
     )
     plan_path = tmp_path / "plan.json"
     planned = _run([sys.executable, str(ROOT / "scripts" / "ci_shards.py"), "plan",
                     "--project-root", str(ROOT), "--plan", str(plan_path)], ancestor, environment)
     assert planned.returncode == 0, planned.stdout + planned.stderr
     plan = json.loads(plan_path.read_text())
+    # Compare against a separate full collection without the caller's selector.
+    environment.pop("PYTEST_ADDOPTS")
     collected = _run([sys.executable, "-m", "pytest", "-c", str(ROOT / "pyproject.toml"),
                       f"--rootdir={ROOT}", str(ROOT / "tests"), "--collect-only",
                       "--validation-profile=full", "-qq"],

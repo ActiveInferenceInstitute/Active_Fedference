@@ -311,6 +311,14 @@ def _require_number(payload: Mapping[str, Any], key: str) -> float:
     return numeric
 
 
+def _require_complete_run(collected: int, skipped: int) -> None:
+    """The full profile must execute a nonempty inventory without skips."""
+    if not collected:
+        raise ValidationReceiptError("validation receipt records no tests")
+    if skipped:
+        raise ValidationReceiptError("validation receipt records skipped tests")
+
+
 def write_validation_receipt(
     project_root: Path,
     *,
@@ -342,6 +350,7 @@ def write_validation_receipt(
         raise ValidationReceiptError("validation receipt test summary does not partition collected tests")
     if failed:
         raise ValidationReceiptError("cannot write a successful validation receipt with failures")
+    _require_complete_run(collected, skipped)
     try:
         coverage = float(coverage_percent)
         threshold = float(coverage_threshold)
@@ -349,6 +358,8 @@ def write_validation_receipt(
         raise ValidationReceiptError("coverage values must be numeric") from exc
     if not math.isfinite(coverage) or not math.isfinite(threshold):
         raise ValidationReceiptError("coverage values must be finite")
+    if coverage > 100.0:
+        raise ValidationReceiptError("validation receipt coverage exceeds 100 percent")
     if threshold < MINIMUM_COVERAGE_THRESHOLD:
         raise ValidationReceiptError(f"coverage threshold must be at least {MINIMUM_COVERAGE_THRESHOLD:.0f}")
     if coverage < threshold:
@@ -498,6 +509,7 @@ def validation_receipt_findings(project_root: Path) -> list[str]:
             passed = _require_nonnegative_int(summary, "passed")
             failed = _require_nonnegative_int(summary, "failed")
             skipped = _require_nonnegative_int(summary, "skipped")
+            _require_complete_run(collected, skipped)
         except ValidationReceiptError as exc:
             findings.append(str(exc))
         else:
@@ -520,6 +532,8 @@ def validation_receipt_findings(project_root: Path) -> list[str]:
                 findings.append("validation receipt coverage threshold is below the project policy")
             if percent < threshold:
                 findings.append("validation receipt coverage is below its recorded threshold")
+            if percent > 100.0:
+                findings.append("validation receipt coverage exceeds 100 percent")
 
     environment = receipt.get("environment")
     if not isinstance(environment, dict):

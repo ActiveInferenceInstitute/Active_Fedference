@@ -33,7 +33,9 @@ troubleshooting.
 
 The default runtime requires Python 3.11 or newer and
 [`uv`](https://docs.astral.sh/uv/getting-started/installation/); it does not
-require Torch or a GPU. These commands use a POSIX shell. To validate the
+require Torch or a GPU. The workflow tests 3.12 and 3.13. `.python-version`
+selects 3.12, so `uv sync` does not pick a newer interpreter that the locked
+packages have no wheels for. These commands use a POSIX shell. To validate the
 included labeled request, aggregate it, and verify its application receipt from
 the root of the source revision containing this guide:
 
@@ -361,9 +363,11 @@ publication as adapters around the same core operation.
 
 ## How to run
 
-Hosted GitHub Actions is currently unavailable for the Institute's GitHub organization (billing lock), so workflows do not run on push or pull request. Run the gates locally on the exact commit
-(`uv run --locked python scripts/gate.py lint`, `types`, `metadata`, `docs`, and
-the native test profile below); that output is the merge evidence.
+Run the local checks on the exact commit you want reviewed. Start with
+`uv run --locked python scripts/gate.py lint`, `types`, `metadata`, `docs`, and
+the native test profile below. Keep the output even if hosted CI never starts.
+The [public integration evidence table](.github/AUTOMATION.md#public-integration-evidence)
+says when that output permits a merge and what a release still needs.
 
 From the project root:
 
@@ -382,8 +386,11 @@ uv sync --locked --extra dev
 # Optional mean-field BNN and CPU/MPS support
 uv sync --locked --extra bnn
 
-# Run the full project test suite with the 90% coverage gate on src/
-uv run --locked --extra dev pytest tests/ \
+# Run the native profile without external GNN dependencies.
+uv run --locked --extra dev pytest tests/ --validation-profile=native -q
+
+# For full coverage, first select the pinned GNN environment in AGENTS.md.
+uv run --locked --extra dev pytest tests/ --validation-profile=full \
   --cov=src --cov-fail-under=90
 
 # Spot-check four of the nine tracked studies (deterministic under the config seed)
