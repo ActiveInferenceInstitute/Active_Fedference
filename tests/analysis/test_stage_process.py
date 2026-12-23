@@ -14,8 +14,20 @@ import pytest
 
 from analysis.stage_io import StageError, encode, read_json
 from analysis.stage_process import request_cancel, workspace_lock
-from tests.analysis.stage_fixtures import SCRIPT, cli, run, wait_for
+from tests.analysis.stage_fixtures import (
+    SCRIPT,
+    cli,
+    make_prepared_workspace,
+    run,
+    wait_for,
+)
 from tests.analysis.stage_fixtures import prepared as prepared
+
+
+@pytest.fixture
+def stalled(tmp_path: Path) -> tuple[Path, Path]:
+    """A prepared workspace whose review-grid producer sleeps past any budget."""
+    return make_prepared_workspace(tmp_path, stall_review_grid=True)
 
 
 @pytest.mark.parametrize("method", ["request", "supervisor_signal"])
@@ -173,12 +185,15 @@ def test_python_callers_cannot_bypass_budget_types(prepared: tuple[Path, Path], 
 
 @pytest.mark.parametrize("termination", ["signal", "own_deadline"])
 def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
-    prepared: tuple[Path, Path],
+    stalled: tuple[Path, Path],
     termination: str,
 ) -> None:
     from analysis.stage_process import _process_start
 
-    _, workspace = prepared
+    # The smoke producer finishes in under a second, so a wall-clock deadline
+    # cannot deterministically expire while it runs. The stalled producer keeps
+    # the orphan worker alive across the lock assertions and past its budget.
+    _, workspace = stalled
     process = subprocess.Popen(
         [
             sys.executable,
@@ -190,10 +205,6 @@ def test_worker_keeps_workspace_lock_when_supervisor_and_active_record_are_lost(
             "--stage",
             "robustness_review_grid",
             "--max-seconds",
-            # own_deadline needs the budget to expire mid-producer, so it keeps
-            # 5 s (robustness_review_grid completes its producer within 20 s).
-            # The signal case only needs the budget to outlast worker start-up,
-            # which exceeded 5 s on a load-8 x86 host (issue 011).
             "5" if termination == "own_deadline" else "20",
         ],
         stdout=subprocess.PIPE,
