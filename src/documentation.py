@@ -29,7 +29,7 @@ validated.
 
 For installation, caller-owned data, method selection, end-to-end recipes, and
 diagnostic policy, start with the source-owned
-[`application guide`](../../docs/application-guide.md).
+[`application guide`](../../docs/development/application-guide.md).
 
 ## Choose an interface
 

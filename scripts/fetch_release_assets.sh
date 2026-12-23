@@ -9,9 +9,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 base=https://github.com/ActiveInferenceInstitute/Active_Fedference/releases/download/historical-manuscripts-v1
 # Both GNU and macOS accept an explicit stdin operand. macOS rejects
-# --status and can return success for a malformed checksum line.
+# --status and can return success for a malformed checksum line. Stock macOS
+# has `shasum`, not coreutils `sha256sum`, so prefer it on Darwin and fall back
+# to `sha256sum` elsewhere.
 verify_asset() {
-  printf '%s  %s\n' "$1" "$2" | sha256sum -c - >/dev/null
+  if [ "$(uname -s)" = Darwin ] && command -v shasum >/dev/null 2>&1; then
+    printf '%s  %s\n' "$1" "$2" | shasum -a 256 -c - >/dev/null
+  elif command -v sha256sum >/dev/null 2>&1; then
+    printf '%s  %s\n' "$1" "$2" | sha256sum -c - >/dev/null
+  else
+    echo "need shasum or sha256sum to verify release assets" >&2
+    return 1
+  fi
 }
 
 tail -n +2 release-manifest.tsv | grep -E -- "${1:-.}" | while IFS=$'\t' read -r asset bytes sha path; do

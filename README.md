@@ -371,6 +371,11 @@ From the project root:
 # Install the pure NumPy/SciPy core with the committed lockfile.
 uv sync --locked
 
+# One-time: fetch the sealed historical PDFs (about 61 MB) that the
+# release, clean-checkout, and validation-receipt checks hash. Without them
+# those five tests fail and `scripts/ci_shards.py plan` cannot run.
+scripts/fetch_release_assets.sh
+
 # Add the reproducibility, test, lint, type-check, and CPU/Torch tooling.
 uv sync --locked --extra dev
 
