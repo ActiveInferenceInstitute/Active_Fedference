@@ -20,6 +20,7 @@ import json
 import sys
 from typing import Any
 
+REQUIRED_JOBS = frozenset({"fast-checks", "test-shards", "gnn-shard", "compatibility"})
 SUPERSEDED_PASS = frozenset({"cancelled", "skipped"})
 
 
@@ -52,17 +53,17 @@ def failures(results: dict[str, str], *, superseded: bool) -> list[str]:
         return sorted(
             name for name, result in results.items() if result not in SUPERSEDED_PASS
         )
-    return sorted(name for name, result in results.items() if result != "success")
+    missing_or_unexpected = REQUIRED_JOBS.symmetric_difference(results)
+    unsuccessful = {name for name, result in results.items() if result != "success"}
+    return sorted(missing_or_unexpected | unsuccessful)
 
 
 def main(argv: list[str] | None = None) -> int:
     """Decide whether the gate may pass from the ``needs`` JSON.
 
-    Reads every prerequisite entry GitHub supplies. A live run is green only
-    when all results are ``success``; ``--superseded`` tolerates
-    ``cancelled``/``skipped`` but still rejects ``failure``. Exit 0 means the
-    gate passes; a non-zero exit means at least one prerequisite did not
-    succeed and the job must stay red.
+    A live run requires exactly the workflow prerequisites, all successful.
+    The local superseded-run diagnostic can model a skipped job without
+    reporting a successful live gate.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", required=True, help="JSON needs context")
@@ -75,12 +76,14 @@ def main(argv: list[str] | None = None) -> int:
     blocking = failures(parse_results(args.results), superseded=args.superseded)
     if blocking:
         print(
-            "ci gate: prerequisite jobs did not succeed: " + ", ".join(blocking),
+            "ci gate: missing, unexpected or unsuccessful prerequisites: " + ", ".join(blocking),
             file=sys.stderr,
         )
         return 1
-    state = "superseded" if args.superseded else "live"
-    print(f"ci gate: every prerequisite job is acceptable ({state} run)")
+    if args.superseded:
+        print("ci gate: superseded run, no integration evidence")
+    else:
+        print("ci gate: every prerequisite job succeeded (live run)")
     return 0
 
 

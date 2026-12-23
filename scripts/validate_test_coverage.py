@@ -57,6 +57,9 @@ def _coverage_percent(path: Path) -> float:
 
     try:
         payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        meta = payload["meta"]
+        if not isinstance(meta, dict) or meta.get("branch_coverage") is not True:
+            raise RuntimeError(f"validation requires measured branch coverage: {path}")
         value = payload["totals"]["percent_covered"]
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise TypeError("percent_covered is not numeric")
@@ -124,7 +127,10 @@ def main(argv: list[str] | None = None) -> int:
         # and refuses to issue a receipt if any source, test, manuscript,
         # config, lock, script, or analysis evidence changed in between.
         pre_run_snapshot = capture_validation_snapshot(root)
-        completed = subprocess.run(command, cwd=root, check=False)
+        # A developer's local test selectors cannot qualify a full receipt.
+        environment = os.environ.copy()
+        environment.pop("PYTEST_ADDOPTS", None)
+        completed = subprocess.run(command, cwd=root, env=environment, check=False)
         if completed.returncode:
             return completed.returncode
         summary = _junit_summary(junit)

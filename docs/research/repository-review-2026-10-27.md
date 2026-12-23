@@ -156,8 +156,8 @@ FedGVI protocol interchange, or Friston protocol replication.
 ## Validation evidence and retained limits
 
 The final focused command used Python 3.12.15, the locked dev environment, an
-explicit current `GNN_ROOT`, and GitVault temporary storage outside the source
-checkout. Both `sys.prefix` and `sys.base_prefix` resolve on GitVault.
+explicit current `GNN_ROOT`, and task-specific temporary storage outside the source
+checkout. Both `sys.prefix` and `sys.base_prefix` resolved on external storage.
 
 ```bash
 uv run --locked --extra dev pytest \
@@ -219,10 +219,10 @@ The author validation retained these failures and corrections:
 - Temporary fixtures inside this source checkout made the supposedly non-Git
   provenance fixture inherit the enclosing repository. The isolated failing
   reproduction is retained. All four provenance tests passed with a task-owned
-  GitVault temporary directory outside this checkout; no provenance behavior
+  task-specific temporary directory outside this checkout; no provenance behavior
   was relaxed to make a test pass.
 - A broader rerun outside the checkout still produced **38 passed, 3 failed**:
-  GitVault's ancestor repository/configuration also affected Git and pytest
+  The ancestor repository/configuration also affected Git and pytest
   discovery. Explicit `GIT_CEILING_DIRECTORIES` and `PYTEST_ADDOPTS=--rootdir=.`
   boundaries then yielded **70 passed** across the shard-planner, CLI failure
   matrix, installed CLI, and provenance modules. The testing guide records this

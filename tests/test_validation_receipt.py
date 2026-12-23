@@ -12,7 +12,9 @@ from typing import Any, Mapping, cast
 
 import pytest
 
+from manuscript_vars.generate import _validation_variables
 from manuscript_vars.loaders import _validation_receipt_variables
+from manuscript_vars.render import render_manuscript_tree
 from publication.clean_checkout import IMMUTABLE_RELEASE_PDFS
 from publication.pipeline_freshness import (
     ANALYSIS_EXECUTION_PATH,
@@ -22,6 +24,7 @@ from publication.pipeline_freshness import (
     record_publication_analysis_stage,
 )
 from publication.validation_receipt import (
+    MINIMUM_COVERAGE_THRESHOLD,
     ValidationReceiptError,
     capture_validation_snapshot,
     require_fresh_validation_receipt,
@@ -211,6 +214,48 @@ def test_successful_receipt_binds_test_inputs_analysis_and_tokens(tmp_path: Path
     assert "validation receipt input hashes are stale" in validation_receipt_findings(tmp_path)
 
 
+def test_only_current_receipt_supports_success_sentences(tmp_path: Path) -> None:
+    """An available receipt alone cannot turn a preview into final evidence."""
+    _make_validation_tree(tmp_path)
+    sections = ("15_results_recovery.md", "26_reproducibility.md")
+    for name in sections:
+        path = f"docs/manuscript/{name}"
+        _write(tmp_path, path, (_PROJECT_ROOT / path).read_text(encoding="utf-8"))
+    record_pipeline_stage(tmp_path, "analysis")
+    _write_successful_receipt(tmp_path)
+    final = _validation_variables(tmp_path, require_validation_receipt=True)
+    assert "3 collected cases and zero failures" in final["TEST_EVIDENCE_SENTENCE"]
+    assert "93.25% combined line and branch coverage" in final["COVERAGE_EVIDENCE_SENTENCE"]
+    gate = {"COVERAGE_GATE_PERCENT": f"{MINIMUM_COVERAGE_THRESHOLD:g}"}
+    out = render_manuscript_tree(tmp_path, {**final, **gate})
+    recovery, evidence = ((out / name).read_text(encoding="utf-8") for name in sections)
+    for section in (recovery, evidence):
+        assert final["COVERAGE_EVIDENCE_SENTENCE"] in section
+        assert "Coverage remains unverified" not in section
+    assert final["TEST_EVIDENCE_SENTENCE"] in evidence
+    assert "Test execution remains unverified" not in evidence
+    assert "--validation-profile=full" in evidence
+    assert f"--cov-fail-under={MINIMUM_COVERAGE_THRESHOLD:g}" in evidence
+    assert "GNN_ROOT" in evidence and "GNN_PARSER_DEPENDENCIES" in evidence
+
+    preview = _validation_variables(tmp_path, require_validation_receipt=False)
+    assert "unverified" in preview["TEST_EVIDENCE_SENTENCE"]
+    assert "unverified" in preview["COVERAGE_EVIDENCE_SENTENCE"]
+    draft = render_manuscript_tree(tmp_path, {**preview, **gate})
+    for name in sections:
+        text = (draft / name).read_text(encoding="utf-8")
+        assert preview["COVERAGE_EVIDENCE_SENTENCE"] in text
+        assert "93.25%" not in text and "zero failures" not in text
+    prose = (draft / sections[1]).read_text(encoding="utf-8")
+    assert "Every field below is" not in prose
+    assert "The exact environment used for the reported run is recorded" not in prose
+    assert "hydration environment" in prose
+
+    _write(tmp_path, "tests/test_model.py", "def test_model(): assert 2 == 2\n")
+    with pytest.raises(ValidationReceiptError, match="input hashes are stale"):
+        _validation_variables(tmp_path, require_validation_receipt=True)
+
+
 def test_writer_refuses_post_launch_test_tree_drift(tmp_path: Path) -> None:
     """A long suite must not attest a source tree it did not start against."""
     _make_validation_tree(tmp_path)
@@ -237,7 +282,9 @@ def test_writer_refuses_post_launch_test_tree_drift(tmp_path: Path) -> None:
 def test_final_hydration_cli_rechecks_receipt_after_output_writes() -> None:
     """Guard the final post-write receipt check against a TOCTOU regression."""
     source = _HYDRATE_SCRIPT.read_text(encoding="utf-8")
-    render_index = source.index("manuscript_dir = render_manuscript_tree(root, variables)")
+    render_index = source.index(
+        "manuscript_dir = render_manuscript_tree(root, variables, persist_variables=True)"
+    )
     post_write_check = source.rindex("require_fresh_validation_receipt(root)")
     stage_record = source.index('record_pipeline_stage(root, "hydration", timestamp=timestamp)')
     assert render_index < post_write_check < stage_record
@@ -549,6 +596,21 @@ def test_receipt_findings_fail_closed_on_structural_corruption(
             "validation receipt records failed tests",
         ),
         (
+            "empty run",
+            lambda payload: payload["test_summary"].update(collected=0, passed=0),
+            "validation receipt records no tests",
+        ),
+        (
+            "skipped case",
+            lambda payload: payload["test_summary"].update(passed=2, skipped=1),
+            "validation receipt records skipped tests",
+        ),
+        (
+            "impossible percentage",
+            lambda payload: payload["coverage"].update(percent=100.01),
+            "validation receipt coverage exceeds 100 percent",
+        ),
+        (
             "summary has an invalid count",
             lambda payload: payload.__setitem__(
                 "test_summary",
@@ -697,6 +759,15 @@ def test_writer_rejects_a_nonmapping_pre_run_snapshot(tmp_path: Path) -> None:
         ({"coverage_percent": "not-a-number"}, "coverage values must be numeric"),
         ({"coverage_threshold": float("nan")}, "coverage values must be finite"),
         ({"coverage_percent": 89.0}, "below its coverage threshold"),
+        ({"coverage_percent": 100.01}, "coverage exceeds 100 percent"),
+        (
+            {"test_summary": {"collected": 0, "passed": 0, "failed": 0, "skipped": 0}},
+            "records no tests",
+        ),
+        (
+            {"test_summary": {"collected": 3, "passed": 2, "failed": 0, "skipped": 1}},
+            "records skipped tests",
+        ),
         ({"environment": {"python_version": "3.13"}}, "environment is missing fields"),
     ),
 )
@@ -717,6 +788,7 @@ def test_writer_rejects_invalid_live_gate_inputs(
 
     with pytest.raises(ValidationReceiptError, match=expected):
         write_validation_receipt(tmp_path, **defaults)
+    assert not (tmp_path / "output/data/test_coverage_receipt.json").exists()
 
 
 def test_input_hash_contract_rejects_a_missing_required_source(tmp_path: Path) -> None:
