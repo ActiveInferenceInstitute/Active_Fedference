@@ -20,18 +20,48 @@ SOURCE = Path(__file__).resolve().parents[2]
 SCRIPT = SOURCE / "scripts/analysis_stages.py"
 
 
-@pytest.fixture
-def prepared(tmp_path: Path) -> tuple[Path, Path]:
+#: Make the smoke review grid sleep far longer than any test budget. The real
+#: smoke producer finishes in well under a second, so a wall-clock deadline
+#: cannot deterministically expire while it runs; a test that needs that expiry
+#: freezes a deliberately slow producer into its own admitted source copy.
+_STALLED_REVIEW_GRID = """
+
+_original_review_grid_report = _review_grid_report
+
+
+def _review_grid_report(config, *, smoke=False):
+    import time
+
+    time.sleep(3600)
+    return _original_review_grid_report(config, smoke=smoke)
+"""
+
+
+def make_prepared_workspace(tmp_path: Path, *, stall_review_grid: bool = False) -> tuple[Path, Path]:
+    """Copy the real source into a project and prepare an admitted workspace.
+
+    ``stall_review_grid`` appends a sleeping wrapper to the copied producer
+    before the identity is computed, so the frozen-source admission still
+    matches and the worker can run it.
+    """
     project = tmp_path / "project"
     project.mkdir()
     shutil.copytree(SOURCE / "src", project / "src")
     shutil.copytree(SOURCE / "scripts", project / "scripts")
     for name in ("pyproject.toml", "uv.lock", "experiment_plan.yaml"):
         shutil.copy2(SOURCE / name, project / name)
+    if stall_review_grid:
+        producer = project / "src/analysis/producers/robustness.py"
+        producer.write_text(producer.read_text() + _STALLED_REVIEW_GRID)
     _make_project(project)
     workspace = tmp_path / "workspace"
     prepare_workspace(project, workspace, profile="smoke")
     return project, workspace
+
+
+@pytest.fixture
+def prepared(tmp_path: Path) -> tuple[Path, Path]:
+    return make_prepared_workspace(tmp_path)
 
 
 def cli(workspace: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
