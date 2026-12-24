@@ -671,14 +671,16 @@ disjoint-observation communication test.</p>
 <h2 id="a-discrete-categorical-fedgvi-core">1. A discrete-categorical
 FedGVI core</h2>
 <p>A typed, deterministic, pure-NumPy/SciPy reimplementation of the
-FedGVI <span class="citation">(Mildner et al. 2025)</span> generalized-Bayes primitives — divergences,
+FedGVI [mildner2025fedgvi] generalized-Bayes primitives — divergences,
 bounded robust losses, the generalized posterior, the cavity/factor
 algebra, and robust aggregation — in the discrete-categorical setting
-that active inference <span class="citation">(Da Costa et al. 2020)</span> uses.</p>
-<p>The objective (<a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a>) and its closed-form
-tempered-softmax solution are stated in <a class="xref" href="index.html#def:generalized-bayes">Definition 1</a> and tested by
+that active inference [dacosta2020active] uses.</p>
+<p>The objective (<span class="citation"
+data-cites="eq:gen-bayes">[@eq:gen-bayes]</span>) and its closed-form
+tempered-softmax solution are stated in Definition <span
+class="math inline">\(\ref{def:generalized-bayes}\)</span> and tested by
 the recovery-limit probes. The whole core is zero-mock and reproducible
-<span class="citation">(Peng 2011)</span>.</p>
+[peng2011reproducible].</p>
 <h2
 id="a-recovery-tested-connection-between-categorical-pooling-and-robust-bayes">2.
 A recovery-tested connection between categorical pooling and robust
@@ -687,27 +689,42 @@ Bayes</h2>
 KL/negative-log-likelihood loss limits recover Bayes and the server’s
 zero-robustness branch recovers the project log-linear pool.</p>
 <p>Under the explicit shared-support, posterior-log-potential, and
-fixed-weight assumptions in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+fixed-weight assumptions in <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 that pool specializes Friston et al.’s Eq. 7 message-combination term
-<span class="citation">(Friston et al. 2024)</span>, not the complete source protocol.</p>
+[friston2024federated], not the complete source protocol.</p>
 <p>Three recovery limits are pinned to bit-level residuals. The bounded
-losses recover NLL/Bayes (Corollary <a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a> + <a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>;
+losses recover NLL/Bayes (Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span> + Proposition
+<span class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>;
 <span class="math inline">\(\le 0\)</span> and <span
-class="math inline">\(\le 0\)</span> maximum residual, <a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a>).</p>
-<p>The Rényi divergence recovers KL (<a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>; <span
-class="math inline">\(\le 0\)</span> residual, <a class="xref" href="index.html#eq:renyi-limit">Eq. (6)</a>). The server-side
-reweighting pool recovers the naive pool in its trusting limit (<a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>;
-<span class="math inline">\(\le 0\)</span> residual, <a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>).</p>
+class="math inline">\(\le 0\)</span> maximum residual, <span
+class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span>).</p>
+<p>The Rényi divergence recovers KL (Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>; <span
+class="math inline">\(\le 0\)</span> residual, <span class="citation"
+data-cites="eq:renyi-limit">[@eq:renyi-limit]</span>). The server-side
+reweighting pool recovers the naive pool in its trusting limit (Theorem
+<span class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>;
+<span class="math inline">\(\le 0\)</span> residual, <span
+class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>).</p>
 <p>Robustness is thereby a tested recovery-limit extension, not a
 replacement.</p>
 <h2 id="end-to-end-evaluation-of-robust-federated-active-inference">3.
 End-to-end evaluation of robust federated active inference</h2>
 <p>Three worked categorical source-mechanism analogues cover
-communicating colonies reaching lower free energy (<a class="xref" href="index.html#sec:results-belief_sharing">Section 10.2</a>),
-Dirichlet language acquisition (<a class="xref" href="index.html#sec:results-language">Section 10.3</a>), and a
+communicating colonies reaching lower free energy (<span
+class="citation"
+data-cites="sec:results-belief_sharing">[@sec:results-belief_sharing]</span>),
+Dirichlet language acquisition (<span class="citation"
+data-cites="sec:results-language">[@sec:results-language]</span>), and a
 configured Bayesian-model- reduction pruning sign control
-<span class="citation">(Friston and Penny 2011)</span> (<a class="xref" href="index.html#sec:results-emergence">Section 10.4</a>).</p>
-<p>A contaminated-sentinel robustness sweep (<a class="xref" href="index.html#sec:results-robustness">Section 10.5</a>)
+[friston2011post] (<span class="citation"
+data-cites="sec:results-emergence">[@sec:results-emergence]</span>).</p>
+<p>A contaminated-sentinel robustness sweep (<span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span>)
 shows the naive pool degrading while at least one server-side robust
 member clears the configured threshold at the most severe swept
 rate.</p>
@@ -715,10 +732,10 @@ rate.</p>
 statistically qualified server-side contrast</h2>
 <p>The “robust beats naive” conclusion for the declared contamination
 rate is produced only by a matched-pairs Wilcoxon signed-rank test
-<span class="citation">(Wilcoxon 1945)</span>. Its multiplicity correction uses
-Benjamini–Hochberg FDR <span class="citation">(Benjamini and Hochberg 1995)</span> across the divergence
+[wilcoxon1945individual]. Its multiplicity correction uses
+Benjamini–Hochberg FDR [benjamini1995controlling] across the divergence
 family. We report the contrast with bootstrap confidence intervals
-<span class="citation">(Efron and Tibshirani 1993)</span> and observed-effect design-power planning.</p>
+[efron1993bootstrap] and observed-effect design-power planning.</p>
 <p>Across 960 paired trials, the headline display method (RKL; tied set:
 RKL, AR, beta, rcce) reaches accuracy 0.9829 against the naive pool’s
 0.9021 at the verdict rate.</p>
@@ -731,7 +748,8 @@ paired mean difference is AR. Every headline number is a generated
 token.</p>
 <h2 id="an-explicit-accounting-of-the-robustness-axes">5. An explicit
 accounting of the robustness axes</h2>
-<p>The map in <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a> separates
+<p>The map in <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span> separates
 the client-side per-agent update, which inherits FedGVI’s
 bounded-influence result under its stated source assumptions, from both
 server rules.</p>
@@ -745,19 +763,26 @@ theoretically backed and which is a labeled heuristic.</p>
 <h2
 id="an-objective-backed-server-aggregator-with-redescending-weights">6.
 An objective-backed server aggregator with redescending weights</h2>
-<p>We derive an aggregation free energy <a class="xref" href="index.html#eq:agg-free-energy">Eq. (12)</a> whose exact
-block updates define the <code>variational_aggregate</code> rule (<a class="xref" href="index.html#sec:method-variational">Section 8.8.2</a>,
-<a class="xref" href="index.html#sec:supp-variational">Section 15</a>).</p>
+<p>We derive an aggregation free energy <span class="citation"
+data-cites="eq:agg-free-energy">[@eq:agg-free-energy]</span> whose exact
+block updates define the <code>variational_aggregate</code> rule (<span
+class="citation"
+data-cites="sec:method-variational">[@sec:method-variational]</span>,
+<span class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span>).</p>
 <p>Each exact block update monotonically decreases a stated objective,
 and a converged fixed point is coordinatewise stationary. The
 implementation keeps the lowest observed objective among converged
 configured starts, or reports the best unfinished trace as
 non-converged.</p>
 <p>The rule recovers the standard log-linear pool in the trusting limit
-(<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>) and —
+(<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>) and —
 unlike the sharp heuristic — carries a proven raw effective-weight bound
-(<a class="xref" href="index.html#fig:aggregation-descent">Figure 19</a>,
-<a class="xref" href="index.html#fig:bounded-influence">Figure 20</a>).</p>
+(<span class="citation"
+data-cites="fig:aggregation-descent">[@fig:aggregation-descent]</span>,
+<span class="citation"
+data-cites="fig:bounded-influence">[@fig:bounded-influence]</span>).</p>
 <p>The honest cost is conservatism: it is a maximum-entropy-biased
 consensus and trades peak point-accuracy for that control, so it
 complements rather than replaces the sharp heuristic of contribution
@@ -769,20 +794,23 @@ generates 200 synthetic observations in each of 960 trials. It selects
 acuity by marginal-likelihood grid search over the declared finite
 grid.</p>
 <p>The observed mean absolute error is 0.0232 with <span
-class="math inline">\(R^2 = 0.9999\)</span> (<a class="xref" href="index.html#fig:parameter-recovery">Figure 34</a>).
+class="math inline">\(R^2 = 0.9999\)</span> (<span class="citation"
+data-cites="fig:parameter-recovery">[@fig:parameter-recovery]</span>).
 Acuity-by-colony-size behavior belongs to the separate sensitivity
 study; it is not a parameter-recovery result.</p>
 <h2 id="the-tempered-aggregation-family">8. The tempered aggregation
 family</h2>
 <p>A one-parameter <span class="math inline">\(\lambda&gt;0\)</span>
-generalization of the variational aggregate (<a class="xref" href="index.html#sec:supp-tempered">Section 15.5</a>) is the
+generalization of the variational aggregate (<span class="citation"
+data-cites="sec:supp-tempered">[@sec:supp-tempered]</span>) is the
 objective</p>
 <p><span class="math display">\[\begin{aligned}
 F_\lambda(q,a)
 &amp;= \sum_n a_n\,\mathrm{CE}(q,q_n)-\lambda H(q)\\
 &amp;\quad +\frac{1}{c}\,\mathrm{KL}_{\mathrm{gen}}(a\Vert w).
 \end{aligned}\]</span> {#eq:contribution-tempered-family}</p>
-<p>In <a class="xref" href="index.html#eq:contribution-tempered-family">Eq. (1)</a>,
+<p>In <span class="citation"
+data-cites="eq:contribution-tempered-family">[@eq:contribution-tempered-family]</span>,
 at <span class="math inline">\(\lambda = 1.0\)</span>, the temperature
 is unity and the objective reduces to the standard variational aggregate
 bit-for-bit. Lower <span class="math inline">\(\lambda\)</span> sharpens
@@ -791,7 +819,8 @@ maximizing state; it does not algebraically recover
 <code>robust_aggregate</code>.</p>
 <p>The raw effective-weight update and its bound are preserved for all
 <span class="math inline">\(\lambda\)</span>. The full derivation is in
-<a class="xref" href="index.html#sec:supp-tempered">Section 15.5</a>.</p>
+<span class="citation"
+data-cites="sec:supp-tempered">[@sec:supp-tempered]</span>.</p>
 <h2 id="an-aggregation-api-transfer-demonstration">9. An aggregation-API
 transfer demonstration</h2>
 <p>The same <code>robust_aggregate</code> API that governs the POMDP
@@ -801,13 +830,17 @@ hidden units, <span class="math inline">\(\beta=0.5\)</span>;
 generalized variational inference with a point-mass variational family)
 as the per-client model.</p>
 <p>This supports portability of the server API to one additional model
-class (<a class="xref" href="index.html#sec:results-baseline">Section 10.6</a>) when
-the optional <code>torch</code> extra is installed (<a class="xref" href="index.html#sec:methods-software">Section 8.26</a>).
+class (<span class="citation"
+data-cites="sec:results-baseline">[@sec:results-baseline]</span>) when
+the optional <code>torch</code> extra is installed (<span
+class="citation"
+data-cites="sec:methods-software">[@sec:methods-software]</span>).
 Without it, the MLP run is skipped and its tokens render
 accordingly.</p>
 <h2 id="communication-contrast-under-disjoint-observations">10.
 Communication contrast under disjoint observations</h2>
-<p>A multi-agent extension (<a class="xref" href="index.html#sec:results-disjoint-fov">Section 17.7.1</a>)
+<p>A multi-agent extension (<span class="citation"
+data-cites="sec:results-disjoint-fov">[@sec:results-disjoint-fov]</span>)
 in which 3 agents each observe a 2-slot disjoint window shows that
 belief sharing materially improves over isolated-agent accuracy in the
 declared configuration. Isolated agents clear the 0.167 chance baseline
@@ -819,13 +852,24 @@ well short of full accuracy.</p>
 10^{-23}\)</span>). This is evidence for the configured
 disjoint-observation protocol, not a universal communication
 theorem.</p>
-<p>The remainder of the paper proceeds as follows. <a class="xref" href="index.html#sec:methods">Section 8</a> develops
-the FedGVI core and the recovery limits; <a class="xref" href="index.html#sec:formalism">Section 9</a> states the numbered
-recovery theorems and the expected-free-energy identity; <a class="xref" href="index.html#sec:methods-experimental-design">Section 8.22</a>
-fixes the configuration; <a class="xref" href="index.html#sec:results">Section 10</a> reports the 9 studies,
-beginning with the recovery checks (<a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>).</p>
-<p><a class="xref" href="index.html#sec:discussion">Section 11</a> and <a class="xref" href="index.html#sec:conclusion">Section 12</a>
-synthesize; and <a class="xref" href="index.html#sec:reproducibility">Section 13</a> and <a class="xref" href="index.html#sec:limitations-scope">Section 11.15</a>
+<p>The remainder of the paper proceeds as follows. <span
+class="citation" data-cites="sec:methods">[@sec:methods]</span> develops
+the FedGVI core and the recovery limits; <span class="citation"
+data-cites="sec:formalism">[@sec:formalism]</span> states the numbered
+recovery theorems and the expected-free-energy identity; <span
+class="citation"
+data-cites="sec:methods-experimental-design">[@sec:methods-experimental-design]</span>
+fixes the configuration; <span class="citation"
+data-cites="sec:results">[@sec:results]</span> reports the 9 studies,
+beginning with the recovery checks (<span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>).</p>
+<p><span class="citation"
+data-cites="sec:discussion">[@sec:discussion]</span> and <span
+class="citation" data-cites="sec:conclusion">[@sec:conclusion]</span>
+synthesize; and <span class="citation"
+data-cites="sec:reproducibility">[@sec:reproducibility]</span> and <span
+class="citation"
+data-cites="sec:limitations-scope">[@sec:limitations-scope]</span>
 document determinism, scope, limitations, and the standing of each
 robustness axis.</p>
 </main>

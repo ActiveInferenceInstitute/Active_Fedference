@@ -663,20 +663,21 @@ states, observations, actions, and hierarchy</h2>
 (Study 4) — run on one shared sentinel world (Studies 5–7 use its moving
 and hierarchical variants): a discrete sentinel partially-observable
 Markov decision process (POMDP) using the categorical world structure
-illustrated by Friston et al. <span class="citation">(Friston et al. 2024)</span>, Figures 1 and
+illustrated by Friston et al. [friston2024federated], Figures 1 and
 4.</p>
 <p>We adopt the discrete-state active-inference formulation that the
 community has standardized around — the categorical <span
 class="math inline">\(A/B/C/D_0\)</span> generative model of da Costa et
-al. <span class="citation">(Da Costa et al. 2020)</span>, the same object the <code>pymdp</code>
-<span class="citation">(Heins et al. 2022)</span> and RxInfer <span class="citation">(Bagaev et al. 2023)</span> toolboxes operate
+al. [dacosta2020active], the same object the <code>pymdp</code>
+[heins2022pymdp] and RxInfer [bagaev2023rxinfer] toolboxes operate
 on.</p>
 <p>We reimplement it in pure NumPy in <code>pomdp.py</code> so the
 colony, its sensors, and its dynamics are exactly the ones the analysis
 executes.</p>
 <p>A colony of sentinels watches a single hidden creature whose location
 is the shared latent factor they federate beliefs about.</p>
-<p>The structural map in <a class="xref" href="index.html#fig:generative-model-schema">Figure 7</a>
+<p>The structural map in <span class="citation"
+data-cites="fig:generative-model-schema">[@fig:generative-model-schema]</span>
 follows the same generative-model vocabulary while making the
 implementation boundary visible: Panel A shows what one agent actually
 sees — one noisy categorical report over the 9 possible locations —
@@ -724,14 +725,18 @@ factor</h2>
 square grid of side <span class="math inline">\(L\)</span>, giving <span
 class="math inline">\(n_s = L^2\)</span> location states. Our sentinel
 world uses the <span class="math inline">\(3\times 3\)</span>
-cardinality illustrated in Friston et al. <span class="citation">(Friston et al. 2024)</span>, Fig.
+cardinality illustrated in Friston et al. [friston2024federated], Fig.
 1, so <span class="math inline">\(n_s = 9\)</span> — the cardinality
 <code>pomdp.N_LOCATIONS</code> exposes and
 <code>experiment_config</code> carries as <code>n_locations</code>.</p>
 <p>This single location factor is precisely the latent the colony
-gossips about: it is the shared argument of the log-linear pool (<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>) and of
-every belief-sharing round (<a class="xref" href="index.html#eq:belief-round">Eq. (14)</a>). Fixing one
-hidden factor keeps the recovery limits of <a class="xref" href="index.html#sec:formalism">Section 9</a> closed-form and
+gossips about: it is the shared argument of the log-linear pool (<span
+class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>) and of
+every belief-sharing round (<span class="citation"
+data-cites="eq:belief-round">[@eq:belief-round]</span>). Fixing one
+hidden factor keeps the recovery limits of <span class="citation"
+data-cites="sec:formalism">[@sec:formalism]</span> closed-form and
 exactly testable, rather than approximated.</p>
 <h2 id="sec:methods-abcd">Four categorical tensors: likelihood,
 transitions, preferences, priors</h2>
@@ -757,7 +762,8 @@ A_{o s} &amp;= \frac{1-\text{acuity}}{n_s-1}
 &amp;&amp; \text{if }o\neq s,\\
 \sum_o A_{o s} &amp;= 1.
 \end{aligned}\]</span> {#eq:observation-likelihood}</p>
-<p>The acuity in <a class="xref" href="index.html#eq:observation-likelihood">Eq. (15)</a>
+<p>The acuity in <span class="citation"
+data-cites="eq:observation-likelihood">[@eq:observation-likelihood]</span>
 tunes how peaked the sensor is: high acuity gives a near-diagonal <span
 class="math inline">\(A\)</span> that pins the creature; the
 belief-sharing study deliberately runs the colony at the low acuity
@@ -790,7 +796,8 @@ class="math inline">\(C\)</span>.</strong> The sentinel prefers to
 log-preference vector of shape <span class="math inline">\((n_o,
 1)\)</span> with a positive bump on the center outcome and zero
 elsewhere. The preferred-outcome distribution that the
-expected-free-energy decomposition of <a class="xref" href="index.html#sec:methods-learning">Section 8.15</a> uses is
+expected-free-energy decomposition of <span class="citation"
+data-cites="sec:methods-learning">[@sec:methods-learning]</span> uses is
 <span class="math inline">\(p_C(o) =
 \mathrm{softmax}(C)[o]\)</span>.</p>
 <p><strong>Initial prior <span
@@ -798,7 +805,9 @@ class="math inline">\(D_0\)</span>.</strong> The creature is believed to
 start at the grid center, so <span class="math inline">\(D_0\)</span> of
 shape <span class="math inline">\((n_s, 1)\)</span> places unit mass on
 the center cell. <span class="math inline">\(D_0\)</span> enters state
-inference as the log-prior of the one-step variational update (<a class="xref" href="index.html#eq:state-inference">Eq. (16)</a> below).</p>
+inference as the log-prior of the one-step variational update (<span
+class="citation"
+data-cites="eq:state-inference">[@eq:state-inference]</span> below).</p>
 <p>The columns-are-pmfs invariant is not assumed — it is pinned by
 ISC-15, which checks that every column of <span
 class="math inline">\(A\)</span> and of each <span
@@ -807,7 +816,7 @@ class="math inline">\(B_{\cdot\,\cdot\,u}\)</span> sums to one.</p>
 inference in the grid world</h2>
 <p>Given an observation <span class="math inline">\(o\)</span>, a
 sentinel forms a posterior over the creature’s location by a single
-softmax step (Friston et al. <span class="citation">(Friston et al. 2024)</span>, Eq. 4): the
+softmax step (Friston et al. [friston2024federated], Eq. 4): the
 log-prior plus the additive log-likelihood message, summed over any
 conditionally independent modalities <span
 class="math inline">\(m\)</span>,</p>
@@ -822,7 +831,8 @@ class="math inline">\(m\)</span>,</p>
 is the row of <span class="math inline">\(A_m\)</span> that the observed
 outcome selects; summing messages over modalities makes each modality an
 additive evidence term — the categorical product-of-experts. The
-companion variational free energy, the scalar <a class="xref" href="index.html#eq:state-inference">Eq. (16)</a> minimizes,
+companion variational free energy, the scalar <span class="citation"
+data-cites="eq:state-inference">[@eq:state-inference]</span> minimizes,
 is</p>
 <p><span class="math display">\[\begin{aligned}
 F[q]
@@ -835,26 +845,35 @@ F[q]
 &amp;= \mathrm{KL}\big(q \,\|\, D_0\big)
    - \mathbb{E}_q\!\big[\textstyle\sum_m \ln A_m[o_m, s]\big].
 \end{aligned}\]</span> {#eq:variational-free-energy}</p>
-<p>reported in nats. The one-step posterior of <a class="xref" href="index.html#eq:state-inference">Eq. (16)</a> is its
+<p>reported in nats. The one-step posterior of <span class="citation"
+data-cites="eq:state-inference">[@eq:state-inference]</span> is its
 unique minimizer, where <span class="math inline">\(F\)</span> equals
 the negative log model evidence.</p>
 <p>Both live in <code>belief_updating.infer_states</code> and
-<code>belief_updating.vfe</code>, and the free energy of <a class="xref" href="index.html#eq:variational-free-energy">Eq. (17)</a>
+<code>belief_updating.vfe</code>, and the free energy of <span
+class="citation"
+data-cites="eq:variational-free-energy">[@eq:variational-free-energy]</span>
 is the quantity the communicating-versus-incommunicado colony comparison
-of <a class="xref" href="index.html#sec:methods-experimental-design">Section 8.22</a>
+of <span class="citation"
+data-cites="sec:methods-experimental-design">[@sec:methods-experimental-design]</span>
 scores.</p>
 <p>This inference step is not a separate mechanism bolted onto the
 colony: it is the <span class="math inline">\(L=\mathrm{NLL}\)</span>,
-learning-rate-1 special case of the generalized-Bayes posterior <a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a>,
+learning-rate-1 special case of the generalized-Bayes posterior <span
+class="citation" data-cites="eq:gen-bayes">[@eq:gen-bayes]</span>,
 reusing the same locked softmax.</p>
 <p>That client identity recovers the stated categorical Bayes substrate
-at its trusting limits. The separate server identity in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>
+at its trusting limits. The separate server identity in <span
+class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>
 then yields the project log-linear pool under its qualified Eq. 7
 message-combination bridge; together these do not recover the complete
-Friston protocol (<a class="xref" href="index.html#sec:formalism">Section 9</a>).</p>
+Friston protocol (<span class="citation"
+data-cites="sec:formalism">[@sec:formalism]</span>).</p>
 <h2 id="sec:methods-pomdp-loop">Hidden-state to action loop: the POMDP
 substrate</h2>
-<p>The categorical POMDP loop in <a class="xref" href="index.html#fig:pomdp-loop">Figure 8</a> separates the
+<p>The categorical POMDP loop in <span class="citation"
+data-cites="fig:pomdp-loop">[@fig:pomdp-loop]</span> separates the
 common latent-state substrate from the federation transport. In the
 sentinel interpretation, an agent is a location-sensitive observer: the
 hidden state is one of 9 cells, the private outcome is a noisy

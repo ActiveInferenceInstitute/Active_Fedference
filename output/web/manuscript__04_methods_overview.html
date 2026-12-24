@@ -662,7 +662,8 @@ mjx-container[display="true"] {
 <p>This section develops the federated generalized variational inference
 (FedGVI) core in the discrete-categorical setting and defines its
 primitives. Their recovery limits are stated as numbered theorems in
-<a class="xref" href="index.html#sec:formalism">Section 9</a>. Every belief here is
+<span class="citation"
+data-cites="sec:formalism">[@sec:formalism]</span>. Every belief here is
 a categorical pmf — a non-negative vector summing to one — so the
 generalized-variational-inference machinery reduces to closed forms that
 are exactly testable.</p>
@@ -670,28 +671,34 @@ are exactly testable.</p>
 names the module and the identity that pins each claim.</p>
 <p>The active-inference community has built a rich apparatus for
 federated belief sharing: discrete-state-space agents that broadcast
-posteriors and fuse them into a consensus <span class="citation">(Da Costa et al. 2020; Friston et al. 2024)</span>, message-passing toolboxes that make exact-Bayes
-inference scalable <span class="citation">(Heins et al. 2022; Bagaev et al. 2023)</span>, and collective
+posteriors and fuse them into a consensus [dacosta2020active;
+friston2024federated], message-passing toolboxes that make exact-Bayes
+inference scalable [heins2022pymdp; bagaev2023rxinfer], and collective
 and multi-agent formulations in which ensembles coordinate by sharing
-observations and beliefs <span class="citation">(Heins et al. 2024; Albarracin et al. 2022; Kaufmann et al. 2021)</span>.</p>
+observations and beliefs [heins2023collective; albarracin2022epistemic;
+kaufmann2021collective].</p>
 <p>We accept that apparatus and extend it. Among the active-inference
 sources reviewed here, the consensus rules are exact-Bayes and trusting,
 without an account of an ensemble member that is misspecified or
 adversarial.</p>
 <p>Outside active inference, the federated-learning and robust-Bayes
 literatures address important parts of that question — decentralized
-aggregation <span class="citation">(McMahan et al. 2017)</span>, partitioned and federated
-variational inference <span class="citation">(Ashman et al. 2022; Bui et al. 2018)</span>, and
-generalized, robustness-bearing Bayesian updating <span class="citation">(Bissiri et al. 2016; Knoblauch et al. 2022; Basu et al. 1998; Zhang and Sabuncu 2018)</span>. Among
+aggregation [mcmahan2017communication], partitioned and federated
+variational inference [ashman2022partitioned; bui2018partitioned], and
+generalized, robustness-bearing Bayesian updating [bissiri2016general;
+knoblauch2022generalized; basu1998robust; zhang2018generalized]. Among
 the sources reviewed here, that apparatus has not been carried into the
 generative-model-bearing, action-selecting POMDP setting. The
 methodology below is the bridge.</p>
-<p>It federates the FedGVI objective <span class="citation">(Mildner et al. 2025)</span> per agent
+<p>It federates the FedGVI objective [mildner2025fedgvi] per agent
 inside an active-inference ensemble, proves the standard-Bayes client
 limits, and tests the project-local zero-robustness log-linear-pool
-identity. Under the qualified categorical bridge of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+identity. Under the qualified categorical bridge of <span
+class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 that pool specializes Eq. 7’s message-combination term rather than the
-complete source protocol. <a class="xref" href="index.html#fig:system-overview">Figure 5</a>
+complete source protocol. <span class="citation"
+data-cites="fig:system-overview">[@fig:system-overview]</span>
 illustrates the three-axis architecture and the recovery hierarchy.</p>
 <h2 id="sec:method-protocol">Federation protocol: local update, server
 fusion, broadcast</h2>
@@ -731,12 +738,14 @@ from the emerging consensus; this heuristic is a complementary device
 whose positive formal property is recovery of the naive consensus in its
 trusting limit, while a scoped proposition rejects one declared
 separable objective class.</p>
-<p><a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a> holds
+<p><span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span> holds
 this boundary; no figure, table, or sentence in this work grants the
 server-side heuristic the per-agent FedGVI guarantee.</p>
 <h2 id="sec:method-notation">Notation for beliefs, losses, and
 divergences</h2>
-<p>The authoritative symbol and API contract is <a class="xref" href="index.html#sec:supp-notation">Section 17</a>. In the main
+<p>The authoritative symbol and API contract is <span class="citation"
+data-cites="sec:supp-notation">[@sec:supp-notation]</span>. In the main
 text, <span class="math inline">\(q_n(s)\)</span> denotes agent <span
 class="math inline">\(n\)</span>’s local posterior, <span
 class="math inline">\(q(s)\)</span> the global consensus, and <span
@@ -761,19 +770,28 @@ notation supplement also defines the seed/trial nesting and all
 statistical quantities used below.</p>
 <p>The study is run over a fixed ensemble of 7 agents sharing a factor
 of 9 locations, with all randomness seeded at 0; the full per-study
-configuration is tabulated in <a class="xref" href="index.html#tbl:study_params">Table 2</a>. As an
+configuration is tabulated in <span class="citation"
+data-cites="tbl:study_params">[@tbl:study_params]</span>. As an
 independent generative-model-free baseline, we also implement FedGVI in
 a deterministic MLP complement trained with the density-power <span
 class="math inline">\(\beta\)</span>-loss — generalized variational
-inference with a point-mass variational family (<a class="xref" href="index.html#sec:results-baseline">Section 10.6</a>).</p>
+inference with a point-mass variational family (<span class="citation"
+data-cites="sec:results-baseline">[@sec:results-baseline]</span>).</p>
 <p>The remaining methodology subsections develop each primitive in turn:
-the generalized-Bayes update and its recovery to standard Bayes (<a class="xref" href="index.html#sec:method-genbayes">Section 8.3</a>), the
-divergence family and its KL limit (<a class="xref" href="index.html#sec:method-divergences">Section 8.6</a>)
-and the robust loss family and its NLL limit (<a class="xref" href="index.html#sec:method-losses">Section 8.7</a>), the
-aggregation identity (<a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>),
-the lift to a belief-sharing round (<a class="xref" href="index.html#sec:method-belief-sharing">Section 8.9</a>),
+the generalized-Bayes update and its recovery to standard Bayes (<span
+class="citation"
+data-cites="sec:method-genbayes">[@sec:method-genbayes]</span>), the
+divergence family and its KL limit (<span class="citation"
+data-cites="sec:method-divergences">[@sec:method-divergences]</span>)
+and the robust loss family and its NLL limit (<span class="citation"
+data-cites="sec:method-losses">[@sec:method-losses]</span>), the
+aggregation identity (<span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>),
+the lift to a belief-sharing round (<span class="citation"
+data-cites="sec:method-belief-sharing">[@sec:method-belief-sharing]</span>),
 and the paired statistics that earn every “robust beats naive” verdict
-(<a class="xref" href="index.html#sec:methods-statistics">Section 8.27</a>).</p>
+(<span class="citation"
+data-cites="sec:methods-statistics">[@sec:methods-statistics]</span>).</p>
 </main>
 </body>
 </html>

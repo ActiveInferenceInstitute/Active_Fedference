@@ -665,16 +665,18 @@ generator from analysis outputs produced by
 <code>src/fedference/experiments/</code> — no number is transcribed by
 hand.</p>
 <p>The studies implement categorical source-mechanism analogues of the
-colony belief-sharing scenario <span class="citation">(Friston et al. 2024)</span> and add the
+colony belief-sharing scenario [friston2024federated] and add the
 contaminated-sentinel robustness sweep and the federated neural-network
 baseline that are this paper’s robust-federated-learning contribution.
 All runs are deterministic under seed 0.</p>
 <p>We lead with the recovery limits, not with a study, because they are
 what makes the studies a single coherent system rather than a collection
-of unrelated experiments. The generalized-Bayes machinery of <a class="xref" href="index.html#sec:methods">Section 8</a> contains
+of unrelated experiments. The generalized-Bayes machinery of <span
+class="citation" data-cites="sec:methods">[@sec:methods]</span> contains
 the standard-Bayes client corner, while the server has the exact
 project-local zero-robustness log-linear-pool identity.</p>
-<p>Under the explicit bridge in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+<p>Under the explicit bridge in <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 that pool is a categorical specialization of Eq. 7’s message-combination
 term rather than the complete source protocol. We verify those limited
 identities to machine precision before reporting anything built on top
@@ -686,8 +688,12 @@ standard Bayes at the KL/NLL/<span
 class="math inline">\(\beta\to0\)</span> and <span
 class="math inline">\(q_{\text{loss}}\to0\)</span> limits plus the
 project-local server recovery to the log-linear pool at <span
-class="math inline">\(c=0\)</span> — the scoped claims of <a class="xref" href="index.html#sec:formalism">Section 9</a>
-(Corollary <a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a>, <a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>, <a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>).</p>
+class="math inline">\(c=0\)</span> — the scoped claims of <span
+class="citation" data-cites="sec:formalism">[@sec:formalism]</span>
+(Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>, Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>).</p>
 <p>These are not figures but exact equalities, pinned by the locked core
 test suite.</p>
 <p>Under the theorem’s shared-support, posterior-log-potential, and
@@ -704,25 +710,35 @@ recovery band, which is exactly <span class="math inline">\(0\)</span>
 where the implementation evaluates the closed form at the limit (the
 Rényi/loss switch) and otherwise a tiny floating-point residual:</p>
 <p><strong>Server recovery.</strong> The server-side aggregator at zero
-robustness equals the log-linear pool (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>, <a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>):
+robustness equals the log-linear pool (<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>, Theorem
+<span class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>):
 maximum absolute deviation 0. This is the <em>naive-recovery</em> limit
 of the server-side heuristic — the only property proven for that axis
-(see <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>).</p>
+(see <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>).</p>
 <p><strong>Posterior recovery.</strong> The generalized posterior under
 the KL divergence and the NLL loss equals the closed-form prior<span
-class="math inline">\(\times\)</span>likelihood Bayes posterior (<a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a>, Corollary
-<a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a>):
+class="math inline">\(\times\)</span>likelihood Bayes posterior (<span
+class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span>, Corollary
+<span class="math inline">\(\ref{cor:closed-form-bayes}\)</span>):
 maximum absolute deviation 5.55e-17.</p>
 <p><strong>Divergence recovery.</strong> The Rényi divergence recovers
-KL as <span class="math inline">\(\alpha\to1\)</span> (<a class="xref" href="index.html#eq:renyi-limit">Eq. (6)</a>,
-<a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>):
+KL as <span class="math inline">\(\alpha\to1\)</span> (<span
+class="citation" data-cites="eq:renyi-limit">[@eq:renyi-limit]</span>,
+Lemma <span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>):
 residual 0.</p>
 <p><strong>Loss recoveries.</strong> The <span
 class="math inline">\(\beta\)</span>-loss recovers the NLL as <span
-class="math inline">\(\beta\to 0\)</span> (<a class="xref" href="index.html#eq:beta-loss">Eq. (7)</a>, <a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>):
+class="math inline">\(\beta\to 0\)</span> (<span class="citation"
+data-cites="eq:beta-loss">[@eq:beta-loss]</span>, Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>):
 residual 0. The robust categorical cross-entropy recovers the NLL as
-<span class="math inline">\(q_{\text{loss}}\to 0\)</span> (<a class="xref" href="index.html#eq:rcce-loss">Eq. (8)</a>,
-<a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>):
+<span class="math inline">\(q_{\text{loss}}\to 0\)</span> (<span
+class="citation" data-cites="eq:rcce-loss">[@eq:rcce-loss]</span>,
+Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>):
 residual 0.</p>
 <p>Because the Rényi divergence and the two categorical losses switch to
 their exact closed form inside narrow numerical-stability bands around
@@ -751,25 +767,35 @@ the switch band. The verification is in
 standard-Bayes limit, not merely that the implementation switches to it
 exactly at the corner.</p>
 <p>The first residual is the naive-aggregate limit of the
-<em>server-side</em> heuristic (<a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>); the
+<em>server-side</em> heuristic (Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>); the
 latter four are the per-agent generalized-Bayes recoveries (Corollary
-<a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a> +
-<a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>) and the
-divergence-family recovery in the Rényi limit (<a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>, <a class="xref" href="index.html#eq:renyi-limit">Eq. (6)</a>)
+<span class="math inline">\(\ref{cor:closed-form-bayes}\)</span> +
+Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>) and the
+divergence-family recovery in the Rényi limit (Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, <span
+class="citation" data-cites="eq:renyi-limit">[@eq:renyi-limit]</span>)
 that define the theorem-bearing FedGVI axis under matching
 assumptions.</p>
 <p>Keeping the three axes distinct at the level of the recovery limits
-is what lets the robustness claims of <a class="xref" href="index.html#sec:results-robustness">Section 10.5</a> and
-<a class="xref" href="index.html#sec:results-baseline">Section 10.6</a> rest on
+is what lets the robustness claims of <span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span> and
+<span class="citation"
+data-cites="sec:results-baseline">[@sec:results-baseline]</span> rest on
 the per-agent axis without leaning on the heuristic.</p>
 <p>283 of 287 acceptance criteria are verified. The pure-NumPy/SciPy
-core carries project test coverage of 92.41% (gate <span
+core carries project test coverage of 92.42% (gate <span
 class="math inline">\(\ge 90\%\)</span>), with every stochastic step
 threaded through a single seeded <code>np.random.default_rng(0)</code>.
-<a class="xref" href="index.html#sec:reproducibility">Section 13</a> records
+<span class="citation"
+data-cites="sec:reproducibility">[@sec:reproducibility]</span> records
 the full environment fingerprint, and the expected-free-energy identity
 that underwrites the active-inference substrate is proven and visualized
-in <a class="xref" href="index.html#sec:formalism-efe">Section 9.2</a> (<a class="xref" href="index.html#fig:efe-decomp">Figure 11</a>).</p>
+in <span class="citation"
+data-cites="sec:formalism-efe">[@sec:formalism-efe]</span> (<span
+class="citation"
+data-cites="fig:efe-decomp">[@fig:efe-decomp]</span>).</p>
 </main>
 </body>
 </html>

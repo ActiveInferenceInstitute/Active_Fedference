@@ -669,18 +669,28 @@ simulation evidence.</p>
 <h2 id="sec:discussion-limit">The recovery limit is the formal
 anchor</h2>
 <p>The coherence of the framework rests on the KL/NLL client limits and
-the zero-robustness project-pool identity (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>, <a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a>). This is an
+the zero-robustness project-pool identity (<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>, <span
+class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span>). This is an
 identity of the stated categorical implementation, not an asymptotic
 claim about every generalized Bayesian model or a reconstruction of the
 complete source protocol.</p>
-<p>The server aggregator returns the log-linear pool (<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>) with
+<p>The server aggregator returns the log-linear pool (<span
+class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>) with
 maximum deviation 0; the generalized posterior returns the closed-form
 Bayes update with deviation 5.55e-17; and the Rényi divergence, <span
 class="math inline">\(\beta\)</span>-loss, and robust cross-entropy
 recover their KL/NLL limits with residuals 0, 0, and 0.</p>
-<p><a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>,
-Corollary <a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a>, <a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>, and <a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>
-state the formal limits; the recovery checks in <a class="xref" href="index.html#sec:results-recovery">Section 10.1</a> are the
+<p>Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>,
+Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>, Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, and Proposition
+<span class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>
+state the formal limits; the recovery checks in <span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span> are the
 executable falsification harness.</p>
 <h2 id="sec:discussion-joint">What the study suite jointly shows</h2>
 <p>Read together, the suite separates into two kinds of result:
@@ -692,13 +702,21 @@ travel and which are tied to the declared world.</p>
 analogue, the paired difference <span class="math inline">\(\Delta \bar
 F=\bar F_{\text{solo}}-\bar F_{\text{share}}\)</span> is 3.3109 nats, so
 its positive sign indicates lower mean free energy with communication
-(<a class="xref" href="index.html#sec:results-belief_sharing">Section 10.2</a>,
-<a class="xref" href="index.html#fig:free-energy">Figure 12</a>). Seeds are the
+(<span class="citation"
+data-cites="sec:results-belief_sharing">[@sec:results-belief_sharing]</span>,
+<span class="citation"
+data-cites="fig:free-energy">[@fig:free-energy]</span>). Seeds are the
 independent unit; agents remain nested within seed.</p>
-<p>Dirichlet learning reduces KL from 3.4231 to 0.0027 nats (<a class="xref" href="index.html#sec:results-language">Section 10.3</a>, <a class="xref" href="index.html#fig:language-kl">Figure 14</a>). The configured
+<p>Dirichlet learning reduces KL from 3.4231 to 0.0027 nats (<span
+class="citation"
+data-cites="sec:results-language">[@sec:results-language]</span>, <span
+class="citation"
+data-cites="fig:language-kl">[@fig:language-kl]</span>). The configured
 BMR sign control favors redundant-column pruning and rejects the
-supported-column reduction (<a class="xref" href="index.html#sec:results-emergence">Section 10.4</a>,
-<a class="xref" href="index.html#fig:emergence-bmr">Figure 15</a>). These are
+supported-column reduction (<span class="citation"
+data-cites="sec:results-emergence">[@sec:results-emergence]</span>,
+<span class="citation"
+data-cites="fig:emergence-bmr">[@fig:emergence-bmr]</span>). These are
 bounded mechanistic checks, not exact source-protocol replications or
 general structure-discovery results.</p>
 <p>Study 4 steps away from the corner by holding the hidden state and
@@ -709,8 +727,10 @@ are similar to or slightly below the standard pool at low contamination,
 then the selected pooled display member separates in its favor under
 severe contamination.</p>
 <p>At the largest swept rate, AR reaches 0.9880 against 0.6928 for the
-standard pool (<a class="xref" href="index.html#tbl:robustness_sweep">Table 3</a>; the
-sweep plot in <a class="xref" href="index.html#fig:robustness-sweep">Figure 16</a> shows
+standard pool (<span class="citation"
+data-cites="tbl:robustness_sweep">[@tbl:robustness_sweep]</span>; the
+sweep plot in <span class="citation"
+data-cites="fig:robustness-sweep">[@fig:robustness-sweep]</span> shows
 the separate matched-trial gallery colony, whose largest-rate separation
 is smaller).</p>
 <p>This regime dependence is a result, not a nuisance to be hidden:
@@ -720,7 +740,8 @@ the declared contamination is severe.</p>
 conditional half of that split rather than adding further corner checks,
 and they are reported with their negative contrasts intact.
 Communication is not uniformly beneficial: the cross-study summary
-(<a class="xref" href="index.html#fig:cross-study-summary">Figure 33</a>)
+(<span class="citation"
+data-cites="fig:cross-study-summary">[@fig:cross-study-summary]</span>)
 reports each study’s federation headline signed contrast or estimand in
 its native units. Its intervals come from the separate harmonized
 seed-level rerun, including rows whose primary figure is a deterministic
@@ -730,7 +751,9 @@ two-level hierarchical rows are approximately zero.</p>
 mildly costly when the agents already agree.</p>
 <p>Adding hierarchical depth is held to the same standard — the
 two-level stack does not beat the flat baseline on location accuracy
-(the paired gap is a small, statistically reliable cost) (<a class="xref" href="index.html#sec:results-hierarchical">Section 17.9</a>),
+(the paired gap is a small, statistically reliable cost) (<span
+class="citation"
+data-cites="sec:results-hierarchical">[@sec:results-hierarchical]</span>),
 earning its place only by additionally resolving the context latent
 above chance.</p>
 <p>The joint lesson is therefore not that federation or depth is always
@@ -747,9 +770,9 @@ adaptive adversaries, or real deployments.</p>
 seed-level summaries, so clients and within-seed trials are not silently
 counted as independent replicates.</p>
 <p>This follows simulation study guidance to declare the estimand and
-Monte Carlo unit explicitly <span class="citation">(Morris et al. 2019; Koehler et al. 2009)</span>, and
+Monte Carlo unit explicitly [morris2019simulation; koehler2009mcse], and
 the bootstrap interval follows the declared resampling unit rather than
-treating nested observations as a flat sample <span class="citation">(Loy and Korobova 2021)</span>.</p>
+treating nested observations as a flat sample [loy2021lmeresampler].</p>
 <p>The consequence is a more informative claim boundary. The sweep
 supports a conditional statement about this contamination mechanism and
 these categorical beliefs; it does not establish universal Byzantine
@@ -764,12 +787,14 @@ deterministic tie-break are reported separately.</p>
 study must vary.</p>
 <h2 id="sec:discussion-verdict">The robustness comparison is conditional
 and statistically qualified</h2>
-<p>The headline comparison is computed by the statistics module (<a class="xref" href="index.html#sec:results-verdict">Section 10.5.2</a>), not
+<p>The headline comparison is computed by the statistics module (<span
+class="citation"
+data-cites="sec:results-verdict">[@sec:results-verdict]</span>), not
 typed into the prose. Across 960 matched trial replicates nested within
 the fixed seeded world at contamination rate 0.800, each robust server
 member is compared with the standard pool by a Wilcoxon signed-rank test
-<span class="citation">(Wilcoxon 1945)</span> and the declared family of p-values is adjusted
-by Benjamini–Hochberg FDR <span class="citation">(Benjamini and Hochberg 1995)</span>.</p>
+[wilcoxon1945individual] and the declared family of p-values is adjusted
+by Benjamini–Hochberg FDR [benjamini1995controlling].</p>
 <p>A method wins only when the adjusted null is rejected and its effect
 is positive, here at <span class="math inline">\(q = 1.11 \times
 10^{-158}\)</span> with effect size 1.0000 (large). The observed-effect
@@ -787,24 +812,31 @@ separately and do not treat the primary trial count as a population of
 independent worlds. These qualifications make the verdict narrower, but
 also make it reproducible and falsifiable.</p>
 <h2 id="sec:discussion-axes">Three robustness axes remain separate</h2>
-<p>The authoritative theorem–heuristic–objective taxonomy is <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>. The
+<p>The authoritative theorem–heuristic–objective taxonomy is <span
+class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>. The
 results preserve it: the client theorem remains source-conditional
-<span class="citation">(Mildner et al. 2025)</span>, <code>robust_aggregate</code> carries only its
+[mildner2025fedgvi], <code>robust_aggregate</code> carries only its
 proved recovery identity plus conditional empirical contrasts, and
 <code>variational_aggregate</code> carries the stated objective and
 raw-weight bound. No figure or statistic moves a guarantee between these
-operators; <a class="xref" href="index.html#sec:limitations">Section 11.13</a> records the
+operators; <span class="citation"
+data-cites="sec:limitations">[@sec:limitations]</span> records the
 complete boundary.</p>
-<p>The map in <a class="xref" href="index.html#fig:evidence-replication-map">Figure 9</a>
+<p>The map in <span class="citation"
+data-cites="fig:evidence-replication-map">[@fig:evidence-replication-map]</span>
 is the compact ledger for that separation. Its fourteen rows align
 headline result families and public boundaries with their estimands and
 independent units, while its nesting strip prevents seeds, trials,
 agents, and ordered states from being treated as interchangeable
 evidence. Exact estimates and intervals remain in their typed reports
-and the native-unit cross-study summary (<a class="xref" href="index.html#fig:cross-study-summary">Figure 33</a>).</p>
+and the native-unit cross-study summary (<span class="citation"
+data-cites="fig:cross-study-summary">[@fig:cross-study-summary]</span>).</p>
 <h2 id="sec:discussion-tempered">Accuracy and effective-weight control
 can be traded explicitly</h2>
-<p>The <span class="math inline">\(F_\lambda\)</span> family (<a class="xref" href="index.html#sec:supp-tempered">Section 15.5</a>) supplies
+<p>The <span class="math inline">\(F_\lambda\)</span> family (<span
+class="citation"
+data-cites="sec:supp-tempered">[@sec:supp-tempered]</span>) supplies
 empirical grid evidence that accuracy and effective-weight control need
 not be a fixed binary choice within the tested objective family. At
 <span class="math inline">\(\lambda = 1.0\)</span> the implementation

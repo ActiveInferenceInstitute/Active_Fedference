@@ -661,22 +661,25 @@ mjx-container[display="true"] {
 standard pool, heuristic, and variational server</h2>
 <p>The server step lives in <code>aggregation.py</code>, where a
 categorical specialization of the active-inference belief-sharing
-relation <span class="citation">(Friston et al. 2024)</span> and the FedGVI objective
-<span class="citation">(Mildner et al. 2025)</span> meet. Each agent <span
+relation [friston2024federated] and the FedGVI objective
+[mildner2025fedgvi] meet. Each agent <span
 class="math inline">\(n\)</span> broadcasts a categorical local
 posterior <span class="math inline">\(q_n(s)\)</span> over the shared
 latent factor, optionally with a scalar base weight <span
 class="math inline">\(w_n\)</span>.</p>
 <p>Two fusion rules act directly on these broadcasts, and a third — the
-objective-backed <code>variational_aggregate</code> of <a class="xref" href="index.html#sec:method-variational">Section 8.8.2</a> —
+objective-backed <code>variational_aggregate</code> of <span
+class="citation"
+data-cites="sec:method-variational">[@sec:method-variational]</span> —
 refines the second into descent on a stated objective.</p>
 <p>The first is the <strong>log-linear pool</strong>, a project-local
 product-of-experts consensus. In the terminology of opinion pooling it
 is the logarithmic pool, a weighted geometric aggregation rule whose
 Bayesian-coherence assumptions have been studied independently of active
-inference <span class="citation">(Genest and Zidek 1986; Genest et al. 1986; Carvalho et al. 2023)</span>; in machine-learning terms it is the
+inference [genest1986combining; genest1986externally;
+carvalho2023logpooling]; in machine-learning terms it is the
 product-of-experts normalization of local posteriors
-<span class="citation">(Hinton 2002)</span>:</p>
+[hinton2002products]:</p>
 <p><span class="math display">\[\begin{aligned}
 &amp;\operatorname{log\_linear\_pool}(\{q_n\})\\
 &amp;\qquad = \mathrm{softmax}\!\Big(\textstyle\sum_n w_n \log q_n\Big).
@@ -699,7 +702,8 @@ class="math inline">\(s\)</span>, and use declared fixed weights <span
 class="math inline">\(w_n\)</span> that do not depend on the emerging
 consensus (the unweighted case sets each <span
 class="math inline">\(w_n=1\)</span>). Additive constants then cancel
-under softmax, giving exactly <a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>.</p>
+under softmax, giving exactly <span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>.</p>
 <p>This is a categorical posterior-log-potential specialization of the
 source equation’s message-combination term, not a reconstruction of
 source message construction, self-exclusion/cavity policy, scheduling,
@@ -715,12 +719,14 @@ earn a small effective weight and be suppressed in the declared
 diagnostic regimes.</p>
 <p>This independently motivated rule does not transfer FedGVI’s client
 theorem to the server side: it is the <strong>heuristic robustness
-axis</strong> of <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>, distinct
-from the per-agent rigorous axis of <a class="xref" href="index.html#sec:method-losses">Section 8.7</a>.</p>
+axis</strong> of <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>, distinct
+from the per-agent rigorous axis of <span class="citation"
+data-cites="sec:method-losses">[@sec:method-losses]</span>.</p>
 <p>It is also only an analogy to robust federated aggregation methods
 such as divergence-weighted gamma-mean aggregation, geometric-median
 robust aggregation, or Byzantine-tolerant gradient aggregation
-<span class="citation">(Li et al. 2022; Pillutla et al. 2022; Blanchard et al. 2017)</span>. Those methods
+[li2022gammafl; pillutla2022robust; blanchard2017krum]. Those methods
 motivate the risk surface, but they do not supply this rule’s
 guarantee.</p>
 <p>The defining identity is bit-level: at zero robustness the reweighted
@@ -731,10 +737,11 @@ pool is the log-linear pool unchanged.</p>
 <p>This is an exact project-local code identity. Under the stated
 posterior-log-potential assumptions, its right-hand side specializes the
 message-combination term of Eq. 7; the identity itself neither recovers
-nor certifies the complete source protocol <span class="citation">(Friston et al. 2024)</span>.</p>
+nor certifies the complete source protocol [friston2024federated].</p>
 <h3 id="sec:method-message-passing">Protocol map: local updates,
 broadcast, and server fusion</h3>
-<p>The visual map in <a class="xref" href="index.html#fig:message-passing">Figure 6</a> makes the
+<p>The visual map in <span class="citation"
+data-cites="fig:message-passing">[@fig:message-passing]</span> makes the
 protocol boundary explicit: each client updates and broadcasts a
 categorical posterior; the server chooses the standard pool, heuristic,
 or variational route. This is a mechanistic schematic, not an additional
@@ -778,9 +785,9 @@ class="math inline">\(m_n(s)=\log q_n(s)+\kappa_n\)</span>, with
 state-constant <span class="math inline">\(\kappa_n\)</span> and fixed
 <span class="math inline">\(w_n\)</span>. <span
 class="math inline">\(\operatorname{softmax}(\sum_n w_n m_n)\)</span>
-equals (<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>).
+equals (<span class="math inline">\(\ref{eq:log-linear-pool}\)</span>).
 At <span class="math inline">\(c=0\)</span>, the server returns it by
-(<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>). This
+(<span class="math inline">\(\ref{eq:robust-identity}\)</span>). This
 identifies categorical combination and recovery only, not the protocol
 or <span class="math inline">\(c&gt;0\)</span> behavior.</p>
 </div>
@@ -789,43 +796,57 @@ multiplier is <span class="math inline">\(\exp(0)=1\)</span>, the
 iteration is skipped, and the same pool code path returns.</p>
 <div id="cor:closed-form-bayes" class="theorem-box corollary">
 <p><strong>Corollary 2</strong> (Closed-form Bayes recovery). With
-KL/NLL, the posterior of (<a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a>) is the
-prior-times-likelihood product in (<a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a>). Thus
+KL/NLL, the posterior of (<span
+class="math inline">\(\ref{eq:gen-bayes}\)</span>) is the
+prior-times-likelihood product in (<span
+class="math inline">\(\ref{eq:standard-bayes}\)</span>). Thus
 <code>generalized_posterior(KLD, NLL)</code> reproduces Bayes. Under
-<a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>,
+Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>,
 pooling those posteriors specializes Eq. 7’s categorical combination
 term, not its complete protocol.</p>
 </div>
 <p><span class="math display">\[q^\ast(s) \;\propto\;
 \pi_0(s)\,\textstyle\prod_i p(o_i\mid s),\]</span>
 {#eq:standard-bayes}</p>
-<p>Pooling gives the project log-linear pool of <a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>.</p>
+<p>Pooling gives the project log-linear pool of <span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>.</p>
 <p>The largest observed discrepancy between
 <code>robust_aggregate(robustness=0)</code> and
 <code>log_linear_pool</code> is 0 — bit-identical, since the
 zero-robustness branch runs the same code path — and between
 <code>generalized_posterior(KLD, NLL)</code> and the analytic Bayes
 posterior is 5.55e-17, exact to machine precision (about one ULP); both
-are reported in <a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>, so
-<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a> and <a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a> are verified
+are reported in <span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>, so
+<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span> and <span
+class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span> are verified
 identities rather than approximations.</p>
 <p>The honesty contract binds at exactly this point. The recovery
 theorem and its corollary cover only the recovery identity and the
-per-agent rigorous axis of <a class="xref" href="index.html#sec:method-losses">Section 8.7</a>; no statement
+per-agent rigorous axis of <span class="citation"
+data-cites="sec:method-losses">[@sec:method-losses]</span>; no statement
 <em>about <code>robust_aggregate</code></em> transfers a
 bounded-influence guarantee to that divergence-reweighting, whose
 positive property is the <span
-class="math inline">\(\texttt{robustness}=0\)</span> limit of <a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>.</p>
+class="math inline">\(\texttt{robustness}=0\)</span> limit of <span
+class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>.</p>
 <p>A scoped no-go rejects a declared separable objective class without
 supplying a broader objective certificate. The per-agent influence
 weights that the heuristic produces under contamination are
-<em>illustrated</em>, not guaranteed, in <a class="xref" href="index.html#fig:robust-weights">Figure 18</a>. The
-separate <a class="xref" href="index.html#fig:bnn-robustness">Figure 21</a> is an
+<em>illustrated</em>, not guaranteed, in <span class="citation"
+data-cites="fig:robust-weights">[@fig:robust-weights]</span>. The
+separate <span class="citation"
+data-cites="fig:bnn-robustness">[@fig:bnn-robustness]</span> is an
 exploratory generalized-Bayes point-estimate logistic-regression
 baseline comparing joint NLL/L2 and RCCE/L2 configurations. Because both
 loss and shrinkage differ, it does not isolate an RCCE-only effect or
 test the genuine per-client FedGVI property, which remains
-source-conditional in <a class="xref" href="index.html#sec:method-losses">Section 8.7</a>.</p>
+source-conditional in <span class="citation"
+data-cites="sec:method-losses">[@sec:method-losses]</span>.</p>
 <p>The next subsection closes this exact gap on the server side with a
 <em>different</em>, objective-backed aggregator.</p>
 <h3 id="sec:method-variational">Variational aggregation with
@@ -863,7 +884,8 @@ q
 a_n
 &amp;\leftarrow w_n\,\exp\!\big(-c\,\mathrm{CE}(q, q_n)\big).
 \end{aligned}\]</span> {#eq:agg-updates}</p>
-<p>is exact block-coordinate descent on <a class="xref" href="index.html#eq:agg-free-energy">Eq. (12)</a>
+<p>is exact block-coordinate descent on <span class="citation"
+data-cites="eq:agg-free-energy">[@eq:agg-free-energy]</span>
 (<code>variational_aggregate</code>) for <span
 class="math inline">\(c&gt;0\)</span> and <span
 class="math inline">\(\lambda&gt;0\)</span>.</p>
@@ -878,7 +900,8 @@ and its common <span class="math inline">\(H(q)\)</span> term scales all
 raw weights, which changes the entropy of the subsequent unnormalized
 weighted log pool.</p>
 <p>The paired <span class="math inline">\(q\)</span>- and <span
-class="math inline">\(a\)</span>-updates in <a class="xref" href="index.html#eq:agg-updates">Eq. (13)</a> are exact block
+class="math inline">\(a\)</span>-updates in <span class="citation"
+data-cites="eq:agg-updates">[@eq:agg-updates]</span> are exact block
 minimizers of the stated objective; that fact does not derive the
 reverse-KL heuristic.</p>
 <p>Because <span class="math inline">\(F\)</span> is biconvex, we run
@@ -888,15 +911,23 @@ class="math inline">\(F\)</span> among converged starts; otherwise the
 lowest unfinished trace is returned with <code>converged=False</code>)
 so a near-one-hot adversary is not left at the product-of-experts seed
 in the tested contamination regimes — the detail that supports the
-effective-weight diagnostic (<a class="xref" href="index.html#sec:supp-variational">Section 15</a>).</p>
+effective-weight diagnostic (<span class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span>).</p>
 <p>The full derivation, the formal statement (block descent, <span
 class="math inline">\(c\to0\)</span> recovery, and the raw
-effective-weight bound), and the numerical witnesses are in <a class="xref" href="index.html#sec:supp-variational">Section 15</a>; the
-empirical descent and influence collapse are shown in <a class="xref" href="index.html#fig:aggregation-descent">Figure 19</a>
-and <a class="xref" href="index.html#fig:bounded-influence">Figure 20</a> and
-reported in <a class="xref" href="index.html#sec:results-variational">Section 10.5.3</a>.</p>
+effective-weight bound), and the numerical witnesses are in <span
+class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span>; the
+empirical descent and influence collapse are shown in <span
+class="citation"
+data-cites="fig:aggregation-descent">[@fig:aggregation-descent]</span>
+and <span class="citation"
+data-cites="fig:bounded-influence">[@fig:bounded-influence]</span> and
+reported in <span class="citation"
+data-cites="sec:results-variational">[@sec:results-variational]</span>.</p>
 <p>The authoritative notation supplement records the complete objective
-contract in <a class="xref" href="index.html#eq:notation-variational-objective">Eq. (34)</a>.</p>
+contract in <span class="citation"
+data-cites="eq:notation-variational-objective">[@eq:notation-variational-objective]</span>.</p>
 <p>This upgrades the server side from an untracked heuristic to a
 derived generalized-Bayes aggregation with an explicit redescending
 raw-weight property: a single confidently-wrong agent earns raw weight
@@ -912,9 +943,11 @@ flatter than the product-of-experts and does <em>not</em> maximize peak
 point-accuracy. The two server-side rules therefore play complementary,
 never-conflated roles, both reported: the sharp
 <code>robust_aggregate</code> heuristic for accuracy under contamination
-(<a class="xref" href="index.html#sec:results-verdict">Section 10.5.2</a>) and the
+(<span class="citation"
+data-cites="sec:results-verdict">[@sec:results-verdict]</span>) and the
 conservative <code>variational_aggregate</code> for a server-side
-objective with stated weight control (<a class="xref" href="index.html#sec:results-variational">Section 10.5.3</a>).</p>
+objective with stated weight control (<span class="citation"
+data-cites="sec:results-variational">[@sec:results-variational]</span>).</p>
 <p>A temperature parameter <span
 class="math inline">\(\lambda&gt;0\)</span> (controlled by
 <code>entropy_weight</code>, default <span class="math inline">\(\lambda
@@ -923,8 +956,10 @@ class="math inline">\(F_\lambda\)</span>; lower <span
 class="math inline">\(\lambda\)</span> sharpens the variational <span
 class="math inline">\(q\)</span>-block toward a maximizing state for its
 current weighted log pool.</p>
-<p>The tempered family (<a class="xref" href="index.html#sec:supp-tempered">Section 15.5</a>; objective
-<a class="xref" href="index.html#eq:tempered-family">Eq. (30)</a>) recovers
+<p>The tempered family (<span class="citation"
+data-cites="sec:supp-tempered">[@sec:supp-tempered]</span>; objective
+<span class="citation"
+data-cites="eq:tempered-family">[@eq:tempered-family]</span>) recovers
 the full-entropy variational aggregator at <span
 class="math inline">\(\lambda = 1.0\)</span> and has a separately
 implemented deterministic tied-argmax endpoint as <span

@@ -661,7 +661,8 @@ mjx-container[display="true"] {
 recovery checks</h1>
 <h2 id="sec:repro-provenance-map">Producer order, stale invalidation,
 and publication authority</h2>
-<p>The provenance map in <a class="xref" href="index.html#fig:source-render-provenance">Figure 23</a>
+<p>The provenance map in <span class="citation"
+data-cites="fig:source-render-provenance">[@fig:source-render-provenance]</span>
 records the source-owned producer contract rather than inferring it from
 the release manifest. Panel A places the non-sequential fan-in
 dependencies in a labeled matrix, then orders the temporal, gate,
@@ -712,15 +713,20 @@ and project-pool corners</h2>
 <p>The recovery identities are reproducibility checks: the client
 machinery must return to standard Bayes at its KL/NLL loss limits, and
 the server heuristic must return to the project’s log-linear pool at
-zero robustness (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>, <a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a>).</p>
+zero robustness (<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>, <span
+class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span>).</p>
 <p>Under the explicit shared-support, posterior-log-potential, and
-fixed-weight assumptions of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+fixed-weight assumptions of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 that pool specializes Eq. 7’s message-combination term; it does not
 reproduce the complete source protocol. These deviations are computed on
 every build.</p>
 <p><strong>Server recovery:</strong>
 <code>robust_aggregate(robustness=0)</code> versus
-<code>log_linear_pool</code> (<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>) has
+<code>log_linear_pool</code> (<span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>) has
 maximum difference 0.</p>
 <p><strong>Posterior recovery:</strong>
 <code>generalized_posterior(KLD, NLL)</code> versus closed-form Bayes
@@ -735,13 +741,15 @@ while rcce versus NLL as <span class="math inline">\(q_{\text{loss}}\to
 0\)</span> has maximum difference 0.</p>
 <p>Any drift in these limits beyond machine precision would mean the
 robust generalization no longer contains its standard-Bayes client limit
-and project-local log-linear-pool server limit (<a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>) — and
+and project-local log-linear-pool server limit (<span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>) — and
 would fail the core test suite before this certificate could render.</p>
 <p>The certificate covers the recovery identity and the client-side
 result under the cited source theorem’s matching assumptions only; the
 server-side <code>robust_aggregate</code> heuristic is certified here
 for its recovery limit alone, not for any bounded-influence property
-(<a class="xref" href="index.html#sec:limitations">Section 11.13</a>).</p>
+(<span class="citation"
+data-cites="sec:limitations">[@sec:limitations]</span>).</p>
 <p>All code is authored by Daniel Ari Friedman and licensed under the
 MIT license. This is project version 1.1.0.</p>
 </main>

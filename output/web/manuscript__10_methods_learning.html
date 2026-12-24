@@ -662,10 +662,12 @@ and BMR</h2>
 <p>Active-inference agents do more than infer states under a fixed
 model: they learn the parameters of the model, score policies by
 expected free energy, and revise model structure. The active-inference
-community has standardized all three operations <span class="citation">(Da Costa et al. 2020; Smith et al. 2022)</span>, and Friston et al. <span class="citation">(Friston et al. 2024)</span> place them
+community has standardized all three operations [dacosta2020active;
+smith2020active], and Friston et al. [friston2024federated] place them
 at the heart of the federated belief-sharing scenario.</p>
 <p>We reimplement each in closed form so the language-acquisition,
-expected-free-energy, and emergence studies of <a class="xref" href="index.html#sec:methods-experimental-design">Section 8.22</a>
+expected-free-energy, and emergence studies of <span class="citation"
+data-cites="sec:methods-experimental-design">[@sec:methods-experimental-design]</span>
 rest on machine-checkable quantities rather than fitted curves.</p>
 <h2 id="sec:methods-dirichlet">Conjugate Dirichlet learning from
 co-occurrence counts</h2>
@@ -673,7 +675,7 @@ co-occurrence counts</h2>
 class="math inline">\(A\)</span> by placing a Dirichlet prior with
 concentration <span class="math inline">\(a\)</span> on each column and
 updating it conjugately from observation-state co-occurrence counts
-(Friston et al. <span class="citation">(Friston et al. 2024)</span>, their equations 9–12). One
+(Friston et al. [friston2024federated], their equations 9–12). One
 learning step adds the expected sufficient statistics for that step and
 reads off the column-normalized posterior mean,</p>
 <p><span class="math display">\[a \;\leftarrow\; a + \text{counts},
@@ -688,7 +690,8 @@ pseudo-counts, every step adds the co-occurrences it witnessed, and the
 posterior mean is simply the tally renormalized into a categorical.</p>
 <p>Likelihood learning is therefore bookkeeping — accumulate counts,
 then normalize — with no iterative optimization loop.</p>
-<p>We drive <a class="xref" href="index.html#eq:dirichlet-update">Eq. (18)</a> with the
+<p>We drive <span class="citation"
+data-cites="eq:dirichlet-update">[@eq:dirichlet-update]</span> with the
 expected sufficient statistics under the true model — a fixed count
 batch <span class="math inline">\(\text{count\_scale}\cdot
 A^{\star}\)</span> per step, optionally jittered by a seeded generator.
@@ -704,20 +707,24 @@ hidden states,</p>
 \end{aligned}\]</span> {#eq:dirichlet-kl}</p>
 <p>which decreases monotonically toward zero — the standard-Bayes / KL
 fixed point. The learned likelihood always has full support (the
-Dirichlet prior is strictly positive), so <a class="xref" href="index.html#eq:dirichlet-kl">Eq. (19)</a> is finite
+Dirichlet prior is strictly positive), so <span class="citation"
+data-cites="eq:dirichlet-kl">[@eq:dirichlet-kl]</span> is finite
 throughout. ISC-17 pins the monotone-decreasing KL trajectory, and the
-language-acquisition study of <a class="xref" href="index.html#sec:methods-experimental-design">Section 8.22</a>
-reports the descent of <a class="xref" href="index.html#eq:dirichlet-kl">Eq. (19)</a> across 24
+language-acquisition study of <span class="citation"
+data-cites="sec:methods-experimental-design">[@sec:methods-experimental-design]</span>
+reports the descent of <span class="citation"
+data-cites="eq:dirichlet-kl">[@eq:dirichlet-kl]</span> across 24
 steps.</p>
 <p>The implementation also carries the <span
 class="math inline">\(\eta\)</span> forgetting hyperprior of Friston et
-al. <span class="citation">(Friston et al. 2024)</span>, their equation 12: before each conjugate
+al. [friston2024federated], their equation 12: before each conjugate
 addition the running concentration is decayed so the <em>total</em>
 concentration mass saturates at <span
 class="math inline">\(\eta\)</span> rather than growing without bound,
 modeling an agent that stays adaptable instead of becoming infinitely
 confident. With <span class="math inline">\(\eta\)</span> unset the
-classical unbounded accumulation of <a class="xref" href="index.html#eq:dirichlet-update">Eq. (18)</a> is
+classical unbounded accumulation of <span class="citation"
+data-cites="eq:dirichlet-update">[@eq:dirichlet-update]</span> is
 recovered.</p>
 <h2 id="sec:methods-efe">Expected free energy as the action-selection
 objective</h2>
@@ -725,11 +732,15 @@ objective</h2>
 class="math inline">\(\boldsymbol{\pi}\)</span> by its expected free
 energy <span class="math inline">\(G(\boldsymbol{\pi})\)</span>, which
 the active-inference formulation decomposes two equivalent ways (Friston
-et al. <span class="citation">(Friston et al. 2024)</span>, their equation 2): a cost view of risk
+et al. [friston2024federated], their equation 2): a cost view of risk
 plus ambiguity, and a value view of pragmatic plus epistemic value.</p>
-<p>The two views are the same scalar rearranged, stated as <a class="xref" href="index.html#eq:efe-decomposition">Eq. (22)</a> and
-pinned to a zero residual by the algebraic identity <a class="xref" href="index.html#eq:efe-identity">Eq. (23)</a>
-in <a class="xref" href="index.html#sec:formalism">Section 9</a>.</p>
+<p>The two views are the same scalar rearranged, stated as <span
+class="citation"
+data-cites="eq:efe-decomposition">[@eq:efe-decomposition]</span> and
+pinned to a zero residual by the algebraic identity <span
+class="citation" data-cites="eq:efe-identity">[@eq:efe-identity]</span>
+in <span class="citation"
+data-cites="sec:formalism">[@sec:formalism]</span>.</p>
 <p>We compute every term in closed form from the categorical model <span
 class="math inline">\((A, B, C, D_0)\)</span> in
 <code>expected_free_energy.decompose</code>:</p>
@@ -756,16 +767,19 @@ p_C(o)]\)</span> — the utility, exploitation term.</p>
 <span class="math inline">\(H[q_{\boldsymbol{\pi}}(o)] -
 \mathbb{E}_{q(s)}[H[p(o\mid s)]]\)</span> — the expected information
 gain that drives exploration.</p>
-<p>Because there is no sampling, the identity of <a class="xref" href="index.html#eq:efe-identity">Eq. (23)</a> holds to
+<p>Because there is no sampling, the identity of <span class="citation"
+data-cites="eq:efe-identity">[@eq:efe-identity]</span> holds to
 floating-point tolerance; ISC-19 (<code>expected_free_energy</code>)
 pins the residual of the decomposition to zero and pins each term’s
 semantics independently (deterministic likelihoods give zero ambiguity;
 uninformative likelihoods give zero epistemic value; preference-matched
 predictions lower risk).</p>
-<p><a class="xref" href="index.html#fig:efe-decomp">Figure 11</a> visualizes the
+<p><span class="citation"
+data-cites="fig:efe-decomp">[@fig:efe-decomp]</span> visualizes the
 additive cost view and the signed pragmatic/epistemic waterfall
 terminating at <span class="math inline">\(G(\boldsymbol{\pi})\)</span>
-— a deterministic identity (<a class="xref" href="index.html#prop:efe-decomposition">Proposition 7</a>), not a
+— a deterministic identity (Proposition <span
+class="math inline">\(\ref{prop:efe-decomposition}\)</span>), not a
 fitted result.</p>
 <h2 id="sec:methods-bmr">Bayesian model reduction for the configured
 pruning sign control</h2>
@@ -774,8 +788,8 @@ reduction (BMR) scores whether a reduced model — for example one that
 prunes a redundant location column by shrinking its concentration toward
 zero — has more evidence than the full model, <em>without re-running
 inference</em> (Friston &amp; Penny via the post-hoc model optimization
-lineage <span class="citation">(Friston and Penny 2011)</span>; the same Beta-function identity is their
-equation 13 (Friston et al. <span class="citation">(Friston et al. 2024)</span>)).</p>
+lineage [friston2011post]; the same Beta-function identity is their
+equation 13 (Friston et al. [friston2024federated])).</p>
 <p>Because the likelihood is shared, the reduced posterior is available
 in closed form, <span class="math inline">\(\text{reduced\_post} =
 \text{post} + \text{reduced\_prior} - \text{prior}\)</span>, and the
@@ -791,19 +805,22 @@ multivariate Beta functions,</p>
 - \ln\Gamma\!\big(\sum_k a_k\big).
 \end{aligned}\]</span> {#eq:bmr-deltaf}</p>
 <p>computed in <code>bayesian_model_reduction.reduce</code>. A positive
-<span class="math inline">\(\Delta F\)</span> in <a class="xref" href="index.html#eq:bmr-deltaf">Eq. (20)</a> means the reduced
+<span class="math inline">\(\Delta F\)</span> in <span class="citation"
+data-cites="eq:bmr-deltaf">[@eq:bmr-deltaf]</span> means the reduced
 model carries more evidence — the pruned structure was redundant and
 should be adopted; a negative <span class="math inline">\(\Delta
 F\)</span> means the reduction destroyed support the data require.</p>
 <p>When the reduced prior equals the prior the score is identically zero
 in exact algebra, a zero point the suite pins to machine precision
 (ISC-20).</p>
-<p>The configured BMR sign-control study of <a class="xref" href="index.html#sec:methods-experimental-design">Section 8.22</a>
+<p>The configured BMR sign-control study of <span class="citation"
+data-cites="sec:methods-experimental-design">[@sec:methods-experimental-design]</span>
 uses this operation over <span class="math inline">\(n = 4\)</span>
 candidate states. It contrasts a redundant reduction (<span
 class="math inline">\(\Delta F = 3.68\)</span> nats; adopt) with a
 supported one (<span class="math inline">\(\Delta F = -27.67\)</span>
-nats; reject) in <a class="xref" href="index.html#fig:emergence-bmr">Figure 15</a>. This
+nats; reject) in <span class="citation"
+data-cites="fig:emergence-bmr">[@fig:emergence-bmr]</span>. This
 fixed-candidate algebraic comparison is deterministic, so it has no
 resampled sample or bootstrap interval and does not establish structure
 discovery or universal emergence.</p>

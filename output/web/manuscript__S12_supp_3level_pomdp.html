@@ -660,7 +660,9 @@ mjx-container[display="true"] {
 <h2 id="sec:supp-3level">Supplement: N-level hierarchical POMDP
 methods</h2>
 <p>This supplement specifies the generic <span
-class="math inline">\(N\)</span>-level architecture that <a class="xref" href="index.html#sec:results-3level">Section 17.11</a> exercises
+class="math inline">\(N\)</span>-level architecture that <span
+class="citation"
+data-cites="sec:results-3level">[@sec:results-3level]</span> exercises
 at depth three: how the meta-context (L3), context (L2), and location
 (L1) factors are chained through conditioned priors, what the
 declarative <code>LayerSpec</code> interface fixes versus leaves free,
@@ -673,7 +675,8 @@ configuration is empirically evaluated here.</p>
 an N-level hierarchy</h3>
 <p>The 3-level POMDP is built by <code>build_3level_world</code> in the
 <code>fedference.pomdp</code> module. It extends the 2-level
-construction (<a class="xref" href="index.html#sec:supp-hierarchical">Section 17.10</a>) by
+construction (<span class="citation"
+data-cites="sec:supp-hierarchical">[@sec:supp-hierarchical]</span>) by
 adding a top-level meta-context factor.</p>
 <p><strong>L3 (meta-context).</strong> 2 <code>low_threat</code> /
 <code>high_threat</code> states begin from a uniform prior and gate the
@@ -683,7 +686,10 @@ L2 context prior.</p>
 location priors.</p>
 <p><strong>L1 (location).</strong> The standard 3x3 grid has 9 states
 and sensor acuity 0.85.</p>
-<p>The conditioned priors are (see <a class="xref" href="index.html#eq:l3-to-l2-message">Eq. (38)</a> and <a class="xref" href="index.html#eq:l2-to-l1-message">Eq. (39)</a>):</p>
+<p>The conditioned priors are (see <span class="citation"
+data-cites="eq:l3-to-l2-message">[@eq:l3-to-l2-message]</span> and <span
+class="citation"
+data-cites="eq:l2-to-l1-message">[@eq:l2-to-l1-message]</span>):</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <thead>
 <tr>
@@ -740,7 +746,10 @@ across hierarchy levels</h3>
 <p><code>fedference.pomdp.nlevel_infer</code> performs 4 passes of
 top-down / bottom-up alternating minimization over all N levels:</p>
 <p><strong>1. Top-down pass.</strong> Compute the empirical prior for
-each level by marginalizing over the level above (<a class="xref" href="index.html#eq:l3-to-l2-message">Eq. (38)</a>, <a class="xref" href="index.html#eq:l2-to-l1-message">Eq. (39)</a>).</p>
+each level by marginalizing over the level above (<span class="citation"
+data-cites="eq:l3-to-l2-message">[@eq:l3-to-l2-message]</span>, <span
+class="citation"
+data-cites="eq:l2-to-l1-message">[@eq:l2-to-l1-message]</span>).</p>
 <p><strong>2. L1 update.</strong> The one-step variational posterior on
 the observation is <span class="math inline">\(q_{\text{loc}} =
 \operatorname{softmax}(\log \widetilde{\pi}_{0,\mathrm{L1}} +
@@ -751,7 +760,9 @@ class="math inline">\(\ell_j =
 \log(\tilde{p}_{\text{child|parent=}j}^\top
 q_{\text{child}})\)</span>.</p>
 <p>After 4 iterations the agent broadcasts all N level beliefs; the
-colony federates each level independently via a log-linear pool (<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>).</p>
+colony federates each level independently via a log-linear pool (<span
+class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>).</p>
 <h3 id="study-parameters-for-the-three-level-run">Study parameters for
 the three-level run</h3>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Study 7 three-level hierarchical POMDP execution parameters: agent count, seeded trial budget, observation acuity, al…"><table id="tbl:nlevel3-params" data-responsive-table="true">
@@ -800,7 +811,9 @@ cardinalities used by the three-level condition.</caption>
 </tr>
 </tbody>
 </table></div>
-<p>The executed three-level configuration is summarized in <a class="xref" href="index.html#tbl:nlevel3-params">Table 17</a>.</p>
+<p>The executed three-level configuration is summarized in <span
+class="citation"
+data-cites="tbl:nlevel3-params">[@tbl:nlevel3-params]</span>.</p>
 </main>
 </body>
 </html>

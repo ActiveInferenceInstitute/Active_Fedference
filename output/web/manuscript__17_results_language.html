@@ -663,10 +663,11 @@ trajectory</h2>
 second records the KL trajectory produced when a single agent updates
 the likelihood of its shared world. The design is a categorical
 source-mechanism analogue of the language-acquisition mechanism
-discussed by Friston et al. <span class="citation">(Friston et al. 2024)</span>.</p>
+discussed by Friston et al. [friston2024federated].</p>
 <p>Each configured seed runs an agent that learns the likelihood of its
 shared world by conjugate Dirichlet updates over 24 count batches, the
-count update <a class="xref" href="index.html#eq:dirichlet-update">Eq. (18)</a>. The
+count update <span class="citation"
+data-cites="eq:dirichlet-update">[@eq:dirichlet-update]</span>. The
 recorded trajectory is <span
 class="math inline">\(\mathrm{KL}(\text{true } A \,\|\, \text{learned }
 A)\)</span> before each batch — it starts at the flat-prior value and
@@ -674,8 +675,9 @@ declines monotonically toward zero as the configured conjugate counts
 accumulate.</p>
 <p>The KL here is the same divergence whose <span
 class="math inline">\(\alpha\to1\)</span> Rényi limit is established by
-<a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>
-(<a class="xref" href="index.html#eq:renyi-limit">Eq. (6)</a>), so the learning
+Lemma <span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>
+(<span class="citation"
+data-cites="eq:renyi-limit">[@eq:renyi-limit]</span>), so the learning
 curve and the recovery limits measure the same object.</p>
 <p>The endpoint summary is: initial KL (flat prior), 3.4231; final KL
 after 24 batches, 0.0027; and total KL reduction, 3.4204.</p>
@@ -710,7 +712,8 @@ the computed monotone-decreasing check is Yes. This reduced categorical
 protocol is related to, but does not exactly reproduce, the richer
 multi-episode protocol in Friston et al. (2024).</figcaption>
 </figure>
-<p><a class="xref" href="index.html#fig:language-kl">Figure 14</a> plots the full
+<p><span class="citation"
+data-cites="fig:language-kl">[@fig:language-kl]</span> plots the full
 learning curve and its CI band.</p>
 </main>
 </body>

@@ -661,7 +661,7 @@ mjx-container[display="true"] {
 server behavior under declared attacks</h2>
 <p>This experiment compares server presets in one active-inference
 colony. Its legacy labels borrow FedGVI client-divergence vocabulary
-<span class="citation">(Mildner et al. 2025)</span>, but the presets are not client losses or divergence
+[mildner2025fedgvi], but the presets are not client losses or divergence
 theorems. <code>KLD</code> denotes the standard log-linear pool; every
 other label denotes a <code>robust_aggregate</code> heuristic constant
 in KLD (c=0.00), RKL (c=1.50), AR (c=1.30), beta (c=1.70), rcce
@@ -672,7 +672,8 @@ contamination mechanism.</p>
 toward a confident-wrong delta at each contamination rate. The
 comparisons remain conditional on this fixed world, attack target, and
 preset grid.</p>
-<p>The evidence map in <a class="xref" href="index.html#fig:evidence-replication-map">Figure 9</a>
+<p>The evidence map in <span class="citation"
+data-cites="fig:evidence-replication-map">[@fig:evidence-replication-map]</span>
 locates these comparisons in the conditional heuristic-server lane. It
 keeps the fixed-world matched trials distinct from the seed-level review
 below and prevents either result from inheriting client-loss or
@@ -685,7 +686,9 @@ monotonically:</p>
 <caption>Consensus accuracy <span class="math inline">\(q(\text{true
 state})\)</span> by contamination rate and configured server operating
 point (<span class="math inline">\(n = 1\)</span> deterministic sweep
-per cell). <code>KLD</code> is the standard log-linear pool (<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>); the other
+per cell). <code>KLD</code> is the standard log-linear pool (<span
+class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>); the other
 columns use the fixed heuristic constants listed above in the same
 seeded colony. This table is descriptive; inferential paired evidence
 appears below.</caption>
@@ -754,14 +757,15 @@ single-world mechanistic sweep is 0.9880, attained by AR.</p>
 profile reruns each rate over <span class="math inline">\(n_{\rm trial}
 = 960\)</span> matched trials nested within the fixed seeded world. Each
 non-reference preset is compared with the standard pool, and p-values
-are BH-adjusted within method <span class="citation">(Benjamini and Hochberg 1995)</span>. This is a
+are BH-adjusted within method [benjamini1995controlling]. This is a
 finite, rate-resolved diagnostic, not a continuous-family result.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Effect-size projection of the per-contamination-rate standard-versus-preset paired tests, keyed by (server preset, ra…"><table id="tbl:paired-by-rate" data-responsive-table="true">
 <caption>Effect-size projection of the per-contamination-rate
 standard-versus-preset paired tests, keyed by
 <code>(server preset, rate)</code>. Each cell uses 960 matched trial
 replicates nested within the fixed seeded world. Joining this projection
-to <a class="xref" href="index.html#tbl:paired-by-rate-inference">Table 5</a>
+to <span class="citation"
+data-cites="tbl:paired-by-rate-inference">[@tbl:paired-by-rate-inference]</span>
 on the displayed key reconstructs every source row exactly; the label
 and <span class="math inline">\(d\)</span>-equivalent do not add an
 independent world-level estimand.</caption>
@@ -897,13 +901,14 @@ class="math inline">\(d\)</span>-equivalent</th>
 </tr>
 </tbody>
 </table></div>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Inference projection of the same per-rate matched-pairs Wilcoxon tests (Wilcoxon 1945; Fay and Proschan 2010), key…"><table id="tbl:paired-by-rate-inference" data-responsive-table="true">
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Inference projection of the same per-rate matched-pairs Wilcoxon tests [wilcoxon1945individual; fay2010wilcoxon], key…"><table id="tbl:paired-by-rate-inference" data-responsive-table="true">
 <caption>Inference projection of the same per-rate matched-pairs
-Wilcoxon tests <span class="citation">(Wilcoxon 1945; Fay and Proschan 2010)</span>, keyed by
+Wilcoxon tests [wilcoxon1945individual; fay2010wilcoxon], keyed by
 <code>(server preset, rate)</code> and BH-deflated within each preset’s
 rate family. <code>Reject</code> is the report-owned family decision.
 The 960 trials are nested within one fixed seeded world, not 960
-independent worlds; this table must be read with <a class="xref" href="index.html#tbl:paired-by-rate">Table 4</a> to recover
+independent worlds; this table must be read with <span class="citation"
+data-cites="tbl:paired-by-rate">[@tbl:paired-by-rate]</span> to recover
 the complete source row.</caption>
 <thead>
 <tr>
@@ -1100,7 +1105,8 @@ separately.</figcaption>
 </figure>
 <h3 id="sec:results-review-grid">Selection-free all-method robustness
 review</h3>
-<p>The comparison in <a class="xref" href="index.html#fig:robustness-review-grid">Figure 17</a>
+<p>The comparison in <span class="citation"
+data-cites="fig:robustness-review-grid">[@fig:robustness-review-grid]</span>
 is the principal comparative robustness surface. It joins the
 conditional-world cells to the directional rate profiles while retaining
 every configured non-reference server preset. It uses 160 deterministic
@@ -1168,8 +1174,8 @@ declared rate</h3>
 heterogeneous healthy colony while holding the seeded world’s true state
 and attack target fixed. Each non-reference server preset is compared
 with the standard pool using the paired Wilcoxon signed-rank test
-<span class="citation">(Wilcoxon 1945)</span>. Benjamini–Hochberg FDR adjustment applies
-within the declared family <span class="citation">(Benjamini and Hochberg 1995)</span>.</p>
+[wilcoxon1945individual]. Benjamini–Hochberg FDR adjustment applies
+within the declared family [benjamini1995controlling].</p>
 <p>The generated <code>Wins</code> field is true only when the adjusted
 null is rejected and the paired effect is positive. It is conditional
 bookkeeping for this fixed world and rate, not a universal method
@@ -1178,9 +1184,11 @@ ranking.</p>
 <caption>Per-preset paired comparison against the standard pool at rate
 0.800 (<span class="math inline">\(n_{\rm trial} = 960\)</span> matched
 trial replicates, signed-rank test under the paired-difference
-assumptions of <a class="xref" href="index.html#sec:methods-paired">Section 8.28</a>). This is a
+assumptions of <span class="citation"
+data-cites="sec:methods-paired">[@sec:methods-paired]</span>). This is a
 fixed-world conditional diagnostic; seed-level inference is reported
-separately in <a class="xref" href="index.html#sec:results-review-grid">Section 10.5.1</a>.
+separately in <span class="citation"
+data-cites="sec:results-review-grid">[@sec:results-review-grid]</span>.
 Effect size is the matched-pairs rank-biserial correlation; positive
 values mean the non-reference preset exceeds the standard pool. A
 <code>Wins</code> value is true only when the BH-adjusted null is
@@ -1236,7 +1244,8 @@ class="math inline">\(d\)</span>-equivalent and display label, followed
 by the mean non-reference-minus-standard accuracy difference in
 accuracy-proportion units and its 95% percentile-bootstrap CI. The
 matched trial is the resampling unit; all trials remain nested within
-the one seeded world. Row order is preserved in <a class="xref" href="index.html#tbl:verdict-inference-power">Table 8</a>.
+the one seeded world. Row order is preserved in <span class="citation"
+data-cites="tbl:verdict-inference-power">[@tbl:verdict-inference-power]</span>.
 The signed-saturation marker replaces a misleading finite literal where
 the rank-biserial transform diverges. These estimates do not identify an
 independently replicated world effect, calibration result, or universal
@@ -1290,7 +1299,8 @@ server ranking.</caption>
 </table></div>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Inference and planning diagnostics for the same ordered method rows and matched trials as [@tbl:verdict-effect-estima…"><table id="tbl:verdict-inference-power" data-responsive-table="true">
 <caption>Inference and planning diagnostics for the same ordered method
-rows and matched trials as <a class="xref" href="index.html#tbl:verdict-effect-estimates">Table 7</a>.
+rows and matched trials as <span class="citation"
+data-cites="tbl:verdict-effect-estimates">[@tbl:verdict-effect-estimates]</span>.
 Source relation and study status: the typed primary-sweep report
 supplies every cell for this conditional fixed-world comparison. Raw
 paired-Wilcoxon p-values are accompanied by BH-deflated q-values and the
@@ -1399,7 +1409,8 @@ class="math inline">\([0.9827, 0.9832]\)</span>).</caption>
 </table></div>
 <p><strong>Reference mean.</strong> Naive-pool mean accuracy at the
 verdict rate is 0.9021 (per-trial mean over 960 trials; the bootstrap CI
-is in <a class="xref" href="index.html#tbl:accuracy-at-verdict">Table 9</a>).</p>
+is in <span class="citation"
+data-cites="tbl:accuracy-at-verdict">[@tbl:accuracy-at-verdict]</span>).</p>
 <p><strong>Positive contrasts.</strong> At least one non-reference
 preset is a BH-rejected positive contrast: Yes.</p>
 <p><strong>Headline display.</strong> The method is RKL (tied set: RKL,
@@ -1432,17 +1443,25 @@ descriptive questions.</p>
 id="server-side-heuristic-axis-conditional-contrasts-without-theorem-transfer">Server-side
 heuristic axis: conditional contrasts without theorem transfer</h4>
 <p>The comparison above belongs to the heuristic server axis defined in
-<a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>. <a class="xref" href="index.html#fig:robust-weights">Figure 18</a> visualizes
+<span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>. <span
+class="citation"
+data-cites="fig:robust-weights">[@fig:robust-weights]</span> visualizes
 the <code>robust_aggregate</code> divergence-reweighting that
 down-weights agents at pooling time. Its positive formal property is the
-naive-recovery limit of <a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a> (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>, the 0
-residual of <a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>), and
+naive-recovery limit of Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span> (<span
+class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>, the 0
+residual of <span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>), and
 it has a scoped no-go result for a declared separable objective class,
 not an objective certificate.</p>
 <p>The heuristic carries no bounded-influence guarantee. The effect
 sizes, intervals, and planning quantities characterize its conditional
 contrasts; they do not certify the per-agent generalized-Bayes claim,
-which remains separately source-conditional in <a class="xref" href="index.html#sec:results-baseline">Section 10.6</a>.</p>
+which remains separately source-conditional in <span class="citation"
+data-cites="sec:results-baseline">[@sec:results-baseline]</span>.</p>
 <figure id="fig:robust-weights">
 <a class="figure-full-size-link" href="../figures/robust_influence_weights.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Server-side influence weights assigned by robust_aggregate ."><img src="../figures/robust_influence_weights.png" style="width:80.0%"
 data-slide-manifest="../figures/robust_influence_weights.slides.json"
@@ -1472,17 +1491,21 @@ universal influence bound.</figcaption>
 <h3 id="sec:results-variational">Variational aggregator: conservative
 objective-backed weight control</h3>
 <p>The heuristic has the higher point accuracy in the configured verdict
-cell. The variational aggregator of <a class="xref" href="index.html#sec:method-variational">Section 8.8.2</a>,
-derived in <a class="xref" href="index.html#sec:supp-variational">Section 15</a>, is its
+cell. The variational aggregator of <span class="citation"
+data-cites="sec:method-variational">[@sec:method-variational]</span>,
+derived in <span class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span>, is its
 objective-backed complement. Each exact block update does not increase
-the stated free energy <a class="xref" href="index.html#eq:agg-free-energy">Eq. (12)</a>, and a
+the stated free energy <span class="citation"
+data-cites="eq:agg-free-energy">[@eq:agg-free-energy]</span>, and a
 converged fixed point is coordinatewise stationary. Two deterministic
 runs show its weight behavior at robustness 1.50.</p>
 <p>First, the descent. On a contaminated colony the free energy falls
 monotonically from 3.2458 to 2.3780 (a drop of 0.8678 over 11
 block-coordinate iterations, converged: Yes), with a largest single-step
 <em>increase</em> of 0 — machine zero, the numerical witness of the
-descent theorem (<a class="xref" href="index.html#sec:supp-theorem">Section 15.3</a>).</p>
+descent theorem (<span class="citation"
+data-cites="sec:supp-theorem">[@sec:supp-theorem]</span>).</p>
 <figure id="fig:aggregation-descent">
 <a class="figure-full-size-link" href="../figures/aggregation_descent.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Variational free energy F(q, a) as a function of block-coordinate descent iteration."><img src="../figures/aggregation_descent.png" style="width:80.0%"
 data-slide-manifest="../figures/aggregation_descent.slides.json"
@@ -1550,7 +1573,8 @@ class="math inline">\(-H(q)\)</span> entropy term, its consensus is the
 maximum-entropy distribution consistent with the weighted
 cross-entropies, deliberately flatter than the product-of-experts. The
 variational aggregator therefore does <em>not</em> win the peak-accuracy
-verdict of <a class="xref" href="index.html#sec:results-verdict">Section 10.5.2</a> — that
+verdict of <span class="citation"
+data-cites="sec:results-verdict">[@sec:results-verdict]</span> — that
 remains the sharp heuristic’s role — and the two are reported as
 complements, never conflated: rigor-with-conservatism on one side,
 accuracy-without-an-objective on the other.</p>

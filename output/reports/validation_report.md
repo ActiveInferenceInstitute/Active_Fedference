@@ -1,6 +1,6 @@
 # Validation Report
 
-**Generated:** 2026-12-13T00:33:04Z
+**Generated:** 2026-12-15T18:15:06Z
 
 ## Validation Checks
 
@@ -8,8 +8,9 @@
 - ✅ PASS: Transmission bookends
 - ✅ PASS: Enabled render outputs
 - ✅ PASS: Markdown validation
-- ✅ PASS: Output structure
+- ❌ FAIL: Output structure
 - ✅ PASS: Figure registry
 - ✅ PASS: Evidence registry
 - ✅ PASS: Project design overlays
 - ✅ PASS: Artifact manifest
+- ❌ FAIL: Rendered provenance inputs

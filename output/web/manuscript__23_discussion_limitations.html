@@ -661,10 +661,12 @@ mjx-container[display="true"] {
 <p>The boundaries here define the contribution. The central goal is to
 show — concretely and testably — that the categorical
 generalized-variational construction inspired by FedGVI
-<span class="citation">(Mildner et al. 2025)</span> has standard-Bayes client limits and a project-local
-log-linear-pool server identity. Under the explicit bridge in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+[mildner2025fedgvi] has standard-Bayes client limits and a project-local
+log-linear-pool server identity. Under the explicit bridge in <span
+class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 the latter specializes Friston et al.’s Eq. 7 message-combination term
-<span class="citation">(Friston et al. 2024)</span>, not the complete source protocol; behavior away
+[friston2024federated], not the complete source protocol; behavior away
 from those limits is evaluated only under declared simulation
 conditions.</p>
 <p>The exact identities are formal; performance and deployment claims
@@ -672,43 +674,50 @@ remain conditional. Items beyond that boundary are named as future
 work.</p>
 <h2 id="sec:limitations-axes">Three robustness axes: theorem, heuristic,
 and objective</h2>
-<p>The authoritative definitions and claim owners are in <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>; this
+<p>The authoritative definitions and claim owners are in <span
+class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>; this
 section records only what still cannot transfer. A source-conditional
 client theorem does not certify either server rule, a server recovery
 identity does not supply an objective or estimator-level influence
 bound, and objective descent plus raw-weight control does not imply
 truth recovery or peak-accuracy dominance. Likewise, conditional
 accuracy contrasts cannot confer a theorem on the heuristic. The
-evidence map in <a class="xref" href="index.html#fig:evidence-replication-map">Figure 9</a>
+evidence map in <span class="citation"
+data-cites="fig:evidence-replication-map">[@fig:evidence-replication-map]</span>
 makes that no-transfer boundary and its nested replication units
 explicit.</p>
 <p>The remaining methodological problem is a server objective that
 combines competitive conditional performance with an appropriate
 robustness guarantee. Related robust-federation work motivates the
-target <span class="citation">(Blanchard et al. 2017; Li et al. 2022)</span> but does not certify either
+target [blanchard2017krum; li2022gammafl] but does not certify either
 project server rule. Any such result must also survive beyond the
 present categorical model, declared attack grid, and single-host
 execution setting; future work and extended methods remain separate
-(<a class="xref" href="index.html#sec:future">Section 11.17</a>,
-<a class="xref" href="index.html#sec:supp-extended">Section 16</a>).</p>
+(<span class="citation" data-cites="sec:future">[@sec:future]</span>,
+<span class="citation"
+data-cites="sec:supp-extended">[@sec:supp-extended]</span>).</p>
 <h2 id="sec:limitations-scope">Scope boundaries that the evidence does
 not cross</h2>
 <p><strong>The bridge is a recasting, not an upstream claim.</strong>
-Friston et al. <span class="citation">(Friston et al. 2024)</span> supply a belief-sharing operator
-for agents with a shared world model; Mildner et al. <span class="citation">(Mildner et al. 2025)</span>
+Friston et al. [friston2024federated] supply a belief-sharing operator
+for agents with a shared world model; Mildner et al. [mildner2025fedgvi]
 supply robust federated generalized variational inference. Neither paper
 claims the other. The contribution here is to recast the former as the
 tested KL/NLL zero-robustness recovery corner of the latter-inspired
 construction, then measure changes under robust losses and server
 reweighting.</p>
 <p><strong>Historical sources are conceptual, not formal
-support.</strong> The pre-modern sources added in <a class="xref" href="index.html#sec:related-historical">Section 11.9</a>
+support.</strong> The pre-modern sources added in <span class="citation"
+data-cites="sec:related-historical">[@sec:related-historical]</span>
 support a genealogy of expectation, inverse inference, utility, and
-collective judgment <span class="citation">(Huygens 1657; Bayes 1763; Laplace 1774; Bernoulli 1738; Condorcet 1785)</span>. They do
+collective judgment [huygens1657ratiociniis; bayes1763essay;
+laplace1774memoire; bernoulli1738mensura; condorcet1785essai]. They do
 not support claims about KL, NLL, product-of-experts training, FedGVI,
 or <code>robust_aggregate</code>.</p>
 <p>Those claims rest only on the modern cited formalism and the tests
-reported in <a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>.</p>
+reported in <span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>.</p>
 <p><strong>Single-machine federation.</strong> Federation is validated
 with queue transport, a single-machine OS-process helper, and loopback
 TCP: agents serialize beliefs, the server aggregates, and consensus is
@@ -719,13 +728,15 @@ restarts.</p>
 <p>These controls do not substitute for cross-host deployment,
 identity-bound mTLS, a shared multi-host replay domain, discovery,
 long-running worker orchestration, or fault tolerance; those steps are
-scoped as future work (<a class="xref" href="index.html#sec:future">Section 11.17</a>).</p>
+scoped as future work (<span class="citation"
+data-cites="sec:future">[@sec:future]</span>).</p>
 <p><strong>Source-scale posterior FedGVI classification remains
 open.</strong> The displayed NumPy logistic-regression baseline is an
 exploratory point-estimate comparison, not the source paper’s
-posterior-uncertainty BNN experiment <span class="citation">(Mildner et al. 2025)</span>. Its operating
+posterior-uncertainty BNN experiment [mildner2025fedgvi]. Its operating
 point was selected within the evaluated synthetic sweep to expose a
-mid-contamination margin (<a class="xref" href="index.html#fig:bnn-robustness">Figure 21</a>).</p>
+mid-contamination margin (<span class="citation"
+data-cites="fig:bnn-robustness">[@fig:bnn-robustness]</span>).</p>
 <p>The curves lose reliable ordering at the highest rate. The source
 theorem, not this selected finite sweep, carries the source-conditional
 robustness claim.</p>
@@ -744,39 +755,52 @@ unexecuted: leakage-free calibration, source-dataset parity,
 posterior-family comparisons, and source-scale compute are still
 open.</p>
 <p><strong>Hierarchical depth does not by itself improve the base
-task.</strong> The two- and three-level stacks (<a class="xref" href="index.html#sec:results-hierarchical">Section 17.9</a>,
-<a class="xref" href="index.html#sec:results-3level">Section 17.11</a>) run
+task.</strong> The two- and three-level stacks (<span class="citation"
+data-cites="sec:results-hierarchical">[@sec:results-hierarchical]</span>,
+<span class="citation"
+data-cites="sec:results-3level">[@sec:results-3level]</span>) run
 alternating L1/L2(/L3) inference end-to-end and resolve their added
 context latents above chance. On the shared location task they do not
 beat the flat baseline: the paired location-accuracy gap is a small,
-statistically reliable negative gap at the reported seed count (<a class="xref" href="index.html#fig:hierarchical-pomdp">Figure 31</a>).</p>
+statistically reliable negative gap at the reported seed count (<span
+class="citation"
+data-cites="fig:hierarchical-pomdp">[@fig:hierarchical-pomdp]</span>).</p>
 <p>Depth is therefore validated as executable and consensus-preserving,
 not as an accuracy improvement; whether a richer policy-and-horizon task
-family rewards hierarchy is future work (<a class="xref" href="index.html#sec:future-hierarchical">Section 11.20</a>).</p>
+family rewards hierarchy is future work (<span class="citation"
+data-cites="sec:future-hierarchical">[@sec:future-hierarchical]</span>).</p>
 <p><strong>Discrete POMDP only—continuous or hybrid state spaces are not
 addressed.</strong> This work is discrete-categorical only, matching the
-community’s worked POMDP example <span class="citation">(Da Costa et al. 2020; Friston et al. 2024)</span>. The limit-as-proof contract is validated off the
+community’s worked POMDP example [dacosta2020active;
+friston2024federated]. The limit-as-proof contract is validated off the
 categorical case only for a one-dimensional Gaussian-mean conjugate
 slice; continuous-state active inference and Gaussian belief-sharing
 colonies remain untested.</p>
 <p><strong>Temperature and divergence calibration are fixed, not
 learned.</strong> Coarsened posterior and safe-Bayes theory make clear
 that the learning-rate/temperature is part of the inference rule under
-misspecification <span class="citation">(Miller and Dunson 2018; Grunwald 2012; Kleijn and van der Vaart 2012)</span>. This manuscript validates the configured
+misspecification [miller2018coarsening; grunwald2012safe;
+kleijn2012misspecification]. This manuscript validates the configured
 losses and divergences, but it does not learn an optimal coarsening
 radius, temperature, or divergence schedule across agents.</p>
 <p><strong>Real multi-machine federation, networking, and privacy
 cryptography.</strong> Federation here is <em>mathematical</em> (factor
 aggregation), not infrastructural— unlike communication-efficient or
-Byzantine-robust federated learning <span class="citation">(McMahan et al. 2017; Blanchard et al. 2017)</span>.</p>
+Byzantine-robust federated learning [mcmahan2017communication;
+blanchard2017krum].</p>
 <p><strong>New linguistic theory.</strong> The language-acquisition
-study (<a class="xref" href="index.html#sec:results-language">Section 10.3</a>)
-reproduces the Dirichlet count mechanism (<a class="xref" href="index.html#eq:dirichlet-update">Eq. (18)</a>)
+study (<span class="citation"
+data-cites="sec:results-language">[@sec:results-language]</span>)
+reproduces the Dirichlet count mechanism (<span class="citation"
+data-cites="eq:dirichlet-update">[@eq:dirichlet-update]</span>)
 mechanically; it does not extend the linguistics.</p>
 <h2 id="sec:limitations-stats">What the statistics can and cannot
 claim</h2>
 <p>The verdict is a paired comparison at a single high contamination
-rate (<a class="xref" href="index.html#sec:results-verdict">Section 10.5.2</a>, <a class="xref" href="index.html#tbl:robustness_verdict">Table 6</a>).
+rate (<span class="citation"
+data-cites="sec:results-verdict">[@sec:results-verdict]</span>, <span
+class="citation"
+data-cites="tbl:robustness_verdict">[@tbl:robustness_verdict]</span>).
 The design concentrates power where the effect is largest. It therefore
 identifies <em>where</em> robustness pays off, but it does not
 characterize contamination as a continuous function. The per-rate effect
@@ -784,19 +808,19 @@ and inference projections (<span class="citation"
 data-cites="tbl:paired-by-rate tbl:paired-by-rate-inference">[@tbl:paired-by-rate;
 @tbl:paired-by-rate-inference]</span>) describe the remaining sweep.
 Their inferential claims do not exceed the declared BH-FDR control
-<span class="citation">(Benjamini and Hochberg 1995)</span>.</p>
+[benjamini1995controlling].</p>
 <p>BH-FDR controls expected false discovery proportion within the
 declared family, not the chance of any false positive. The matched-pairs
 Wilcoxon tests are rank tests under paired-difference assumptions
-<span class="citation">(Wilcoxon 1945; Fay and Proschan 2010)</span>, not assumption-free proofs
+[wilcoxon1945individual; fay2010wilcoxon], not assumption-free proofs
 about raw means.</p>
-<p>Confidence intervals are percentile bootstrap <span class="citation">(Efron and Tibshirani 1993)</span>,
+<p>Confidence intervals are percentile bootstrap [efron1993bootstrap],
 not analytic, and inherit that method’s small-sample caveats at the
 lowest trial counts.</p>
 <p>The power values are observed-effect design approximations useful for
 confirmatory sample-size planning; they are not independent evidence for
 the verdict and do not cover model-specification uncertainty outside the
-seeded simulation harness <span class="citation">(Wasserstein and Lazar 2016)</span>.</p>
+seeded simulation harness [wasserstein2016asa].</p>
 </main>
 </body>
 </html>

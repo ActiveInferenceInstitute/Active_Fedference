@@ -664,11 +664,15 @@ toolkit without changing the categorical federated claims of the main
 text. Each answers a “does it generalize?” question raised by a specific
 main-text result and each connects back to it.</p>
 <p>The additional contamination models, gallery, and onset sweep
-stress-test the robustness verdict of <a class="xref" href="index.html#sec:results-robustness">Section 10.5</a>
+stress-test the robustness verdict of <span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span>
 beyond its single confident-wrong mechanism; the Gaussian divergence
-bridge points toward the continuous-state direction of <a class="xref" href="index.html#sec:future-continuous">Section 11.22</a>; and
+bridge points toward the continuous-state direction of <span
+class="citation"
+data-cites="sec:future-continuous">[@sec:future-continuous]</span>; and
 greedy multi-hypothesis reduction extends the configured BMR sign
-control of <a class="xref" href="index.html#sec:results-emergence">Section 10.4</a> from
+control of <span class="citation"
+data-cites="sec:results-emergence">[@sec:results-emergence]</span> from
 one pruned state to a family.</p>
 <p>Each is tested and isolated; none participates in the headline
 robustness verdict, so the main-text claims stand or fall without
@@ -701,8 +705,13 @@ with interpolated variance <span class="math inline">\(\sigma_\alpha^2 =
 \log\frac{\sigma_\alpha^2}
 {\sigma_q^{2(1-\alpha)}\sigma_p^{2\alpha}}.
 \end{aligned}\]</span> {#eq:gaussian-renyi}</p>
-<p>As in the categorical case (<a class="xref" href="index.html#eq:renyi-limit">Eq. (6)</a> and <a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>), <a class="xref" href="index.html#eq:gaussian-renyi">Eq. (33)</a> recovers
-<a class="xref" href="index.html#eq:gaussian-kl">Eq. (32)</a> in the <span
+<p>As in the categorical case (<span class="citation"
+data-cites="eq:renyi-limit">[@eq:renyi-limit]</span> and Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>), <span
+class="citation"
+data-cites="eq:gaussian-renyi">[@eq:gaussian-renyi]</span> recovers
+<span class="citation"
+data-cites="eq:gaussian-kl">[@eq:gaussian-kl]</span> in the <span
 class="math inline">\(\alpha\to1\)</span> limit, and the closed form is
 returned exactly inside a small band around one. These functions are
 <strong>out of scope</strong> for the federated experiments — they are
@@ -744,14 +753,16 @@ only</strong>, then reports that displayed member’s robust-minus-naive
 difference, 95% seed bootstrap interval, and <em>win fraction</em> — the
 fraction of seeds in which the displayed member beats naive. This is not
 the selection-free inferential surface; the main-text all-method review
-grid in <a class="xref" href="index.html#sec:results-review-grid">Section 10.5.1</a>
+grid in <span class="citation"
+data-cites="sec:results-review-grid">[@sec:results-review-grid]</span>
 serves that role.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Operating-point projection of the seed-aggregated contamination gallery, keyed by mechanism. Means reduce 24 trials w…"><table id="tbl:contamination-gallery" data-responsive-table="true">
 <caption>Operating-point projection of the seed-aggregated contamination
 gallery, keyed by mechanism. Means reduce 24 trials within each of 64
 independent seeds at strength 0.60; the preset in parentheses is
 selected once by pooled mean for descriptive display. Joining this
-projection to <a class="xref" href="index.html#tbl:contamination-gallery-contrast">Table 14</a>
+projection to <span class="citation"
+data-cites="tbl:contamination-gallery-contrast">[@tbl:contamination-gallery-contrast]</span>
 on mechanism reconstructs every source row exactly and does not create
 selection-free inference.</caption>
 <thead>
@@ -802,7 +813,8 @@ trial reduction. <code>Reliable</code> is <code>Yes</code> only when the
 pooled-selected display member beats naive in at least 0.95 of seeds and
 its displayed difference interval excludes zero. It is a descriptive
 screen, not a p-value or selection-free post-selection inference; read
-it with <a class="xref" href="index.html#tbl:contamination-gallery">Table 13</a>
+it with <span class="citation"
+data-cites="tbl:contamination-gallery">[@tbl:contamination-gallery]</span>
 to recover the complete source row.</caption>
 <thead>
 <tr>
@@ -864,13 +876,15 @@ it sits near a veto cliff where the naive pool is already badly degraded
 and the displayed robust advantage does not hold across seeds (its win
 fraction is well below the 0.95 display bar), so it does not clear the
 descriptive reliability screen. The paired mean-difference interval is
-reported separately in <a class="xref" href="index.html#tbl:contamination-gallery-contrast">Table 14</a>.</p>
+reported separately in <span class="citation"
+data-cites="tbl:contamination-gallery-contrast">[@tbl:contamination-gallery-contrast]</span>.</p>
 <p>The <strong>entropy</strong> attacks (label noise, uniform) raise
 entropy or inject noise without a fixed wrong target, so the
 product-of-experts is not pulled off the truth and there is nothing to
 beat — the robust members stay close rather than winning (naive
 undegraded by entropy attacks: Yes).</p>
-<p><a class="xref" href="index.html#fig:contamination-gallery">Figure 25</a>
+<p><span class="citation"
+data-cites="fig:contamination-gallery">[@fig:contamination-gallery]</span>
 draws all mechanisms with their win fractions. This is the honest scope
 of this configured gallery: its displayed members separate from naive
 under the declared <em>sustained additive</em> directional
@@ -918,7 +932,8 @@ onset rate</strong> — the smallest rate at which the pooled-selected
 display member’s win fraction reaches 0.95 — and that member’s versus
 naive accuracy at the worst (highest) swept rate. These display
 summaries are not selection-free inference; the main-text all-method
-review grid in <a class="xref" href="index.html#sec:results-review-grid">Section 10.5.1</a>
+review grid in <span class="citation"
+data-cites="sec:results-review-grid">[@sec:results-review-grid]</span>
 is the inferential surface:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Per-mechanism descriptive onset and worst-rate accuracy ( \(n = 24\) trials × 64 seeds). The onset rate is where the…"><table id="tbl:robustness-onset" data-responsive-table="true">
 <caption>Per-mechanism descriptive onset and worst-rate accuracy (<span
@@ -967,8 +982,12 @@ claim.</caption>
 </tr>
 </tbody>
 </table></div>
-<p>The mechanism-specific onset thresholds are collected in <a class="xref" href="index.html#tbl:robustness-onset">Table 15</a>.</p>
-<p>The rate dependence sharpens the gallery’s snapshot, and <a class="xref" href="index.html#fig:robustness-onset">Figure 26</a> draws
+<p>The mechanism-specific onset thresholds are collected in <span
+class="citation"
+data-cites="tbl:robustness-onset">[@tbl:robustness-onset]</span>.</p>
+<p>The rate dependence sharpens the gallery’s snapshot, and <span
+class="citation"
+data-cites="fig:robustness-onset">[@fig:robustness-onset]</span> draws
 it. The additive confident-wrong and drift attacks degrade the naive
 pool gradually; past their onset rate the robust member stays above it
 through to the worst rate.</p>
@@ -1018,7 +1037,8 @@ true-state error, so a positive value means the robust heuristic assigns
 more true-state mass in that finite cell.</p>
 <p>The robustness-zero control is pass, and the report remains
 explicitly labelled <code>conditional_finite_grid</code>. The resulting
-conditional surface is shown in <a class="xref" href="index.html#fig:conditional-world">Figure 27</a>.</p>
+conditional surface is shown in <span class="citation"
+data-cites="fig:conditional-world">[@fig:conditional-world]</span>.</p>
 <figure id="fig:conditional-world">
 <a class="figure-full-size-link" href="../figures/conditional_world.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Conditional-world robustness grid."><img src="../figures/conditional_world.png" style="width:95.0%"
 data-slide-manifest="../figures/conditional_world.slides.json"
@@ -1059,7 +1079,8 @@ ordering is checked before any method contrast is interpreted: oracle
 control ordering gate is <code>pass</code>, and the
 confidently-wrong-versus-uniform control is <code>pass</code>, using 64
 independent seeds and 24 nested trials per seed. The diagnostic is shown
-in <a class="xref" href="index.html#fig:belief-quality">Figure 28</a>.</p>
+in <span class="citation"
+data-cites="fig:belief-quality">[@fig:belief-quality]</span>.</p>
 <figure id="fig:belief-quality">
 <a class="figure-full-size-link" href="../figures/belief_quality.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Proper-score and reliability controls."><img src="../figures/belief_quality.png" style="width:90.0%"
 data-slide-manifest="../figures/belief_quality.slides.json"
@@ -1086,7 +1107,8 @@ conditions.</figcaption>
 <p class="figure-exact-values"><a href="../figures/figure_exact_values.md#fig-values-belief-quality">Open exact values for figure belief quality (fig-values:belief-quality)</a></p></figure>
 <h2 id="sec:supp-greedy-bmr">Greedy multi-hypothesis model reduction
 beyond the main BMR study</h2>
-<p>The single-step reduction of <a class="xref" href="index.html#sec:method-learning">Section 8.4</a> scores
+<p>The single-step reduction of <span class="citation"
+data-cites="sec:method-learning">[@sec:method-learning]</span> scores
 one candidate reduced prior. <code>bayesian_model_reduction.py</code>
 adds <code>greedy_reduce</code>, which performs structure learning over
 a <em>family</em> of redundant states: starting from the full prior, it
@@ -1100,7 +1122,8 @@ the data support — a state with genuine evidence yields <span
 class="math inline">\(\Delta F &lt; 0\)</span> when pruned and is
 kept.</p>
 <p>This is the multi-state analogue of the configured BMR sign-control
-result of <a class="xref" href="index.html#sec:results-emergence">Section 10.4</a>, and
+result of <span class="citation"
+data-cites="sec:results-emergence">[@sec:results-emergence]</span>, and
 is verified directly in the model-reduction tests.</p>
 </main>
 </body>

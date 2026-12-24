@@ -660,7 +660,8 @@ mjx-container[display="true"] {
 <h2 id="sec:method-genbayes">Generalized Bayes: the route back to
 standard Bayes</h2>
 <p>The inference engine FedGVI federates is the generalized (Gibbs)
-posterior <span class="citation">(Bissiri et al. 2016; Jiang and Tanner 2008; Jewson et al. 2018; Knoblauch et al. 2022)</span>, which trades the likelihood for a loss <span
+posterior [bissiri2016general; jiang2008gibbs; jewson2018divergence;
+knoblauch2022generalized], which trades the likelihood for a loss <span
 class="math inline">\(L\)</span> and the KL regularizer for a general
 divergence <span class="math inline">\(\mathcal D\)</span>:</p>
 <p><span class="math display">\[\begin{aligned}
@@ -678,39 +679,51 @@ q_n^\ast(s)
 <span class="math inline">\(\mathcal D\)</span>. The learning rate is
 part of the inferential specification, not a cosmetic constant;
 coarsened-posterior and safe-Bayes work show why calibration of that
-temperature matters under misspecification <span class="citation">(Miller and Dunson 2018; Grunwald 2012)</span>, where ordinary Bayes concentrates around a KL
+temperature matters under misspecification [miller2018coarsening;
+grunwald2012safe], where ordinary Bayes concentrates around a KL
 pseudo-truth rather than literal truth when the model family is wrong
-<span class="citation">(Kleijn and van der Vaart 2012)</span>. We name the object <a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a> defines.</p>
+[kleijn2012misspecification]. We name the object <span class="citation"
+data-cites="eq:gen-bayes">[@eq:gen-bayes]</span> defines.</p>
 <div id="def:generalized-bayes" class="theorem-box definition">
 <p><strong>Definition 1</strong> (Generalized-(Gibbs)-Bayes posterior).
 Given loss <span class="math inline">\(L\)</span>, prior <span
 class="math inline">\(\pi_0\)</span>, learning rate <span
 class="math inline">\(\tau&gt;0\)</span>, and divergence <span
 class="math inline">\(\mathcal D\)</span>, the generalized-Bayes
-posterior <span class="math inline">\(q_n^\ast\)</span> minimizes (<a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a>). When <span
+posterior <span class="math inline">\(q_n^\ast\)</span> minimizes (<span
+class="math inline">\(\ref{eq:gen-bayes}\)</span>). When <span
 class="math inline">\(\mathcal D=\mathrm{KL}\)</span>, its exact
-categorical minimizer is the tempered softmax in (<a class="xref" href="index.html#eq:tempered-softmax">Eq. (3)</a>).</p>
+categorical minimizer is the tempered softmax in (<span
+class="math inline">\(\ref{eq:tempered-softmax}\)</span>).</p>
 </div>
 <p><span class="math display">\[q_n^\ast(s) \;\propto\;
 \pi_0(s)\,\exp\!\big(-\tau \textstyle\sum_i L(s; o_i)\big),\]</span>
 {#eq:tempered-softmax}</p>
 <p>The implementation surface is the <code>generalized_posterior</code>
 function in the <code>generalized_bayes</code> module.</p>
-<p>The tempered softmax of <a class="xref" href="index.html#eq:tempered-softmax">Eq. (3)</a>, stated
+<p>The tempered softmax of <span class="citation"
+data-cites="eq:tempered-softmax">[@eq:tempered-softmax]</span>, stated
 in the definition above, is not an approximation: it is the exact
-closed-form minimizer of <a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a> when the regularizer is
+closed-form minimizer of <span class="citation"
+data-cites="eq:gen-bayes">[@eq:gen-bayes]</span> when the regularizer is
 the KL divergence, because the categorical support is finite and the
 objective is strictly convex in <span class="math inline">\(q\)</span>.
 The recovery to standard Bayes follows by choosing the loss.</p>
 <p>With <span class="math inline">\(L=\mathrm{NLL}\)</span>, <span
 class="math inline">\(\mathrm{NLL}(p, o) = -\log p(o)\)</span>, the
 exponential in that tempered softmax becomes a product of likelihoods
-and the minimizer is <em>exactly</em> standard Bayes; <a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a> in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>
-states that corner, and Corollary <a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a> there pins it
+and the minimizer is <em>exactly</em> standard Bayes; <span
+class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span> in <span
+class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>
+states that corner, and Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span> there pins it
 to the closed-form prior-times-likelihood product.</p>
 <p>The largest observed discrepancy between
 <code>generalized_posterior</code> in this regime and the analytic Bayes
-posterior is 5.55e-17, reported in <a class="xref" href="index.html#sec:results-recovery">Section 10.1</a> — exact
+posterior is 5.55e-17, reported in <span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span> — exact
 to machine precision (a maximum deviation of about one ULP), not merely
 close.</p>
 <p>FedGVI computes each client update against a <em>cavity</em> rather
@@ -720,8 +733,10 @@ its own previous message. We name that operation.</p>
 <p><strong>Definition 2</strong> (Cavity / PVI factor update). The
 cavity is the normalized removal of agent <span
 class="math inline">\(n\)</span>’s site factor from the colony posterior
-in natural-parameter space, as in (<a class="xref" href="index.html#eq:cavity">Eq. (4)</a>). PVI replaces the site
-factor and recombines it with that cavity according to (<a class="xref" href="index.html#eq:factor-replacement">Eq. (5)</a>).</p>
+in natural-parameter space, as in (<span
+class="math inline">\(\ref{eq:cavity}\)</span>). PVI replaces the site
+factor and recombines it with that cavity according to (<span
+class="math inline">\(\ref{eq:factor-replacement}\)</span>).</p>
 </div>
 <p><span class="math display">\[\begin{aligned}
 q_{-n}(s)
@@ -740,45 +755,64 @@ class="math display">\[q(s)=\frac{q_{-n}(s)t_n(s)}{\sum_{s&#39;}q_{-n}(s&#39;)t_
 <p>This is the recombination identity satisfied by
 <code>generalized_bayes.cavity</code> and
 <code>generalized_bayes.update_factor</code>.</p>
-<p>The numbered recombination identity is <a class="xref" href="index.html#eq:factor-replacement">Eq. (5)</a>.</p>
-<p>The cavity of <a class="xref" href="index.html#eq:cavity">Eq. (4)</a> is the discrete analogue of
+<p>The numbered recombination identity is <span class="citation"
+data-cites="eq:factor-replacement">[@eq:factor-replacement]</span>.</p>
+<p>The cavity of <span class="citation"
+data-cites="eq:cavity">[@eq:cavity]</span> is the discrete analogue of
 the expectation- propagation / partitioned-VI cavity used outside active
-inference <span class="citation">(Ashman et al. 2022; Bui et al. 2018)</span>, imported here so
-that the per-agent generalized-Bayes update of <a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a> is computed against the
+inference [ashman2022partitioned; bui2018partitioned], imported here so
+that the per-agent generalized-Bayes update of <span class="citation"
+data-cites="eq:gen-bayes">[@eq:gen-bayes]</span> is computed against the
 colony belief with the agent’s own contribution removed — exactly the
-sensory-attenuation discipline the belief-sharing round of <a class="xref" href="index.html#sec:method-belief-sharing">Section 8.9</a>
+sensory-attenuation discipline the belief-sharing round of <span
+class="citation"
+data-cites="sec:method-belief-sharing">[@sec:method-belief-sharing]</span>
 requires.</p>
-<p>What remains unspecified in <a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a> are its two ingredients
+<p>What remains unspecified in <span class="citation"
+data-cites="eq:gen-bayes">[@eq:gen-bayes]</span> are its two ingredients
 — the divergence <span class="math inline">\(\mathcal D\)</span> and the
 loss <span class="math inline">\(L\)</span> — whose robust members and
-standard-Bayes limits <a class="xref" href="index.html#sec:method-divergences">Section 8.6</a>
-develops next; the aggregation identity (<a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>)
+standard-Bayes limits <span class="citation"
+data-cites="sec:method-divergences">[@sec:method-divergences]</span>
+develops next; the aggregation identity (<span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>)
 then federates the resulting per-agent posteriors.</p>
 <p>The authoritative notation supplement makes the same normalization
-and recombination contract explicit in <a class="xref" href="index.html#eq:notation-cavity">Eq. (36)</a> and <a class="xref" href="index.html#eq:notation-factor-replacement">Eq. (37)</a>;
+and recombination contract explicit in <span class="citation"
+data-cites="eq:notation-cavity">[@eq:notation-cavity]</span> and <span
+class="citation"
+data-cites="eq:notation-factor-replacement">[@eq:notation-factor-replacement]</span>;
 those equations govern the symbols used by the implementation and all
 later supplements.</p>
 <h2 id="sec:method-learning">Conjugate likelihood learning for the
 shared model</h2>
 <p>Active-inference agents learn the parameters of their generative
-model, not just plan with them <span class="citation">(Smith et al. 2022; Friston et al. 2024)</span>.</p>
+model, not just plan with them [smith2020active;
+friston2024federated].</p>
 <p>The likelihood matrix <span class="math inline">\(A\)</span> carries
 a Dirichlet prior with concentration <span
 class="math inline">\(a\)</span> over each column, updated conjugately
-by accumulating observation-state co-occurrence counts (<a class="xref" href="index.html#eq:dirichlet-update">Eq. (18)</a>), giving
-the column-normalized expected likelihood. The update of <a class="xref" href="index.html#eq:dirichlet-update">Eq. (18)</a> is driven
+by accumulating observation-state co-occurrence counts (<span
+class="citation"
+data-cites="eq:dirichlet-update">[@eq:dirichlet-update]</span>), giving
+the column-normalized expected likelihood. The update of <span
+class="citation"
+data-cites="eq:dirichlet-update">[@eq:dirichlet-update]</span> is driven
 by the expected sufficient statistics under the data-generating model,
 so as the concentrations accumulate <span
 class="math inline">\(\mathbb{E}[A]\)</span> converges to the true
 likelihood.</p>
 <p>Convergence is measured by the per-column KL divergence summed over
 hidden states, which decreases monotonically toward the standard-Bayes
-fixed point; <a class="xref" href="index.html#sec:results-language">Section 10.3</a> reports
+fixed point; <span class="citation"
+data-cites="sec:results-language">[@sec:results-language]</span> reports
 the learning curve, where the KL falls from 3.4231 to 0.0027 across 24
 count batches.</p>
 <p>A forgetting hyperprior optionally decays the running mass toward an
 asymptote so the agent does not become infinitely confident; with the
-hyperprior disabled the classical unbounded accumulation of <a class="xref" href="index.html#eq:dirichlet-update">Eq. (18)</a> is
+hyperprior disabled the classical unbounded accumulation of <span
+class="citation"
+data-cites="eq:dirichlet-update">[@eq:dirichlet-update]</span> is
 recovered. The implementation is <code>learn_likelihood</code> in the
 <code>dirichlet_learning</code> module.</p>
 <h2 id="sec:method-bmr">Bayesian model reduction for structure
@@ -788,19 +822,23 @@ model reduction (BMR): given a full model with Dirichlet posterior
 <code>post</code> under prior <code>prior</code>, the change in negative
 variational free energy from swapping in a <em>reduced</em> prior — for
 example one that prunes a redundant column toward zero — is available in
-closed form without re-running inference <span class="citation">(Friston and Penny 2011; Smith et al. 2022)</span>.</p>
+closed form without re-running inference [friston2011post;
+smith2020active].</p>
 <p>Because the likelihood is shared, the reduced posterior is
 <code>post + reduced_prior - prior</code>, and the free-energy
-difference is a difference of log multivariate Beta functions (<a class="xref" href="index.html#eq:bmr-deltaf">Eq. (20)</a>),
+difference is a difference of log multivariate Beta functions (<span
+class="citation" data-cites="eq:bmr-deltaf">[@eq:bmr-deltaf]</span>),
 where <span class="math inline">\(\ln B(a) = \sum_k \ln\Gamma(a_k) -
 \ln\Gamma(\sum_k a_k)\)</span> is the log Dirichlet normalizer.</p>
-<p>A positive <span class="math inline">\(\Delta F\)</span> in <a class="xref" href="index.html#eq:bmr-deltaf">Eq. (20)</a>
+<p>A positive <span class="math inline">\(\Delta F\)</span> in <span
+class="citation" data-cites="eq:bmr-deltaf">[@eq:bmr-deltaf]</span>
 means the reduced model has more evidence — the pruned structure was
 redundant and should be adopted; a negative <span
 class="math inline">\(\Delta F\)</span> means the reduction destroyed
 something the data support. When the reduced prior equals the prior the
 score is identically zero, the no-reduction fixed point.</p>
-<p><a class="xref" href="index.html#sec:results-emergence">Section 10.4</a>
+<p><span class="citation"
+data-cites="sec:results-emergence">[@sec:results-emergence]</span>
 reports <span class="math inline">\(\Delta F = 3.68\)</span> for a
 redundant reduction (accepted) against <span
 class="math inline">\(\Delta F = -27.67\)</span> for a supported one

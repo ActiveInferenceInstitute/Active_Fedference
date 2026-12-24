@@ -658,7 +658,8 @@ mjx-container[display="true"] {
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 id="sec:gap">Research gap and claim boundary</h1>
-<p>The two communities of <a class="xref" href="index.html#sec:introduction">Section 5</a> provide
+<p>The two communities of <span class="citation"
+data-cites="sec:introduction">[@sec:introduction]</span> provide
 substantial pieces of the problem, but the cited threads do not answer
 the same question. The gap is not a claim that either field is
 incomplete; it is the untested intersection between active-inference
@@ -673,46 +674,47 @@ and two from robust Bayes.</p>
 <p><strong>Thread 1 — Generative modeling and action</strong> (active
 inference). Discrete active inference is a mature, synthesized formalism
 with standardized tensors and an expected-free-energy action rule
-<span class="citation">(Friston 2010; Da Costa et al. 2020)</span>, and it is executable at scale
-through pymdp <span class="citation">(Heins et al. 2022)</span> and RxInfer <span class="citation">(Bagaev et al. 2023)</span>.
+[friston2010free; dacosta2020active], and it is executable at scale
+through pymdp [heins2022pymdp] and RxInfer [bagaev2023rxinfer].
 <em>Boundary:</em> these sources do not by themselves equip the
 active-inference inference step with the contamination mechanism
 evaluated here.</p>
 <p><strong>Thread 2 — Collective belief coordination</strong> (active
 inference). Colonies coordinate by sharing beliefs and minimizing
-collective surprise, reproducing flocking <span class="citation">(Heins et al. 2024)</span>,
-epistemic-community formation <span class="citation">(Albarracin et al. 2022)</span>, and collective
-intelligence <span class="citation">(Kaufmann et al. 2021)</span>. <em>Boundary:</em> the cited
+collective surprise, reproducing flocking [heins2023collective],
+epistemic-community formation [albarracin2022epistemic], and collective
+intelligence [kaufmann2021collective]. <em>Boundary:</em> the cited
 collective-belief studies treat the broadcast posteriors as trusted and
 do not evaluate the robustness of fusion to misspecified or
 intentionally wrong members.</p>
 <p><strong>Thread 3 — Belief sharing and structure growth</strong>
 (active inference). Federated belief sharing fuses posteriors into a
-hive-mind consensus <span class="citation">(Friston et al. 2024)</span>, and post-hoc Bayesian model
-reduction <span class="citation">(Friston and Penny 2011)</span> together with optimal-design-flavored model
-selection <span class="citation">(Smith et al. 2022)</span> grow and prune the generative model.
+hive-mind consensus [friston2024federated], and post-hoc Bayesian model
+reduction [friston2011post] together with optimal-design-flavored model
+selection [smith2020active] grow and prune the generative model.
 <em>Boundary:</em> in the cited belief-sharing line, fusion is
 exact-Bayes and trusting; its connection to the robustness theory
 developed for federated learning is not evaluated.</p>
 <p><strong>Thread 4 — Federated and partitioned inference</strong>
 (robust Bayes). Federated learning aggregates decentralized models
-<span class="citation">(McMahan et al. 2017)</span>, and partitioned variational inference gives
+[mcmahan2017communication], and partitioned variational inference gives
 the factor-algebra framework that unifies federated and continual
-learning <span class="citation">(Bui et al. 2018; Ashman et al. 2022)</span>. <em>Boundary:</em>
+learning [bui2018partitioned; ashman2022partitioned]. <em>Boundary:</em>
 the cited examples target parameter or predictive-model factors rather
 than the generative-model-bearing, action-selecting POMDP belief
 consensus used here.</p>
 <p><strong>Thread 5 — Generalized and robust Bayes</strong> (robust
 Bayes). Generalized Bayesian updating replaces the likelihood–KL pair
-with a loss–divergence pair <span class="citation">(Bissiri et al. 2016; Knoblauch et al. 2022)</span>; bounded losses — the density-power <span
-class="math inline">\(\beta\)</span>-divergence <span class="citation">(Basu et al. 1998)</span> and
-generalized cross-entropy <span class="citation">(Zhang and Sabuncu 2018)</span> — deliver bounded
-influence; and FedGVI <span class="citation">(Mildner et al. 2025)</span> federates the robust objective
+with a loss–divergence pair [bissiri2016general;
+knoblauch2022generalized]; bounded losses — the density-power <span
+class="math inline">\(\beta\)</span>-divergence [basu1998robust] and
+generalized cross-entropy [zhang2018generalized] — deliver bounded
+influence; and FedGVI [mildner2025fedgvi] federates the robust objective
 with provable guarantees.</p>
 <p><em>Boundary:</em> the cited robust-Bayes apparatus does not evaluate
 active-inference POMDP belief consensus. Its behavior in the discrete
 categorical regime of the worked belief-sharing example
-<span class="citation">(Friston et al. 2024)</span> is the scoped setting evaluated here.</p>
+[friston2024federated] is the scoped setting evaluated here.</p>
 <h2 id="sec:gap-bridge">The belief-fusion bridge evaluated here</h2>
 <p>Across these reviewed threads, the missing intersection is specific.
 The cited active-inference sources provide belief fusion but not the
@@ -721,24 +723,31 @@ robust inference but not this acting-agent categorical consensus. We
 evaluate a bridge comprising three distinct robustness axes and one
 recovery anchor.</p>
 <p>The client axis is a FedGVI-faithful generalized-Bayes update using
-the <span class="math inline">\(\beta\)</span>- and rcce-losses (<a class="xref" href="index.html#eq:beta-loss">Eq. (7)</a>, <a class="xref" href="index.html#eq:rcce-loss">Eq. (8)</a>). The
+the <span class="math inline">\(\beta\)</span>- and rcce-losses (<span
+class="citation" data-cites="eq:beta-loss">[@eq:beta-loss]</span>, <span
+class="citation" data-cites="eq:rcce-loss">[@eq:rcce-loss]</span>). The
 heuristic server axis reweights each agent by divergence from the
-current consensus (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>). The
+current consensus (<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>). The
 objective-backed server axis is a conservative variational rule with a
-stated aggregation free energy and raw effective-weight bound (<a class="xref" href="index.html#eq:agg-free-energy">Eq. (12)</a>).</p>
+stated aggregation free energy and raw effective-weight bound (<span
+class="citation"
+data-cites="eq:agg-free-energy">[@eq:agg-free-energy]</span>).</p>
 <p>The shared anchor recovers the standard-Bayes client limit and
-project log-linear-pool server identity (<a class="xref" href="index.html#sec:formalism-recovery">Section 9.1</a>).
-Under the qualified bridge of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+project log-linear-pool server identity (<span class="citation"
+data-cites="sec:formalism-recovery">[@sec:formalism-recovery]</span>).
+Under the qualified bridge of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 the latter specializes Friston et al.’s Eq. 7 message-combination term
-<span class="citation">(Friston et al. 2024)</span>, not the complete source protocol. The algebra
+[friston2024federated], not the complete source protocol. The algebra
 and executable residuals identify a recovery boundary, not an
 equivalence of literatures.</p>
 <p>Declared comparisons use paired Wilcoxon statistics
-<span class="citation">(Wilcoxon 1945)</span>, Benjamini–Hochberg FDR
-<span class="citation">(Benjamini and Hochberg 1995)</span>, percentile-bootstrap intervals
-<span class="citation">(Efron and Tibshirani 1993)</span>, and observed-effect design-power planning.
+[wilcoxon1945individual], Benjamini–Hochberg FDR
+[benjamini1995controlling], percentile-bootstrap intervals
+[efron1993bootstrap], and observed-effect design-power planning.
 Source-bound reports make those analyses reproducible
-<span class="citation">(Peng 2011)</span>; they do not promote a conditional simulation
+[peng2011reproducible]; they do not promote a conditional simulation
 into a theorem.</p>
 <h2 id="sec:robustness-axes">Guarantee map: three robustness axes</h2>
 <p>A red-team review surfaced the paper’s authoritative robustness
@@ -748,32 +757,40 @@ interpretations.</p>
 <h3 id="client-side-source-theorem-backed">Client-side:
 source-theorem-backed</h3>
 <p>The per-agent generalized-Bayes update uses a bounded loss inside
-<code>generalized_posterior</code> (<a class="xref" href="index.html#eq:beta-loss">Eq. (7)</a>, <a class="xref" href="index.html#eq:rcce-loss">Eq. (8)</a>). It is derived from
-<a class="xref" href="index.html#eq:gen-bayes">Eq. (2)</a>
+<code>generalized_posterior</code> (<span class="citation"
+data-cites="eq:beta-loss">[@eq:beta-loss]</span>, <span class="citation"
+data-cites="eq:rcce-loss">[@eq:rcce-loss]</span>). It is derived from
+<span class="citation" data-cites="eq:gen-bayes">[@eq:gen-bayes]</span>
 and limits to NLL/Bayes as the loss parameter approaches zero (Corollary
-<a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a>;
-<a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>).
+<span class="math inline">\(\ref{cor:closed-form-bayes}\)</span>;
+Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>).
 FedGVI’s bounded-influence result transfers only under the source
 theorem’s loss, model, and contamination assumptions
-<span class="citation">(Mildner et al. 2025)</span>.</p>
+[mildner2025fedgvi].</p>
 <h3 id="server-side-heuristic">Server-side: heuristic</h3>
 <p><code>robust_aggregate</code> discounts an agent by <span
 class="math inline">\(\exp(-c\,\mathrm{KL}(q_n \,\|\, q))\)</span>. Its
 proved positive property is the recovery limit: at <span
 class="math inline">\(c=0\)</span>, it equals the standard log-linear
-pool (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>, <a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>).
+pool (<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>, Theorem
+<span class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>).
 It is not a closed-form FedGVI-objective minimizer and does not inherit
 the client-side bounded-influence result.</p>
 <h3 id="server-side-objective-backed-and-conservative">Server-side:
 objective-backed and conservative</h3>
 <p><code>variational_aggregate</code> applies exact block updates that
-do not increase the stated free energy <a class="xref" href="index.html#eq:agg-free-energy">Eq. (12)</a>. It
+do not increase the stated free energy <span class="citation"
+data-cites="eq:agg-free-energy">[@eq:agg-free-energy]</span>. It
 recovers the log-linear pool in the trusting limit and bounds each raw
 effective weight by its base weight. Its declared tradeoff is a
 conservative consensus; the objective-backed property does not imply
 peak-accuracy dominance.</p>
-<p>The robustness results (<a class="xref" href="index.html#sec:results-robustness">Section 10.5</a>)
-apply this map, and <a class="xref" href="index.html#sec:limitations-scope">Section 11.15</a>
+<p>The robustness results (<span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span>)
+apply this map, and <span class="citation"
+data-cites="sec:limitations-scope">[@sec:limitations-scope]</span>
 states the complete boundary. Effect sizes, intervals, and planning
 quantities characterize the server heuristic’s conditional behavior;
 they do not transfer the client theorem or variational objective to that

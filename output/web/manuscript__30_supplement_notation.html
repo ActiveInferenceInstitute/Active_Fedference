@@ -791,7 +791,7 @@ predicted-outcome distribution used in EFE calculations.</p>
 <code>transition</code>, <code>log_preferences</code>,
 <code>initial_prior</code>, and <code>predicted_outcomes</code>.</p>
 <p>For the qualified relation to Friston et al.’s Eq. 7
-<span class="citation">(Friston et al. 2024)</span>, the shared support is finite, every <span
+[friston2024federated], the shared support is finite, every <span
 class="math inline">\(q_n(s)\)</span> is positive on it, the Eq. 7
 softmax input is represented by the bridge-only <span
 class="math inline">\(m_n(s)\)</span> above, and the declared weights
@@ -799,7 +799,8 @@ class="math inline">\(m_n(s)\)</span> above, and the declared weights
 of the emerging consensus.</p>
 <p>Under exactly those assumptions, additive <span
 class="math inline">\(\kappa_n\)</span> constants cancel under softmax
-and <a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a> is the
+and <span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span> is the
 categorical posterior-log-potential specialization of the source
 message-combination term. It neither reconstructs source message
 construction, cavity/exclusion policy, scheduling, generative factors,
@@ -935,7 +936,8 @@ q &amp;\propto \exp\!\left(
 \frac{1}{\lambda}\sum_n a_n\log q_n\right),\\
 a_n &amp;= w_n\exp\!\big[-c\,\mathrm{CE}(q,q_n)\big].
 \end{aligned}\]</span> {#eq:notation-variational-updates}</p>
-<p>The coordinate updates <a class="xref" href="index.html#eq:notation-variational-updates">Eq. (35)</a>
+<p>The coordinate updates <span class="citation"
+data-cites="eq:notation-variational-updates">[@eq:notation-variational-updates]</span>
 use <span class="math inline">\(\lambda=1.0\)</span> by default; the
 <code>entropy_weight</code> argument exposes the stated tempered family.
 The <span class="math inline">\(c=0\)</span> branch is handled as a

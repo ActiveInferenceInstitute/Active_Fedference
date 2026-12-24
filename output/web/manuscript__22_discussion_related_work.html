@@ -671,82 +671,98 @@ probability, and collective judgment</h2>
 that early authors anticipated KL minimization, active inference, or
 federation. Pascal and Fermat, Huygens, Montmort, Bernoulli, and de
 Moivre made expectation and uncertain evidence objects of calculation
-<span class="citation">(Pascal and Fermat 1654; Huygens 1657; Montmort 1708; Bernoulli 1713; de Moivre 1718)</span>.</p>
+[pascal1654probability; huygens1657ratiociniis; montmort1708essay;
+bernoulli1713ars; demoivre1718doctrine].</p>
 <p>Bayes and Price framed inference from observed events to an unknown
-chance, and Laplace generalized inference about causes <span class="citation">(Bayes 1763; Laplace 1774)</span>. Their relevance here is vocabulary for
+chance, and Laplace generalized inference about causes [bayes1763essay;
+laplace1774memoire]. Their relevance here is vocabulary for
 generative-model inversion. The executable recovery identity is instead
-a modern, project-local result of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a> and
-<a class="xref" href="index.html#sec:formalism">Section 9</a>.</p>
+a modern, project-local result of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span> and
+<span class="citation"
+data-cites="sec:formalism">[@sec:formalism]</span>.</p>
 <p>Daniel Bernoulli’s expected-utility treatment and the aggregation
 work of Borda and Condorcet connect uncertain judgment to action and
-collective choice <span class="citation">(Bernoulli 1738; Borda 1784; Condorcet 1785)</span>. They motivate questions about competence,
+collective choice [bernoulli1738mensura; borda1784elections;
+condorcet1785essai]. They motivate questions about competence,
 independence, weights, and stakes. They do not formally support this
 paper’s log-pool, generalized-Bayes, or robustness claims; the full
 genealogy remains documented in the source audit.</p>
 <h2 id="sec:related-aif">Active inference: generative agents, EFE, and
 colonies</h2>
-<p>The free-energy principle <span class="citation">(Friston 2010)</span> and discrete state-space
-process theory <span class="citation">(Friston et al. 2017)</span> connect generative models,
+<p>The free-energy principle [friston2010free] and discrete state-space
+process theory [friston2017active] connect generative models,
 variational inference, and expected-free-energy action selection. The
-discrete synthesis <span class="citation">(Da Costa et al. 2020)</span>, pymdp <span class="citation">(Heins et al. 2022)</span>, and
-RxInfer <span class="citation">(Bagaev et al. 2023)</span> provide executable machinery. This project
+discrete synthesis [dacosta2020active], pymdp [heins2022pymdp], and
+RxInfer [bagaev2023rxinfer] provide executable machinery. This project
 reimplements the categorical substrate and its risk–ambiguity
-decomposition (<a class="xref" href="index.html#eq:efe-decomposition">Eq. (22)</a>, <a class="xref" href="index.html#eq:efe-identity">Eq. (23)</a>,
-<a class="xref" href="index.html#fig:efe-decomp">Figure 11</a>), then evaluates
+decomposition (<span class="citation"
+data-cites="eq:efe-decomposition">[@eq:efe-decomposition]</span>, <span
+class="citation" data-cites="eq:efe-identity">[@eq:efe-identity]</span>,
+<span class="citation"
+data-cites="fig:efe-decomp">[@fig:efe-decomp]</span>), then evaluates
 explicit robustness controls at belief fusion.</p>
 <p>The fusion operator itself is not new as a mathematical object. Under
 the explicit categorical posterior-log-potential and fixed-weight bridge
-of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 the message-combination term of Friston’s belief-sharing equation is
-represented by a logarithmic opinion pool <span class="citation">(Genest and Zidek 1986; Genest et al. 1986)</span> and a product-of-experts consensus
-<span class="citation">(Hinton 2002)</span>.</p>
+represented by a logarithmic opinion pool [genest1986combining;
+genest1986externally] and a product-of-experts consensus
+[hinton2002products].</p>
 <p>That limited representation is not a statement that the complete
 source protocol is a log pool. Abbas’ KL view of linear and log-linear
 pools makes the same point in scoring-rule language: log-pooling can be
 justified as a KL aggregation rule for expert distributions, not as a
-contamination-robust estimator <span class="citation">(Abbas 2009)</span>.</p>
+contamination-robust estimator [abbas2009kullback].</p>
 <p>The Bayesian Committee Machine adds the distributed-learning
 analogue: independent estimators trained on data subsets can be combined
 by a product-style Bayesian rule, with assumptions about conditional
-independence and prior accounting made explicit <span class="citation">(Tresp 2000)</span>.</p>
+independence and prior accounting made explicit [tresp2000bayesian].</p>
 <p>Fully Bayesian aggregation gives the social-choice counterpart:
 geometric pooling of beliefs is singled out by dynamic Bayesian
 rationality conditions, not by robustness to contaminated reports
-<span class="citation">(Dietrich 2021)</span>.</p>
+[dietrich2021fully].</p>
 <p>That classical literature is useful precisely because it names the
 hidden commitments — shared support, weight choice, prior accounting,
 and external-Bayes coherence — that are easy to overlook when the same
 operation appears as a colony update.</p>
 <p>A parallel thread studies how active-inference agents coordinate as
 ensembles — collective behavior and surprise minimization across a
-colony <span class="citation">(Heins et al. 2024)</span>, epistemic communities
-<span class="citation">(Albarracin et al. 2022)</span>, and collective intelligence
-<span class="citation">(Kaufmann et al. 2021)</span>.</p>
-<p>The belief-sharing thread <span class="citation">(Friston et al. 2024)</span> is one member of
+colony [heins2023collective], epistemic communities
+[albarracin2022epistemic], and collective intelligence
+[kaufmann2021collective].</p>
+<p>The belief-sharing thread [friston2024federated] is one member of
 this family. Agents fuse beliefs, and our colony scenario is a reduced
-categorical standard- Bayes-limit analogue of its worked example (<a class="xref" href="index.html#eq:belief-round">Eq. (14)</a>,
-<a class="xref" href="index.html#sec:results-belief_sharing">Section 10.2</a>).</p>
+categorical standard- Bayes-limit analogue of its worked example (<span
+class="citation" data-cites="eq:belief-round">[@eq:belief-round]</span>,
+<span class="citation"
+data-cites="sec:results-belief_sharing">[@sec:results-belief_sharing]</span>).</p>
 <p>Structure learning completes the conceptual frame. Active inference
 with Bayesian optimal design selects and reduces models
-<span class="citation">(Smith et al. 2022)</span>, while post-hoc BMR <span class="citation">(Friston and Penny 2011)</span> motivates our
-configured sign control (<a class="xref" href="index.html#eq:bmr-deltaf">Eq. (20)</a>, <a class="xref" href="index.html#sec:results-emergence">Section 10.4</a>).</p>
+[smith2020active], while post-hoc BMR [friston2011post] motivates our
+configured sign control (<span class="citation"
+data-cites="eq:bmr-deltaf">[@eq:bmr-deltaf]</span>, <span
+class="citation"
+data-cites="sec:results-emergence">[@sec:results-emergence]</span>).</p>
 <p>Among the active-inference sources reviewed here, belief fusion is
 not systematically characterized under explicit contamination or
 intentionally wrong broadcasts, nor connected to the robustness theory
 used here. Fusion is treated as trusting in that scoped comparison.</p>
-<p>Friston et al. <span class="citation">(Friston et al. 2024)</span> present communicating-colony
+<p>Friston et al. [friston2024federated] present communicating-colony
 free-energy convergence, Dirichlet language acquisition, and Bayesian
 model reduction. We use reduced categorical standard-Bayes-limit
-analogues of those mechanisms (<a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>) before
+analogues of those mechanisms (<span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>) before
 the robust extension. The third is a configured sign control on a fixed
 posterior. None is an exact source-protocol or figure reproduction.</p>
 <h2 id="sec:related-fl">Robust and federated Bayes outside active
 inference</h2>
 <p>Federated learning aggregates models trained on decentralized data
-<span class="citation">(McMahan et al. 2017)</span>, and the probabilistic-federation line
+[mcmahan2017communication], and the probabilistic-federation line
 recasts that aggregation as variational inference — partitioned
-variational inference <span class="citation">(Ashman et al. 2022)</span> and its federated
-predecessor <span class="citation">(Bui et al. 2018)</span>. This is a different use of the word
+variational inference [ashman2022partitioned] and its federated
+predecessor [bui2018partitioned]. This is a different use of the word
 <em>federated</em> from Friston et al.’s federated inference: Friston
 federates hidden-state beliefs among agents sharing a world model, while
 machine-learning federated learning usually federates parameter or
@@ -756,21 +772,22 @@ shared normalized product/log-pool operator at the KL/NLL recovery
 corner — not a claim that either source paper already solved the other’s
 problem.</p>
 <p>Robustness, meanwhile, has a mature Bayesian theory: general Bayesian
-updating through a loss <span class="citation">(Bissiri et al. 2016)</span>, Gibbs posterior inference
-<span class="citation">(Jiang and Tanner 2008)</span>, safe learning-rate selection under misspecification
-<span class="citation">(Grunwald 2012)</span>, coarsened posteriors for robustness to exact-data
-conditioning <span class="citation">(Miller and Dunson 2018)</span>, divergence-criteria posterior
-updating <span class="citation">(Jewson et al. 2018)</span>, Bayesian misspecification asymptotics
-<span class="citation">(Kleijn and van der Vaart 2012)</span>.</p>
-<p>The optimization-centric GVI view <span class="citation">(Knoblauch et al. 2022)</span> and
-recent closed-form characterizations <span class="citation">(Nguyen and Westerhout 2026)</span> connect
+updating through a loss [bissiri2016general], Gibbs posterior inference
+[jiang2008gibbs], safe learning-rate selection under misspecification
+[grunwald2012safe], coarsened posteriors for robustness to exact-data
+conditioning [miller2018coarsening], divergence-criteria posterior
+updating [jewson2018divergence], Bayesian misspecification asymptotics
+[kleijn2012misspecification].</p>
+<p>The optimization-centric GVI view [knoblauch2022generalized] and
+recent closed-form characterizations [nguyen2026closedformgvi] connect
 objectives to approximating families. Bounded-influence approaches
-include density-power and gamma-divergence estimation <span class="citation">(Basu et al. 1998; Fujisawa and Eguchi 2008; Ghosh and Basu 2015)</span>, robust-divergence variational
-inference <span class="citation">(Futami et al. 2018)</span>, and generalized cross-entropy
-<span class="citation">(Zhang and Sabuncu 2018)</span>. Huber and Ronchetti supply the robust-statistics
-vocabulary of influence and breakdown <span class="citation">(Huber and Ronchetti 2009)</span>, used here for
+include density-power and gamma-divergence estimation [basu1998robust;
+fujisawa2008robust; ghosh2015robust], robust-divergence variational
+inference [futami2018robustvi], and generalized cross-entropy
+[zhang2018generalized]. Huber and Ronchetti supply the robust-statistics
+vocabulary of influence and breakdown [huber2009robust], used here for
 boundedness and empirical failure modes rather than theorem transfer.
-FedGVI <span class="citation">(Mildner et al. 2025)</span> supplies the per-agent generalized-Bayes
+FedGVI [mildner2025fedgvi] supplies the per-agent generalized-Bayes
 synthesis with client and server divergence choices.</p>
 <p>This literature provides decentralized aggregation and theorem-backed
 results in its stated settings. Among the sources reviewed here, it does
@@ -778,23 +795,23 @@ not evaluate active-inference POMDP belief consensus—the
 generative-model-bearing, action-selecting setting where beliefs drive
 behavior.</p>
 <p>The 2025 preprint on convergence rates under prior misspecification
-<span class="citation">(Mildner et al. 2025)</span> sharpens the current GVI context: bounded divergences
+[mildner2025rates] sharpens the current GVI context: bounded divergences
 can support concentration and rates under explicit assumptions, but the
 result does not transfer automatically to this repository’s finite
 categorical state space or to its server-side aggregation heuristic.</p>
 <p>The federated-learning robustness literature also supplies important
 negative space for this paper. Byzantine-tolerant gradient aggregation
-<span class="citation">(Blanchard et al. 2017)</span>, geometric-median robust aggregation
-<span class="citation">(Pillutla et al. 2022)</span>, and divergence-weighted gamma-mean aggregation
-<span class="citation">(Li et al. 2022)</span> attack corrupted client updates directly. A recent
+[blanchard2017krum], geometric-median robust aggregation
+[pillutla2022robust], and divergence-weighted gamma-mean aggregation
+[li2022gammafl] attack corrupted client updates directly. A recent
 Bayesian robust-aggregation preprint likewise models unknown client
-honesty for federated model updates <span class="citation">(Karakulev et al. 2025)</span>.</p>
+honesty for federated model updates [karakulev2025bayesian].</p>
 <p>Those are close comparators for adversarial federation, but the
 object being aggregated differs: they aggregate model-update vectors or
 posterior measures, while this paper attacks categorical belief fusion
 and generalized-Bayes client updates.</p>
 <p>Robust subset-posterior combination is another nearby Bayesian route
-<span class="citation">(Minsker et al. 2017)</span>, but it combines posterior measures across data
+[minsker2017median], but it combines posterior measures across data
 shards rather than active-inference belief broadcasts with a shared
 latent state.</p>
 <p>We use those sources to position the problem, not to import their
@@ -804,36 +821,54 @@ guarantees into <code>robust_aggregate</code>.</p>
 belief fusion for active-inference ensembles. Concretely:</p>
 <p><strong>Per-agent bounded-loss updates.</strong> FedGVI-faithful
 <span class="math inline">\(\beta\)</span>/rcce updates carry the cited
-bounded-influence result only under its source assumptions (<a class="xref" href="index.html#eq:beta-loss">Eq. (7)</a>, <a class="xref" href="index.html#eq:rcce-loss">Eq. (8)</a>).</p>
+bounded-influence result only under its source assumptions (<span
+class="citation" data-cites="eq:beta-loss">[@eq:beta-loss]</span>, <span
+class="citation" data-cites="eq:rcce-loss">[@eq:rcce-loss]</span>).</p>
 <p><strong>Server-side divergence reweighting.</strong> The
-complementary heuristic has a stated recovery limit (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>). Its
+complementary heuristic has a stated recovery limit (<span
+class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>). Its
 finite empirical behavior does not borrow theorems from robust federated
 aggregation.</p>
 <p><strong>Recovery of the standard-Bayes corner.</strong> The KL/NLL
 client limits recover Bayes, while the separate zero-robustness server
-identity returns the project log-linear pool (<a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a>, <a class="xref" href="index.html#eq:renyi-limit">Eq. (6)</a>,
-<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>). Under the
+identity returns the project log-linear pool (<span class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span>, <span
+class="citation" data-cites="eq:renyi-limit">[@eq:renyi-limit]</span>,
+<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>). Under the
 categorical bridge, that pool specializes only the Eq. 7
-message-combination term <span class="citation">(Friston et al. 2024)</span>.</p>
+message-combination term [friston2024federated].</p>
 <p><strong>Additional executed studies.</strong> The source simulations
 motivate mechanism analogues, not protocol recovery checks. Added
-studies cover declared contamination (<a class="xref" href="index.html#sec:results-robustness">Section 10.5</a>),
-active movement (<a class="xref" href="index.html#sec:results-moving">Section 17.7</a>), two- and
-three-level POMDPs (<a class="xref" href="index.html#sec:results-hierarchical">Section 17.9</a>,
-<a class="xref" href="index.html#sec:results-3level">Section 17.11</a>), finite
-acuity-by-colony sensitivity, and finite-grid acuity recovery (<a class="xref" href="index.html#sec:results-sensitivity">Section 17.13</a>,
-<a class="xref" href="index.html#sec:results-parameter-recovery">Section 18</a>).</p>
+studies cover declared contamination (<span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span>),
+active movement (<span class="citation"
+data-cites="sec:results-moving">[@sec:results-moving]</span>), two- and
+three-level POMDPs (<span class="citation"
+data-cites="sec:results-hierarchical">[@sec:results-hierarchical]</span>,
+<span class="citation"
+data-cites="sec:results-3level">[@sec:results-3level]</span>), finite
+acuity-by-colony sensitivity, and finite-grid acuity recovery (<span
+class="citation"
+data-cites="sec:results-sensitivity">[@sec:results-sensitivity]</span>,
+<span class="citation"
+data-cites="sec:results-parameter-recovery">[@sec:results-parameter-recovery]</span>).</p>
 <p><strong>Declared paired analysis.</strong> The configured comparison
-uses matched-pairs Wilcoxon tests <span class="citation">(Wilcoxon 1945; Fay and Proschan 2010)</span>, Benjamini–Hochberg FDR adjustment
-<span class="citation">(Benjamini and Hochberg 1995)</span>, percentile-bootstrap intervals
-<span class="citation">(Efron and Tibshirani 1993)</span>, rank/effect-size caveats <span class="citation">(Nakagawa and Cuthill 2007)</span>, and
+uses matched-pairs Wilcoxon tests [wilcoxon1945individual;
+fay2010wilcoxon], Benjamini–Hochberg FDR adjustment
+[benjamini1995controlling], percentile-bootstrap intervals
+[efron1993bootstrap], rank/effect-size caveats [nakagawa2007effect], and
 an observed-effect planning approximation. These additions are project
 analyses, not claims about the source paper.</p>
 <p><strong>Objective-backed server control.</strong>
 <code>variational_aggregate</code> descends its stated free energy
-(<a class="xref" href="index.html#eq:agg-free-energy">Eq. (12)</a>); a
+(<span class="citation"
+data-cites="eq:agg-free-energy">[@eq:agg-free-energy]</span>); a
 converged fixed point is coordinatewise stationary. The rule has a raw
-effective-weight bound and a finite redescending diagnostic (<a class="xref" href="index.html#fig:bounded-influence">Figure 20</a>).
+effective-weight bound and a finite redescending diagnostic (<span
+class="citation"
+data-cites="fig:bounded-influence">[@fig:bounded-influence]</span>).
 Whether an equally defensible objective has the sharper reverse-KL
 heuristic as its minimizer remains open.</p>
 <p>The contribution is the bridge: an explicit connection between

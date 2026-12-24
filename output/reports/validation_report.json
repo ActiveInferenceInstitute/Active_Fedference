@@ -1,36 +1,171 @@
 {
+  "timestamp": "2026-12-15T18:15:06Z",
   "checks": {
-    "Artifact manifest": true,
-    "Enabled render outputs": true,
-    "Evidence registry": true,
-    "Figure registry": true,
-    "Markdown validation": true,
-    "Output structure": true,
     "PDF validation": true,
+    "Transmission bookends": true,
+    "Enabled render outputs": true,
+    "Markdown validation": true,
+    "Output structure": false,
+    "Figure registry": true,
+    "Evidence registry": true,
     "Project design overlays": true,
-    "Transmission bookends": true
+    "Artifact manifest": true,
+    "Rendered provenance inputs": false
   },
   "figure_issues": [],
   "output_statistics": {
-    "data": {
-      "files": 5,
-      "size_mb": 1.0398035049438477
-    },
+    "evidence_issues": [
+      "accessibility.md:136: unsupported number 400%"
+    ],
     "detailed_validation": {
-      "directories": {
-        "data": {
-          "exists": true,
-          "file_count": 5,
-          "largest_file": "pipeline_provenance.json",
-          "largest_file_path": "data/pipeline_provenance.json",
-          "size_mb": "1.04"
+      "structure": {
+        "valid": false,
+        "issues": [
+          "Missing required combined PDF"
+        ],
+        "missing_files": [
+          "Active_Fedference_combined.pdf"
+        ],
+        "suspicious_sizes": [],
+        "warnings": [],
+        "directory_structure": {
+          "combined_pdf": {
+            "exists": false,
+            "size_mb": 0.0,
+            "readable": false,
+            "required": true
+          },
+          "pdf": {
+            "exists": true,
+            "files": 1,
+            "size_mb": 12.02,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "web": {
+            "exists": true,
+            "files": 1337,
+            "size_mb": 48.25,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "slides": {
+            "exists": true,
+            "files": 94,
+            "size_mb": 33.48,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "docx": {
+            "exists": false,
+            "files": 0,
+            "size_mb": 0.0,
+            "optional": true,
+            "required": false
+          },
+          "epub": {
+            "exists": false,
+            "files": 0,
+            "size_mb": 0.0,
+            "optional": true,
+            "required": false
+          },
+          "figures": {
+            "exists": true,
+            "files": 1285,
+            "size_mb": 43.83,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "data": {
+            "exists": true,
+            "files": 5,
+            "size_mb": 1.04,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "reports": {
+            "exists": true,
+            "files": 29,
+            "size_mb": 3.06,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "simulations": {
+            "exists": false,
+            "files": 0,
+            "size_mb": 0.0,
+            "optional": true,
+            "required": false
+          },
+          "llm": {
+            "exists": false,
+            "files": 0,
+            "size_mb": 0.0,
+            "optional": true,
+            "required": false
+          },
+          "logs": {
+            "exists": false,
+            "files": 0,
+            "size_mb": 0.0,
+            "optional": true,
+            "required": false
+          },
+          "docs": {
+            "exists": true,
+            "files": 2,
+            "size_mb": 0.07,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "manuscript": {
+            "exists": true,
+            "files": 51,
+            "size_mb": 0.84,
+            "readable": true,
+            "optional": false,
+            "required": true
+          },
+          "release": {
+            "exists": true,
+            "files": 3,
+            "size_mb": 0.96,
+            "readable": true,
+            "optional": false,
+            "required": true
+          }
         },
-        "docs": {
+        "inventory_mode": "stable-local-output-v1"
+      },
+      "directories": {
+        "pdf": {
           "exists": true,
-          "file_count": 2,
-          "largest_file": "api_glossary.md",
-          "largest_file_path": "docs/api_glossary.md",
-          "size_mb": "0.07"
+          "file_count": 1,
+          "size_mb": "12.02",
+          "largest_file": "active_fedference_combined.pdf",
+          "largest_file_path": "pdf/active_fedference_combined.pdf"
+        },
+        "web": {
+          "exists": true,
+          "file_count": 1337,
+          "size_mb": "48.25",
+          "largest_file": "source-web-fonts.js",
+          "largest_file_path": "web/assets/source-web-fonts.js"
+        },
+        "slides": {
+          "exists": true,
+          "file_count": 94,
+          "size_mb": "33.48",
+          "largest_file": "13_methods_statistics_slides.pdf",
+          "largest_file_path": "slides/13_methods_statistics_slides.pdf"
         },
         "docx": {
           "exists": false,
@@ -45,9 +180,28 @@
         "figures": {
           "exists": true,
           "file_count": 1285,
+          "size_mb": "43.83",
           "largest_file": "evidence_replication_map.png",
-          "largest_file_path": "figures/evidence_replication_map.png",
-          "size_mb": "43.83"
+          "largest_file_path": "figures/evidence_replication_map.png"
+        },
+        "data": {
+          "exists": true,
+          "file_count": 5,
+          "size_mb": "1.04",
+          "largest_file": "pipeline_provenance.json",
+          "largest_file_path": "data/pipeline_provenance.json"
+        },
+        "reports": {
+          "exists": true,
+          "file_count": 29,
+          "size_mb": "3.06",
+          "largest_file": "robustness_review_grid.json",
+          "largest_file_path": "reports/robustness_review_grid.json"
+        },
+        "simulations": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
         },
         "llm": {
           "exists": false,
@@ -59,213 +213,66 @@
           "file_count": 0,
           "size_mb": "0.00"
         },
+        "docs": {
+          "exists": true,
+          "file_count": 2,
+          "size_mb": "0.07",
+          "largest_file": "api_glossary.md",
+          "largest_file_path": "docs/api_glossary.md"
+        },
         "manuscript": {
           "exists": true,
           "file_count": 51,
+          "size_mb": "0.84",
           "largest_file": "cover_image.png",
-          "largest_file_path": "manuscript/cover_image.png",
-          "size_mb": "0.84"
-        },
-        "pdf": {
-          "exists": true,
-          "file_count": 1,
-          "largest_file": "active_fedference_combined.pdf",
-          "largest_file_path": "pdf/active_fedference_combined.pdf",
-          "size_mb": "12.21"
+          "largest_file_path": "manuscript/cover_image.png"
         },
         "release": {
           "exists": true,
           "file_count": 3,
+          "size_mb": "0.96",
           "largest_file": "manifest.json",
-          "largest_file_path": "release/manifest.json",
-          "size_mb": "0.96"
-        },
-        "reports": {
-          "exists": true,
-          "file_count": 29,
-          "largest_file": "robustness_review_grid.json",
-          "largest_file_path": "reports/robustness_review_grid.json",
-          "size_mb": "3.06"
-        },
-        "simulations": {
-          "exists": false,
-          "file_count": 0,
-          "size_mb": "0.00"
-        },
-        "slides": {
-          "exists": true,
-          "file_count": 94,
-          "largest_file": "13_methods_statistics_slides.pdf",
-          "largest_file_path": "slides/13_methods_statistics_slides.pdf",
-          "size_mb": "33.49"
-        },
-        "web": {
-          "exists": true,
-          "file_count": 1337,
-          "largest_file": "source-web-fonts.js",
-          "largest_file_path": "web/assets/source-web-fonts.js",
-          "size_mb": "48.25"
+          "largest_file_path": "release/manifest.json"
         }
       },
       "file_counts": {
-        "data": 5,
-        "docs": 2,
-        "figures": 1285,
-        "manuscript": 51,
         "pdf": 1,
-        "release": 3,
-        "reports": 29,
+        "web": 1337,
         "slides": 94,
-        "web": 1337
+        "figures": 1285,
+        "data": 5,
+        "reports": 29,
+        "docs": 2,
+        "manuscript": 51,
+        "release": 3
       },
-      "inventory_mode": "stable-local-output-v1",
+      "total_size_mb": 143.55784130096436,
       "issues_by_severity": {
-        "critical": [],
-        "info": [],
-        "warning": []
+        "critical": [
+          "Missing required combined PDF",
+          "Missing expected file: Active_Fedference_combined.pdf (project-specific combined PDF for Active_Fedference)"
+        ],
+        "warning": [],
+        "info": []
       },
-      "recommendations": [],
-      "structure": {
-        "directory_structure": {
-          "combined_pdf": {
-            "exists": true,
-            "readable": true,
-            "size_mb": 12.21
-          },
-          "data": {
-            "exists": true,
-            "files": 5,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 1.04
-          },
-          "docs": {
-            "exists": true,
-            "files": 2,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 0.07
-          },
-          "docx": {
-            "exists": false,
-            "files": 0,
-            "optional": true,
-            "required": false,
-            "size_mb": 0.0
-          },
-          "epub": {
-            "exists": false,
-            "files": 0,
-            "optional": true,
-            "required": false,
-            "size_mb": 0.0
-          },
-          "figures": {
-            "exists": true,
-            "files": 1285,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 43.83
-          },
-          "llm": {
-            "exists": false,
-            "files": 0,
-            "optional": true,
-            "required": false,
-            "size_mb": 0.0
-          },
-          "logs": {
-            "exists": false,
-            "files": 0,
-            "optional": true,
-            "required": false,
-            "size_mb": 0.0
-          },
-          "manuscript": {
-            "exists": true,
-            "files": 51,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 0.84
-          },
-          "pdf": {
-            "exists": true,
-            "files": 1,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 12.21
-          },
-          "release": {
-            "exists": true,
-            "files": 3,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 0.96
-          },
-          "reports": {
-            "exists": true,
-            "files": 29,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 3.06
-          },
-          "simulations": {
-            "exists": false,
-            "files": 0,
-            "optional": true,
-            "required": false,
-            "size_mb": 0.0
-          },
-          "slides": {
-            "exists": true,
-            "files": 94,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 33.49
-          },
-          "web": {
-            "exists": true,
-            "files": 1337,
-            "optional": false,
-            "readable": true,
-            "required": true,
-            "size_mb": 48.25
-          }
-        },
-        "inventory_mode": "stable-local-output-v1",
-        "issues": [],
-        "missing_files": [],
-        "suspicious_sizes": [],
-        "valid": true,
-        "warnings": []
-      },
-      "total_size_mb": 143.74176216125488
-    },
-    "evidence_issues": [
-      "accessibility.md:136: unsupported number 400%"
-    ],
-    "figures": {
-      "files": 1285,
-      "size_mb": 43.83324432373047
+      "recommendations": [
+        {
+          "priority": "high",
+          "action": "Review critical issues in output generation",
+          "details": "Check PDF rendering and copy stages for errors"
+        }
+      ],
+      "inventory_mode": "stable-local-output-v1"
     },
     "inventory_mode": "stable-local-output-v1",
-    "pdf": {
-      "files": 1,
-      "size_mb": 12.209617614746094
-    },
     "stable_inventory": {
+      "mode": "stable-local-output-v1",
+      "total_files": 2807,
+      "total_size_bytes": 150531307,
       "categories": {
         "data": {
           "files": 5,
-          "size_bytes": 1090313
+          "size_bytes": 1090360
         },
         "docs": {
           "files": 2,
@@ -281,7 +288,7 @@
         },
         "pdf": {
           "files": 1,
-          "size_bytes": 12802712
+          "size_bytes": 12607040
         },
         "release": {
           "files": 3,
@@ -293,346 +300,44 @@
         },
         "slides": {
           "files": 94,
-          "size_bytes": 35111573
+          "size_bytes": 35111498
         },
         "web": {
           "files": 1337,
-          "size_bytes": 50590034
+          "size_bytes": 50592879
         }
-      },
-      "mode": "stable-local-output-v1",
-      "total_files": 2807,
-      "total_size_bytes": 150724162
+      }
+    },
+    "pdf": {
+      "files": 1,
+      "size_mb": 12.02301025390625
+    },
+    "figures": {
+      "files": 1285,
+      "size_mb": 43.83324432373047
+    },
+    "data": {
+      "files": 5,
+      "size_mb": 1.0398483276367188
+    },
+    "rendered_provenance_issue": {
+      "code": "SOURCE_SYMLINK_ESCAPE",
+      "message": "source symlink escapes repository: /Users/friedman/.codex/worktrees/aii-frontier-fed/Active_Fedference/.tmp/sdist-smoke/bin/python"
     }
   },
-  "recommendations": [],
   "summary": {
-    "all_passed": true,
-    "failed": 0,
+    "total_checks": 10,
+    "passed": 8,
+    "failed": 2,
     "figure_issues_count": 0,
-    "passed": 9,
-    "total_checks": 9
+    "all_passed": false
   },
-  "timestamp": "2026-12-13T00:33:04Z",
-  "validated_inputs": {
-    "artifact_manifest": {
-      "path": "output/reports/artifact_manifest.json",
-      "sha256": "1e53bbb22f22163a4e95f0bc6b2a5f5958a153ea4889afef3ed26d6d53e2d2ab",
-      "size_bytes": 977361
-    },
-    "combined_manuscript": {
-      "path": "output/web/_combined_manuscript.md",
-      "sha256": "81bfa09b547701c925c03bd47a4dd8d59606d24689c815b73a5c65d0a7580f1d",
-      "size_bytes": 365030
-    },
-    "composition_manifest": {
-      "path": "output/reports/manuscript_composition.json",
-      "sha256": "387d4ac73107870106ae1968639014343157e0e969334ae9f1b18263eaf546b0",
-      "size_bytes": 10204
-    },
-    "consumed_manuscript": [
-      {
-        "rendered_path": "output/manuscript/00a_graphical_model.md",
-        "rendered_sha256": "53898d2cf1b0d24c12baf82067508d939ba2955cf0611c4bbd3c218700b10c8a",
-        "source_path": "docs/manuscript/00a_graphical_model.md",
-        "source_sha256": "53898d2cf1b0d24c12baf82067508d939ba2955cf0611c4bbd3c218700b10c8a"
-      },
-      {
-        "rendered_path": "output/manuscript/00b_graphical_robustness.md",
-        "rendered_sha256": "7db88f2fdf2033cd2dd93dde7bf2648b43725bf31f1a49005d327fae0c09fb22",
-        "source_path": "docs/manuscript/00b_graphical_robustness.md",
-        "source_sha256": "7db88f2fdf2033cd2dd93dde7bf2648b43725bf31f1a49005d327fae0c09fb22"
-      },
-      {
-        "rendered_path": "output/manuscript/00c_graphical_execution.md",
-        "rendered_sha256": "60e0b119528e346293e09f1c8e43d0addbb640bab8b3a44773efa5a97fdec631",
-        "source_path": "docs/manuscript/00c_graphical_execution.md",
-        "source_sha256": "60e0b119528e346293e09f1c8e43d0addbb640bab8b3a44773efa5a97fdec631"
-      },
-      {
-        "rendered_path": "output/manuscript/00_abstract.md",
-        "rendered_sha256": "9185aa6227b52d6ac8687564b81cb3d22e46ec4ee3544a782bc51853afe511a4",
-        "source_path": "docs/manuscript/00_abstract.md",
-        "source_sha256": "a548727e798efe857410e77da64173246e14e5fe1b3da690b5a0b5e7a8b72ee8"
-      },
-      {
-        "rendered_path": "output/manuscript/01_introduction.md",
-        "rendered_sha256": "2a44c85894439daa262d1c56c8a596fe68799146c91b01347035f3fda4ea8c35",
-        "source_path": "docs/manuscript/01_introduction.md",
-        "source_sha256": "076f62300e10d8ab7845ab3b875b9dc4a0f9ffc2b1d3f79e7d866d8d0bcf1787"
-      },
-      {
-        "rendered_path": "output/manuscript/02_gap.md",
-        "rendered_sha256": "28e5c5d6646a29d92e04de7881da639eb427fabc44edf90fba4e5b2c1d40bf0f",
-        "source_path": "docs/manuscript/02_gap.md",
-        "source_sha256": "28e5c5d6646a29d92e04de7881da639eb427fabc44edf90fba4e5b2c1d40bf0f"
-      },
-      {
-        "rendered_path": "output/manuscript/03_contributions.md",
-        "rendered_sha256": "571eb83478a871944e9f3f61ceec578153ff8b966c88f97dfc28f4ceb3b37d5b",
-        "source_path": "docs/manuscript/03_contributions.md",
-        "source_sha256": "cfff828d1dae9cb51b968be9f75646f662df303ad12f6a75f213fe4520997d84"
-      },
-      {
-        "rendered_path": "output/manuscript/04_methods_overview.md",
-        "rendered_sha256": "dded2de5a95078d0853858fccbc73f942cd9f7459cb919568f43c2e782417942",
-        "source_path": "docs/manuscript/04_methods_overview.md",
-        "source_sha256": "872e3a04eb2785c848eba9be6ee3eec56033d867a1afaa93b9a30157c00860df"
-      },
-      {
-        "rendered_path": "output/manuscript/05_methods_generalized_bayes.md",
-        "rendered_sha256": "e700f5200ff1cceb8b0e9d26693c05f53ad59bc3772858ed5f41c4f4425b48c2",
-        "source_path": "docs/manuscript/05_methods_generalized_bayes.md",
-        "source_sha256": "74debdb6e3367f100c29b8624ce9ccda21eb166de8f28ad0d283f7b7a0772e41"
-      },
-      {
-        "rendered_path": "output/manuscript/06_methods_divergences_and_losses.md",
-        "rendered_sha256": "7c5d8ee89ed7da885e3ce376e4d3f4136ee63d3992815365a8783aa27966ea51",
-        "source_path": "docs/manuscript/06_methods_divergences_and_losses.md",
-        "source_sha256": "8993b461a1335671e4e7a7029f161775f51966a8835697d40957482b7c9ed084"
-      },
-      {
-        "rendered_path": "output/manuscript/07_methods_aggregation.md",
-        "rendered_sha256": "b0bcc2172310b5e7c2edbffd7299724d4a1e03b13819996675af3f60c88a0736",
-        "source_path": "docs/manuscript/07_methods_aggregation.md",
-        "source_sha256": "b51cc5c483d822456f655754521bf44d40bdac1b8afba28e63bb72ccf0902eb6"
-      },
-      {
-        "rendered_path": "output/manuscript/08_methods_belief_sharing.md",
-        "rendered_sha256": "50c34a0599e02b73424590d060d2da4d7625a447f1d9a5e393d38bbf0f328088",
-        "source_path": "docs/manuscript/08_methods_belief_sharing.md",
-        "source_sha256": "1afe08016213b2d5c6d172a3e41b0792e5176b37d287579e72bffb2a4a536f8c"
-      },
-      {
-        "rendered_path": "output/manuscript/09_methods_generative_model.md",
-        "rendered_sha256": "20595dde620efa0d8eeda6e0b2b4239d8f9b269cf292f14af186c1de248edd9e",
-        "source_path": "docs/manuscript/09_methods_generative_model.md",
-        "source_sha256": "658e86b402e239bcabeb7dbe64c9fead02e465c9fe86ab0efc8171ec7dfb3b62"
-      },
-      {
-        "rendered_path": "output/manuscript/10_methods_learning.md",
-        "rendered_sha256": "6c6b48b54d02474005b858698e277f074b3f9bcb40cd0dbd81f4cef982d2da69",
-        "source_path": "docs/manuscript/10_methods_learning.md",
-        "source_sha256": "e9ccaf9e5d7bef462d63a5acad226749246e56618d891004f83e5b48e7de34d6"
-      },
-      {
-        "rendered_path": "output/manuscript/11_methods_contamination.md",
-        "rendered_sha256": "5c2d21c8c275ed2684c0039b4c586a2239acce26d6ba1c7330ce274d10b244f8",
-        "source_path": "docs/manuscript/11_methods_contamination.md",
-        "source_sha256": "a98bb64e2919beb9105b4cdd1d8fbdc659388419c0c47ccf9e4c430d518b8719"
-      },
-      {
-        "rendered_path": "output/manuscript/12_methods_experimental_design.md",
-        "rendered_sha256": "52debb0d3b95a6dd844626d9a4b570fc2afe9bc543c4d179e8d5e5423c05afa5",
-        "source_path": "docs/manuscript/12_methods_experimental_design.md",
-        "source_sha256": "df867016298a2eeca2875aca6367ac7fdaf3fc2073f3252ce98a2162b1aad543"
-      },
-      {
-        "rendered_path": "output/manuscript/13_methods_statistics.md",
-        "rendered_sha256": "b850b58d5e93184a31b70eafe2d88d5626a9249335f3b972c9f0cfcc274b1e17",
-        "source_path": "docs/manuscript/13_methods_statistics.md",
-        "source_sha256": "e3e3ea67f8ada41ff1c3e4bd662dbe65c0229a79099fc727959368547dc5cf02"
-      },
-      {
-        "rendered_path": "output/manuscript/14_formalism.md",
-        "rendered_sha256": "2187b8c1f44acff0c151d20be1dc0d09b457642da955b847992c89a8a5fef768",
-        "source_path": "docs/manuscript/14_formalism.md",
-        "source_sha256": "156e8cf65fa457befbdb1a2009948fadffb2d18116ab9b0c80de7a44969df22a"
-      },
-      {
-        "rendered_path": "output/manuscript/15_results_recovery.md",
-        "rendered_sha256": "1fd7fa1ab32389c2278d9ceec25a45a1feffc9fe049601d0013255503294a29d",
-        "source_path": "docs/manuscript/15_results_recovery.md",
-        "source_sha256": "f2a5f9c2d0e5731f2a2c5474f29237d3eb11758d2d2fa52a165bd604fb7d2d91"
-      },
-      {
-        "rendered_path": "output/manuscript/16_results_belief_sharing.md",
-        "rendered_sha256": "5d3a97bc904522422b3832e7e69559f1929aa23e0e2cae899055051d58fbdb97",
-        "source_path": "docs/manuscript/16_results_belief_sharing.md",
-        "source_sha256": "e88ef353743cc1ae7114b5f2e9e6cca2a732fa889908583cefc022e5ad746ae7"
-      },
-      {
-        "rendered_path": "output/manuscript/17_results_language.md",
-        "rendered_sha256": "c70fa66076649ab039dadff36c691c7079af9639f2afa16792bc6453392f7f02",
-        "source_path": "docs/manuscript/17_results_language.md",
-        "source_sha256": "9996d7161fec5cf4fbbcd5038c70c13eb6fcce22bcdc6889ed2679c61133ece2"
-      },
-      {
-        "rendered_path": "output/manuscript/18_results_emergence.md",
-        "rendered_sha256": "7dca34999f5e81cb33a1e6b027a2fea4022e43e6c6db1584ff6b80a088873dd7",
-        "source_path": "docs/manuscript/18_results_emergence.md",
-        "source_sha256": "ed4f3fd1ccf363ff182ba48a5000f153a1e56c4f49a4104c2c419af2dd2c416d"
-      },
-      {
-        "rendered_path": "output/manuscript/19_results_robustness.md",
-        "rendered_sha256": "463b3e0f07c1f603f38e690f734862aa3dbe772c3a997e61649098f21dc2fff1",
-        "source_path": "docs/manuscript/19_results_robustness.md",
-        "source_sha256": "aa35015ab6ab6b5a391a514c5433f9ff04f5478b09482d3455b48b32cd210cf1"
-      },
-      {
-        "rendered_path": "output/manuscript/20_results_baseline.md",
-        "rendered_sha256": "913db1a1b5b9de285e4af3fa6e380c1aae2a79cc0c4d9edeef9b30878ed66dd0",
-        "source_path": "docs/manuscript/20_results_baseline.md",
-        "source_sha256": "0b84a5552d578bc18bfe99c1b9af0590fa6f8d8988dd5ad9ff2f3c649b2705df"
-      },
-      {
-        "rendered_path": "output/manuscript/21_discussion_findings.md",
-        "rendered_sha256": "65a78e6bf07f43e6d57adbfa64150ff208ba999b36d4356c5529a93b7f3fe14b",
-        "source_path": "docs/manuscript/21_discussion_findings.md",
-        "source_sha256": "48c72dd3f656e60e1becc19b9e1150ad5fa3a250758cd5f78089c3867b878eb3"
-      },
-      {
-        "rendered_path": "output/manuscript/22_discussion_related_work.md",
-        "rendered_sha256": "9bd90deed029d0fc5eb9188cb1958d5f96228f0aab5e73dd7d950f7a5a1ccaa7",
-        "source_path": "docs/manuscript/22_discussion_related_work.md",
-        "source_sha256": "9bd90deed029d0fc5eb9188cb1958d5f96228f0aab5e73dd7d950f7a5a1ccaa7"
-      },
-      {
-        "rendered_path": "output/manuscript/23_discussion_limitations.md",
-        "rendered_sha256": "891510c37b9bf052482c0bac15bcf917ff615846ff1f1bacf173e2c58f9ea5ee",
-        "source_path": "docs/manuscript/23_discussion_limitations.md",
-        "source_sha256": "891510c37b9bf052482c0bac15bcf917ff615846ff1f1bacf173e2c58f9ea5ee"
-      },
-      {
-        "rendered_path": "output/manuscript/24_discussion_future.md",
-        "rendered_sha256": "d7f6771ee3786c91839a8fdf53da1e74a6ec70f504dce4255de5eb9cf46fb2db",
-        "source_path": "docs/manuscript/24_discussion_future.md",
-        "source_sha256": "758882e56cce2a130dac17d57abafcea34b183a87a62af2d2a80ff8d48a2614f"
-      },
-      {
-        "rendered_path": "output/manuscript/25_conclusion.md",
-        "rendered_sha256": "f8d9e109afe1c9c70abac164f50b82af11d7676895a42bb5d61d3124efc89d57",
-        "source_path": "docs/manuscript/25_conclusion.md",
-        "source_sha256": "5d155accd8d3606b5b5c594f6c785207fb312870750fc5ff9e0987b159d3f154"
-      },
-      {
-        "rendered_path": "output/manuscript/26_reproducibility.md",
-        "rendered_sha256": "edc8a39f43bb5c4ccf3b6d9d6cb1a9ca83a1f1ebc911ec78affe01df5b6dc2b4",
-        "source_path": "docs/manuscript/26_reproducibility.md",
-        "source_sha256": "da4018bb412ebcb80cad59e833d4346a50604997a6375a4cc678a378aa8c5e8a"
-      },
-      {
-        "rendered_path": "output/manuscript/26_reproducibility_provenance.md",
-        "rendered_sha256": "269a6dc96e553d786e7cdc5b7836d6d6ca784f9dc9308a26712d9a3b49004fb9",
-        "source_path": "docs/manuscript/26_reproducibility_provenance.md",
-        "source_sha256": "aebb7013ccf3097fae887284a7fd1de9847caa213aa17e8c9c64d4db72d77739"
-      },
-      {
-        "rendered_path": "output/manuscript/27_supplement_aggregation_objective.md",
-        "rendered_sha256": "85079db58c581cf403851af384a633fecd98d4e21816beb8bc30e0b1e1eed2ef",
-        "source_path": "docs/manuscript/27_supplement_aggregation_objective.md",
-        "source_sha256": "3c8bcc984616c166c8672e229195a4e0c7525d121e49a439ce02c296d5416cf7"
-      },
-      {
-        "rendered_path": "output/manuscript/28_supplement_extended_methods.md",
-        "rendered_sha256": "7f03de8a6a64ac093a66aa485d6066941a512773af3bbdb5fd4ac389708c0ce9",
-        "source_path": "docs/manuscript/28_supplement_extended_methods.md",
-        "source_sha256": "5c99f18810ee93e42ebe8ea9a81e03e1904a4eae2ffb8209c33d2bb940a0bd1a"
-      },
-      {
-        "rendered_path": "output/manuscript/29_supplement_federation_protocol.md",
-        "rendered_sha256": "b5f9b0a1290f29243b83d3018784a0fe709f7989ff61f11e81069ef25f28ff29",
-        "source_path": "docs/manuscript/29_supplement_federation_protocol.md",
-        "source_sha256": "55e5c7414d91e5d8ea77cb11734c89c6735a51b2a88d21b39312342335023552"
-      },
-      {
-        "rendered_path": "output/manuscript/30_supplement_notation.md",
-        "rendered_sha256": "a572d585c9906d250becb2fd280b8ea50efea7e63948ab8dec556974488e40c0",
-        "source_path": "docs/manuscript/30_supplement_notation.md",
-        "source_sha256": "730dacd24e5debd74652355d5cc905befa81a9f081c9a9769ee6b91027567cda"
-      },
-      {
-        "rendered_path": "output/manuscript/S05_results_moving_world.md",
-        "rendered_sha256": "71660381750ee23d4337493a965bc96dbecb8a3baa433048f477a67cb507b316",
-        "source_path": "docs/manuscript/S05_results_moving_world.md",
-        "source_sha256": "b55abba0bab52987780df6524fdbfa16471faecc4c22356b84f4a3a1f7599632"
-      },
-      {
-        "rendered_path": "output/manuscript/S06_supp_moving_world.md",
-        "rendered_sha256": "02ffcb446d8efe6f61657c0a30cbbc03b8738e2e08dfdee8a7567e68e649dfb5",
-        "source_path": "docs/manuscript/S06_supp_moving_world.md",
-        "source_sha256": "2f89f49d37d5d4ad0acfdd373a12e5ebda1e09ae6b6b6f670ba53409c0fa85a4"
-      },
-      {
-        "rendered_path": "output/manuscript/S09_results_hierarchical_pomdp.md",
-        "rendered_sha256": "ec86ef4a473247874e1da4f00b81ceab054f3380c54d6c9069b383910d93d7e6",
-        "source_path": "docs/manuscript/S09_results_hierarchical_pomdp.md",
-        "source_sha256": "3ec4ee84523d9d650a4f8d6697cb54648dd09b04a847cddc65d24314f3941383"
-      },
-      {
-        "rendered_path": "output/manuscript/S10_supp_hierarchical_pomdp.md",
-        "rendered_sha256": "db606d8515ee86d8b9874f91d6de0638b4bda175cf19508176fb187b64ab5f02",
-        "source_path": "docs/manuscript/S10_supp_hierarchical_pomdp.md",
-        "source_sha256": "e1cd49ff1aa803ebadf3f1e97be7591257684a781712b256c33a302dbcc2539d"
-      },
-      {
-        "rendered_path": "output/manuscript/S11_results_3level_pomdp.md",
-        "rendered_sha256": "05cad047b40f1e500448acf40418e6d42e9152cfdd5d3cda08b9fad0dba1b2c8",
-        "source_path": "docs/manuscript/S11_results_3level_pomdp.md",
-        "source_sha256": "2a2f4a78bb1e066d72e352b9b5b8753b3cf44ec17547417b9a694e6208735ced"
-      },
-      {
-        "rendered_path": "output/manuscript/S12_supp_3level_pomdp.md",
-        "rendered_sha256": "20141fac68bc0e86e04e6b273f8557ae069384844123e294b7b79f7308c03a80",
-        "source_path": "docs/manuscript/S12_supp_3level_pomdp.md",
-        "source_sha256": "bb3412be41354d3d8bec8478330eca3585fd156510a21d62d89d77af87e0456c"
-      },
-      {
-        "rendered_path": "output/manuscript/S13_results_sensitivity.md",
-        "rendered_sha256": "f118c0e638ed8c8768f26b7676a093aace0a1fad710563d6265909c93c312dac",
-        "source_path": "docs/manuscript/S13_results_sensitivity.md",
-        "source_sha256": "5fb38ce92f045997c7865b5c3bb33e08d65c8f834f9ee91041a8493a7c614eed"
-      },
-      {
-        "rendered_path": "output/manuscript/S14_supp_sensitivity.md",
-        "rendered_sha256": "369a55979aa17f498ec2bdf0c88d4c236d1a9e314c7659fd966b4d9baaf2150d",
-        "source_path": "docs/manuscript/S14_supp_sensitivity.md",
-        "source_sha256": "6a89873441bd97eac86360c2bd7167af70fedfab4c6ee8c6cf7093558e8c1922"
-      },
-      {
-        "rendered_path": "output/manuscript/S15_results_parameter_recovery.md",
-        "rendered_sha256": "7683c9faf7f7308ecb08070d7843d1387a362a461dd3c4641ea442ccfc9fa50f",
-        "source_path": "docs/manuscript/S15_results_parameter_recovery.md",
-        "source_sha256": "81b04d6acddd248564df919ab4062033146da6269d26a5f7f57622e7ae38dbbf"
-      },
-      {
-        "rendered_path": "output/manuscript/S16_results_hierarchical_bmr.md",
-        "rendered_sha256": "129aa392303b673d04b6d656d3f79c3c5e2cc293901c57bac6a6e1cb62fbf67d",
-        "source_path": "docs/manuscript/S16_results_hierarchical_bmr.md",
-        "source_sha256": "1f8af54dc1183d3b31f620b8f145e5ba4aba20c1b5870643aa4d5b0f158ecdec"
-      },
-      {
-        "rendered_path": "output/manuscript/S17_results_heuristic_characterization.md",
-        "rendered_sha256": "2d05177fe89081bba350566ba848c1112b8db0e2240bc52a7a7133d61e21daa9",
-        "source_path": "docs/manuscript/S17_results_heuristic_characterization.md",
-        "source_sha256": "e08ae20ea0ca1c3eba40d4e2d94519308eb69b881f4306604dcbfde7ba6a62a1"
-      },
-      {
-        "rendered_path": "output/manuscript/99_references.md",
-        "rendered_sha256": "29666184d1e934cfcab58c16ee9bde46a600a325ecd25305171dfe970ef6e4de",
-        "source_path": "docs/manuscript/99_references.md",
-        "source_sha256": "29666184d1e934cfcab58c16ee9bde46a600a325ecd25305171dfe970ef6e4de"
-      }
-    ],
-    "fingerprints": {
-      "config": {
-        "file_count": 20,
-        "sha256": "a083736d51f2fe329ddf691cc4296af8f57b08d1c1708c9b8ea83ec9623601bf"
-      },
-      "output": {
-        "file_count": 2807,
-        "sha256": "4a8a63cf14bdc993c9da3aebf4d061d21b8b15b214fd4a349332a095fc1eaf60"
-      },
-      "source": {
-        "file_count": 390,
-        "sha256": "3149b1f939232144a14992c82d9459dbbf7d5d2bd6bcd41300c252b3a1f77348"
-      },
-      "stage": {
-        "file_count": 1597,
-        "sha256": "91a0029f0ec0fb7c85164b9d67f09212608fc10fb09496ee1e65132638edd246"
-      }
-    },
-    "project": "working/active_fedference",
-    "schema_version": "template-validated-rendered-inputs-v1"
-  }
+  "recommendations": [
+    {
+      "priority": "high",
+      "issue": "Missing output directories",
+      "action": "Ensure all analysis scripts completed successfully",
+      "file": "/Users/friedman/.codex/worktrees/aii-frontier-fed/Active_Fedference/output"
+    }
+  ]
 }

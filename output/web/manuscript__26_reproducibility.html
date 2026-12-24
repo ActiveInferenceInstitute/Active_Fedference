@@ -731,7 +731,7 @@ code to publication.</p>
 <p>The discipline is the one that gates this project’s CI: every prose
 number is a generated token, every token is emitted by one generator
 function, and any drift between narrative and computed result fails the
-build before a green PDF exists <span class="citation">(Peng 2011)</span>.</p>
+build before a green PDF exists [peng2011reproducible].</p>
 <h2 id="sec:repro-determinism">Determinism contract for seeded
 scientific results</h2>
 <p>Reproducing every reported number requires only two recorded inputs:
@@ -757,7 +757,8 @@ from a research report. It validates one-dimensional categorical inputs,
 hashes the canonical semantic request, delegates once to the shared
 aggregation domain, and records numerical health without adding a
 decision or interpretation.</p>
-<p>The application flow in <a class="xref" href="index.html#fig:application-integrity-flow">Figure 22</a>
+<p>The application flow in <span class="citation"
+data-cites="fig:application-integrity-flow">[@fig:application-integrity-flow]</span>
 reads from top to bottom. Panel A follows validation and canonical
 hashing; Panel B places the exact two-by-two <code>solver_status</code>
 key below the result classifier; Panel C separates the upper
@@ -852,11 +853,12 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>Reproducible build epoch (UTC)</td>
-<td>2026-12-13T00:33:04Z</td>
+<td>2026-12-15T18:15:06Z</td>
 </tr>
 </tbody>
 </table></div>
-<p>The exact environment used for the reported run is recorded in <a class="xref" href="index.html#tbl:repro_env">Table 10</a>.</p>
+<p>The exact environment used for the reported run is recorded in <span
+class="citation" data-cites="tbl:repro_env">[@tbl:repro_env]</span>.</p>
 <h2 id="sec:repro-accessibility">Reader-surface accessibility
 boundary</h2>
 <p>The validated HTML manuscript is the canonical accessibility-enhanced
@@ -891,7 +893,7 @@ surface</h2>
 successful receipt records zero failed cases. The project no-mocks
 policy remains a separately executable source contract.</p>
 <p><strong>Combined line and branch coverage on
-<code>src/</code>.</strong> 92.41%, achieved by the bound full gate with
+<code>src/</code>.</strong> 92.42%, achieved by the bound full gate with
 branch measurement enabled. The shared coverage threshold is <span
 class="math inline">\(\ge 90\%\)</span> on this combined measure.</p>
 <p>To regenerate this evidence from a clean checkout, run the project
@@ -942,7 +944,8 @@ regenerable reviewer snapshots and must not be hand-edited.</caption>
 </tr>
 </tbody>
 </table></div>
-<p>The top-level artifact counts in <a class="xref" href="index.html#tbl:repro_artifacts">Table 11</a>
+<p>The top-level artifact counts in <span class="citation"
+data-cites="tbl:repro_artifacts">[@tbl:repro_artifacts]</span>
 complement the recursive, checksum-bearing release manifest.</p>
 </main>
 </body>

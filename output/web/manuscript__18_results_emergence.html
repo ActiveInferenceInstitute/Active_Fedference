@@ -663,16 +663,17 @@ instead checks the sign of a configured Bayesian-model-reduction
 comparison. Its estimand is the BMR free-energy difference for two
 candidate likelihood-column prunings. The categorical diagnostic is
 related to the model-reduction mechanism discussed by Friston et
-al. <span class="citation">(Friston et al. 2024)</span> and the post-hoc BMR lineage
-<span class="citation">(Friston and Penny 2011)</span>. It is not a discovery claim about structure
+al. [friston2024federated] and the post-hoc BMR lineage
+[friston2011post]. It is not a discovery claim about structure
 emergence.</p>
 <p>The fixed posterior ranges over <span class="math inline">\(n =
 4\)</span> candidate states. One likelihood column is unsupported by the
 configured evidence; another is a supported control. BMR substitutes a
 reduced prior for each candidate and computes <span
-class="math inline">\(\Delta F\)</span> <a class="xref" href="index.html#eq:bmr-deltaf">Eq. (20)</a>. This is one
+class="math inline">\(\Delta F\)</span> <span class="citation"
+data-cites="eq:bmr-deltaf">[@eq:bmr-deltaf]</span>. This is one
 deterministic closed-form comparison, so no resampled sample, confidence
-interval, or paired test applies <span class="citation">(Smith et al. 2022)</span>.</p>
+interval, or paired test applies [smith2020active].</p>
 <p><span class="math inline">\(\Delta F\)</span> is positive for the
 declared redundant-column pruning, so the reduced candidate is favored
 for this fixed posterior. <strong>Redundant-column result:</strong>
@@ -715,12 +716,14 @@ interval, confidence interval, or error bar. The configured signs do not
 establish universal structure emergence, consistent recovery of true
 structure, or exact reproduction of the source simulation.</figcaption>
 </figure>
-<p><a class="xref" href="index.html#fig:emergence-bmr">Figure 15</a> contrasts the
+<p><span class="citation"
+data-cites="fig:emergence-bmr">[@fig:emergence-bmr]</span> contrasts the
 two configured prunings and reports the sign control.</p>
 <p>Studies 1–3 all ran in a <em>trusting</em> world, where every
 broadcast belief is honest. The contamination sweep that follows removes
 that assumption, and it is the point at which the three robustness axes
-of <a class="xref" href="index.html#sec:robustness-axes-results">Section 10.2.1</a>
+of <span class="citation"
+data-cites="sec:robustness-axes-results">[@sec:robustness-axes-results]</span>
 begin to diverge.</p>
 </main>
 </body>

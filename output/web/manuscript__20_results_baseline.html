@@ -659,11 +659,13 @@ mjx-container[display="true"] {
 <main id="main-content" tabindex="-1">
 <h2 id="sec:results-baseline">Exploratory generalized-Bayes
 logistic-regression baseline</h2>
-<p>The sweep of <a class="xref" href="index.html#sec:results-robustness">Section 10.5</a>
+<p>The sweep of <span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span>
 characterizes the heuristic server axis. This exploratory baseline
 instead probes the client-side axis in a synthetic point-estimate
 logistic-regression setting. The cited robust-Bayes and federated-
-learning results provide the source context <span class="citation">(McMahan et al. 2017; Ashman et al. 2022; Bui et al. 2018)</span>; this finite experiment does
+learning results provide the source context [mcmahan2017communication;
+ashman2022partitioned; bui2018partitioned]; this finite experiment does
 not reproduce their source protocol or inherit their conclusions
 unconditionally.</p>
 <p>An exploratory federated logistic-regression point-estimate proxy is
@@ -680,12 +682,14 @@ generalized-posterior objective. The estimand is therefore a composite
 contrast between two joint loss-and-shrinkage configurations, not an
 isolated RCCE effect. RCCE’s <span class="math inline">\(q\to0\)</span>
 gradient limit recovers the NLL gradient, while the separate categorical
-recovery identities remain in <a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>.</p>
+recovery identities remain in <span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>.</p>
 <p>The corresponding bounded-influence claim remains source-conditional
-on FedGVI’s assumptions <span class="citation">(Mildner et al. 2025)</span>; this finite curve does not
+on FedGVI’s assumptions [mildner2025fedgvi]; this finite curve does not
 test that theorem. The losses connect the density-power line
-<span class="citation">(Basu et al. 1998)</span>, generalized cross-entropy <span class="citation">(Zhang and Sabuncu 2018)</span>, and
-the generalized-Bayes objective <span class="citation">(Bissiri et al. 2016; Knoblauch et al. 2022)</span>.</p>
+[basu1998robust], generalized cross-entropy [zhang2018generalized], and
+the generalized-Bayes objective [bissiri2016general;
+knoblauch2022generalized].</p>
 <p>The displayed configuration uses <span class="math inline">\(q =
 1.00\)</span> and 200 points per class per client. Those are configured
 inputs, not parameters selected by this report. Only the peak-margin
@@ -708,11 +712,13 @@ pattern rather than a precalibrated or confirmatory robustness
 result.</p>
 <p>The separation in this small logistic-regression setting is modest.
 The recovery identities establish implementation compatibility at the
-named limit (<a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>); the
+named limit (<span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>); the
 bounded-influence result comes from the cited FedGVI theorem under its
-assumptions <span class="citation">(Mildner et al. 2025)</span>, not from this curve’s gap.
+assumptions [mildner2025fedgvi], not from this curve’s gap.
 Source-dataset parity, leakage-free calibration, and
-posterior-uncertainty experiments remain open (<a class="xref" href="index.html#sec:future-scale">Section 11.19</a>).</p>
+posterior-uncertainty experiments remain open (<span class="citation"
+data-cites="sec:future-scale">[@sec:future-scale]</span>).</p>
 <figure id="fig:bnn-robustness">
 <a class="figure-full-size-link" href="../figures/bnn_robustness.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Client-loss comparison under label contamination."><img src="../figures/bnn_robustness.png" style="width:80.0%"
 data-slide-manifest="../figures/bnn_robustness.slides.json"
@@ -736,11 +742,15 @@ identify an RCCE-only effect. It does not establish leakage-free
 calibration, universal robustness, posterior uncertainty, an Alpha-Rényi
 result, or source-protocol replication.</figcaption>
 <p class="figure-exact-values"><a href="../figures/figure_exact_values.md#fig-values-bnn-robustness">Open exact values for figure bnn robustness (fig-values:bnn-robustness)</a></p></figure>
-<p><a class="xref" href="index.html#fig:bnn-robustness">Figure 21</a> is
+<p><span class="citation"
+data-cites="fig:bnn-robustness">[@fig:bnn-robustness]</span> is
 exploratory per-client proxy evidence. Its loss-limit check, finite
 synthetic contrast, and the separate source-conditional theorem have
-different roles; none comes from the server comparison of <a class="xref" href="index.html#sec:results-verdict">Section 10.5.2</a>. The
-authoritative three-axis boundary is <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>.</p>
+different roles; none comes from the server comparison of <span
+class="citation"
+data-cites="sec:results-verdict">[@sec:results-verdict]</span>. The
+authoritative three-axis boundary is <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>.</p>
 <p><strong>PyTorch deterministic-MLP complement (executed).</strong> The
 optional pipeline also instantiates generalized variational inference
 with a point-mass MLP family: Linear→ReLU→Linear→softmax with 16 hidden
@@ -760,7 +770,9 @@ universality, or a robust-loss advantage at neural-network scale. It is
 separate from the 64-seed exploratory logistic-regression curve above
 and from the source-conditional theorem. When PyTorch is absent, the
 pipeline records unavailable-value sentinels; builds exercising this
-optional lane install the <code>torch</code> extra (<a class="xref" href="index.html#sec:reproducibility">Section 13</a>).</p>
+optional lane install the <code>torch</code> extra (<span
+class="citation"
+data-cites="sec:reproducibility">[@sec:reproducibility]</span>).</p>
 </main>
 </body>
 </html>

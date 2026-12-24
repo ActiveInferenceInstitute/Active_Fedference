@@ -661,18 +661,20 @@ mjx-container[display="true"] {
 failure modes for belief fusion</h2>
 <p>Robust belief fusion only earns its keep when some agents are wrong.
 The active-inference community has built ensembles that coordinate by
-sharing beliefs and observations <span class="citation">(Friston et al. 2024; Heins et al. 2024; Albarracin et al. 2022; Kaufmann et al. 2021)</span>,
+sharing beliefs and observations [friston2024federated;
+heins2023collective; albarracin2022epistemic; kaufmann2021collective],
 but it has assumed those beliefs are trustworthy in the cited modeled
 protocols: fusion is treated as exact-Bayes pooling of well-calibrated
 reports.</p>
 <p>The robust-Bayes and federated-learning literatures
-<span class="citation">(McMahan et al. 2017; Ashman et al. 2022; Mildner et al. 2025)</span>
+[mcmahan2017communication; ashman2022partitioned; mildner2025fedgvi]
 have, in turn, studied robustness to corrupted clients under their
 declared settings, but outside the generative-model-bearing POMDP
 setting.</p>
 <p>This section defines the corruption process that lets us test fusion
 robustness inside the active-inference colony — the experimental
-complement of the robust aggregation rule of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>.</p>
+complement of the robust aggregation rule of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>.</p>
 <h2 id="sec:methods-corruption">Corruption process for adversarial
 belief broadcasts</h2>
 <p>In the sentinel world a healthy sentinel reports a well-calibrated
@@ -684,7 +686,9 @@ target <span class="math inline">\(t\)</span>, governed by a single rate
 <span class="math inline">\(r \in [0, 1]\)</span>,</p>
 <p><span class="math display">\[\tilde b \;=\; (1 - r)\, b \;+\; r\,
 t,\]</span> {#eq:contamination-mix}</p>
-<p>so the experiments sweep exactly one knob. The convex form of <a class="xref" href="index.html#eq:contamination-mix">Eq. (21)</a> gives a
+<p>so the experiments sweep exactly one knob. The convex form of <span
+class="citation"
+data-cites="eq:contamination-mix">[@eq:contamination-mix]</span> gives a
 clean limit and is the anchor of the suite (ISC-26): at <span
 class="math inline">\(r = 0\)</span> every corruption kind returns the
 input belief unchanged, so contamination is a strict, continuous
@@ -695,12 +699,14 @@ class="math inline">\(t\)</span>, each capturing a distinct failure of a
 federated agent. Geometrically the three are three landmarks of the
 probability simplex — a wrong vertex (<code>confident_wrong</code>), the
 flat centroid (<code>uniform</code>), and a random interior point
-(<code>label_noise</code>) — so the mixture of <a class="xref" href="index.html#eq:contamination-mix">Eq. (21)</a> drags
+(<code>label_noise</code>) — so the mixture of <span class="citation"
+data-cites="eq:contamination-mix">[@eq:contamination-mix]</span> drags
 an honest belief toward a qualitatively different destination in each
 case.</p>
 <p>Two further mechanisms (<code>byzantine</code> and
 <code>drift</code>) extend the same convex-mix contract and are
-introduced in the extended-methods supplement (<a class="xref" href="index.html#sec:supp-contamination">Section 16.2</a>).</p>
+introduced in the extended-methods supplement (<span class="citation"
+data-cites="sec:supp-contamination">[@sec:supp-contamination]</span>).</p>
 <p><strong><code>confident_wrong</code> — the adversarial
 sentinel.</strong> This is the lookout that points to one wrong cell and
 insists on it with total certainty. The target is a one-hot spike on a
@@ -709,7 +715,8 @@ wrong state, <span class="math inline">\(t =
 class="math inline">\(\tilde b\)</span> is mixed toward a confident,
 mistaken delta.</p>
 <p>Callers choose <span class="math inline">\(s_{\text{wrong}}\)</span>
-explicitly; the verdict sweep of <a class="xref" href="index.html#sec:methods-experimental-design">Section 8.22</a>
+explicitly; the verdict sweep of <span class="citation"
+data-cites="sec:methods-experimental-design">[@sec:methods-experimental-design]</span>
 fixes it once per colony as the state diametrically opposite the true
 state on the location grid, held constant across the entire rate sweep,
 rather than deriving it from the agent’s current belief.</p>
@@ -737,7 +744,8 @@ saturated sentinel that has lost all information. At <span
 class="math inline">\(r = 1\)</span> it reports uniform, contributing no
 evidence to the pool rather than actively pulling it toward a wrong
 cell.</p>
-<p>All three share the contract of <a class="xref" href="index.html#eq:contamination-mix">Eq. (21)</a> and
+<p>All three share the contract of <span class="citation"
+data-cites="eq:contamination-mix">[@eq:contamination-mix]</span> and
 require an explicit seeded generator — <code>label_noise</code> uses it
 to draw the noisy target — so every contaminated report is reproducible.
 The grid of rates the sweep uses, <span class="math inline">\(\{0,
@@ -747,16 +755,19 @@ fully-confident wrong delta forces <em>every</em> pooling rule’s
 accuracy to zero and the robust-versus-naive contrast vanishes.</p>
 <h2 id="sec:methods-contamination-axes">How contamination meets the
 three robustness axes</h2>
-<p>The authoritative guarantee taxonomy is <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>; this
+<p>The authoritative guarantee taxonomy is <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>; this
 section only records where the declared corruption enters each
 route.</p>
 <h3 id="sec:methods-contamination-client">Client bounded-loss route</h3>
 <p>A corrupted local observation enters the per-agent generalized-Bayes
-update of <a class="xref" href="index.html#sec:method-losses">Section 8.7</a>. FedGVI’s
+update of <span class="citation"
+data-cites="sec:method-losses">[@sec:method-losses]</span>. FedGVI’s
 bounded-influence result applies only under the source theorem’s
 matching loss, divergence, model, and regularity assumptions
-<span class="citation">(Mildner et al. 2025)</span>.</p>
-<p>The logistic-regression comparison in <a class="xref" href="index.html#fig:bnn-robustness">Figure 21</a> is a
+[mildner2025fedgvi].</p>
+<p>The logistic-regression comparison in <span class="citation"
+data-cites="fig:bnn-robustness">[@fig:bnn-robustness]</span> is a
 narrower exploratory proxy: it compares RCCE and NLL point-estimate
 gradients under two L2 coefficients. Its legacy <code>AR</code> argument
 selects the larger coefficient; it does not evaluate Alpha-Rényi
@@ -770,14 +781,17 @@ to a report far from the current consensus, as the finite diagnostics
 data-cites="fig:robustness-sweep fig:robust-weights">[@fig:robustness-sweep;
 @fig:robust-weights]</span> illustrate.</p>
 <p>The rule’s positive formal property is the exact <span
-class="math inline">\(c=0\)</span> recovery limit <a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>, not a
+class="math inline">\(c=0\)</span> recovery limit <span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>, not a
 client-loss bound, Byzantine guarantee, or universal robustness
 theorem.</p>
 <h3 id="sec:methods-contamination-variational-server">Objective-backed
 variational server route</h3>
 <p>The same corrupted posterior can instead enter
 <code>variational_aggregate</code>, whose declared free energy,
-block-descent property, and effective-weight bound are given in <a class="xref" href="index.html#sec:method-variational">Section 8.8.2</a>.
+block-descent property, and effective-weight bound are given in <span
+class="citation"
+data-cites="sec:method-variational">[@sec:method-variational]</span>.
 Those properties belong to that forward-oriented objective and do not
 certify <code>robust_aggregate</code> or the source client’s
 bounded-loss theorem.</p>

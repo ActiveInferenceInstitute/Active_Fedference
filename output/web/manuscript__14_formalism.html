@@ -659,22 +659,35 @@ mjx-container[display="true"] {
 <main id="main-content" tabindex="-1">
 <h1 id="sec:formalism">Formalism: recovery limits, EFE, and tempered
 aggregation</h1>
-<p>The primitives of <a class="xref" href="index.html#sec:methods">Section 8</a> are governed by a compact
+<p>The primitives of <span class="citation"
+data-cites="sec:methods">[@sec:methods]</span> are governed by a compact
 set of machine-checkable identities.</p>
 <p>Their counter is monotone across the methods and this section.
-<a class="xref" href="index.html#def:generalized-bayes">Definition 1</a> and <a class="xref" href="index.html#def:cavity">Definition 2</a> cover the posterior and
-cavity / PVI update (<a class="xref" href="index.html#sec:method-genbayes">Section 8.3</a>). <a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a> gives the
-Rényi KL limit (<a class="xref" href="index.html#sec:method-divergences">Section 8.6</a>).</p>
-<p><a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a> gives the
+Definitions <span
+class="math inline">\(\ref{def:generalized-bayes}\)</span> and <span
+class="math inline">\(\ref{def:cavity}\)</span> cover the posterior and
+cavity / PVI update (<span class="citation"
+data-cites="sec:method-genbayes">[@sec:method-genbayes]</span>). Lemma
+<span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span> gives the
+Rényi KL limit (<span class="citation"
+data-cites="sec:method-divergences">[@sec:method-divergences]</span>).</p>
+<p>Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span> gives the
 <span class="math inline">\(\beta\)</span>-loss and rcce NLL limits
-(<a class="xref" href="index.html#sec:method-losses">Section 8.7</a>). <a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>
-and Corollary <a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a> give
-belief-sharing and Bayes recovery (<a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>).
-<a class="xref" href="index.html#prop:efe-decomposition">Proposition 7</a> below gives
+(<span class="citation"
+data-cites="sec:method-losses">[@sec:method-losses]</span>). Theorem
+<span class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>
+and Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span> give
+belief-sharing and Bayes recovery (<span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>).
+Proposition <span
+class="math inline">\(\ref{prop:efe-decomposition}\)</span> below gives
 the expected-free-energy identity.</p>
 <p>Each carries a tested residual. None grants a bounded-influence
 guarantee to the server-side <code>robust_aggregate</code> heuristic;
-that boundary is stated in <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>.</p>
+that boundary is stated in <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>.</p>
 <h2 id="sec:formalism-recovery">Recovery limits as the proof
 surface</h2>
 <p>The recovery limits separate client and server claims. The divergence
@@ -682,12 +695,15 @@ and loss limits recover the standard-Bayes client update; the
 independently tested identity equates <code>robust_aggregate</code> with
 <code>log_linear_pool</code> when <code>robustness=0</code>, recovering
 the project’s standard server pool. Under the explicit shared-support,
-posterior-log-potential, and fixed-weight assumptions in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+posterior-log-potential, and fixed-weight assumptions in <span
+class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 that pool is a categorical specialization of Eq. 7’s message-combination
 term, not recovery of the complete source protocol
-<span class="citation">(Friston et al. 2024)</span>.</p>
+[friston2024federated].</p>
 <p>We collect the five residuals that pin those limited claims, each
-emitted by the test-suite and reported in <a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>, never
+emitted by the test-suite and reported in <span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>, never
 hardcoded.</p>
 <p>Read each row of the table below as a triple: the robust primitive,
 the trusting knob value at which it must collapse onto its
@@ -724,7 +740,8 @@ divergence and loss rows); the aggregate, divergence, and loss rows are
 exactly zero (bit-identical) and the posterior row is exact to machine
 precision (about one ULP), so the limits are verified identities, not
 approximations. The labeled presentation of these residuals lives in
-<a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>.</caption>
+<span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>.</caption>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -739,40 +756,57 @@ approximations. The labeled presentation of these residuals lives in
 </thead>
 <tbody>
 <tr>
-<td>Rényi <span class="math inline">\(\to\)</span> KL (<a class="xref" href="index.html#lem:renyi-kl-limit">Lemma 3</a>, <a class="xref" href="index.html#eq:renyi-limit">Eq. (6)</a>)</td>
+<td>Rényi <span class="math inline">\(\to\)</span> KL (Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, <span
+class="citation"
+data-cites="eq:renyi-limit">[@eq:renyi-limit]</span>)</td>
 <td><span class="math inline">\(\alpha \to 1\)</span></td>
 <td>0</td>
 </tr>
 <tr>
-<td>rcce <span class="math inline">\(\to\)</span> NLL (<a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>, <a class="xref" href="index.html#eq:rcce-loss">Eq. (8)</a>)</td>
+<td>rcce <span class="math inline">\(\to\)</span> NLL (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>, <span
+class="citation" data-cites="eq:rcce-loss">[@eq:rcce-loss]</span>)</td>
 <td><span class="math inline">\(q_{\text{loss}} \to 0\)</span></td>
 <td>0</td>
 </tr>
 <tr>
 <td><span class="math inline">\(\beta\)</span>-loss <span
-class="math inline">\(\to\)</span> NLL (<a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>, <a class="xref" href="index.html#eq:beta-loss">Eq. (7)</a>)</td>
+class="math inline">\(\to\)</span> NLL (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>, <span
+class="citation" data-cites="eq:beta-loss">[@eq:beta-loss]</span>)</td>
 <td><span class="math inline">\(\beta \to 0\)</span></td>
 <td>0</td>
 </tr>
 <tr>
 <td>generalized posterior <span class="math inline">\(\to\)</span> Bayes
-(Corollary <a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a>, <a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a>)</td>
+(Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>, <span
+class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span>)</td>
 <td>KL, NLL</td>
 <td>5.55e-17</td>
 </tr>
 <tr>
 <td><code>robust_aggregate</code> <span
-class="math inline">\(\to\)</span> log-linear pool (<a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a>, <a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>)</td>
+class="math inline">\(\to\)</span> log-linear pool (Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>, <span
+class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>)</td>
 <td><span class="math inline">\(c = 0\)</span></td>
 <td>0</td>
 </tr>
 </tbody>
 </table></div>
-<p>The central project identity is the aggregation collapse of <a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>:
+<p>The central project identity is the aggregation collapse of <span
+class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>:
 <code>robust_aggregate(robustness=0)</code> equals the log-linear pool
-<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>. Its source
+<span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>. Its source
 bridge is deliberately narrow.</p>
-<p>Take the admitted posteriors defined in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>, on
+<p>Take the admitted posteriors defined in <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>, on
 a finite common support with <span
 class="math inline">\(q_n(s)&gt;0\)</span>, and represent each Eq. 7
 softmax input as a posterior log potential <span
@@ -785,34 +819,43 @@ project pool.</p>
 <p>This identifies only the source equation’s message-combination term;
 it does not identify source message construction, cavity/exclusion
 policy, scheduling, generative factors, or the complete protocol.
-<a class="xref" href="index.html#thm:belief-sharing-recovery">Theorem 5</a> (<a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>)
+Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span> (<span
+class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>)
 states that specialization and the local <span
 class="math inline">\(c=0\)</span> identity; the residual 0 above pins
 the latter.</p>
-<p>Corollary <a class="xref" href="index.html#cor:closed-form-bayes">Corollary 6</a> establishes
+<p>Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span> establishes
 the separate client result: <code>generalized_posterior(KLD, NLL)</code>
 reproduces the closed-form prior-times-likelihood Bayes posterior of
-<a class="xref" href="index.html#eq:standard-bayes">Eq. (11)</a> to residual
+<span class="citation"
+data-cites="eq:standard-bayes">[@eq:standard-bayes]</span> to residual
 5.55e-17. Pooling such local posteriors has the stated categorical
 specialization only under the theorem’s assumptions.</p>
 <p>The honesty contract binds here: the theorem and corollary cover only
-the recovery identity and the per-agent rigorous axis (<a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a>); no
+the recovery identity and the per-agent rigorous axis (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>); no
 statement transfers the bounded-influence guarantee to the server-side
 divergence-reweighting heuristic, whose positive property is the <span
-class="math inline">\(\texttt{robustness}=0\)</span> limit of <a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>. A scoped
+class="math inline">\(\texttt{robustness}=0\)</span> limit of <span
+class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>. A scoped
 no-go rejects a declared separable objective class without certifying
 another.</p>
 <h2 id="sec:formalism-efe">Expected-free-energy identity as an algebraic
 check</h2>
-<p>The active-inference substrate that drives the studies of <a class="xref" href="index.html#sec:results">Section 10</a> is a
+<p>The active-inference substrate that drives the studies of <span
+class="citation" data-cites="sec:results">[@sec:results]</span> is a
 categorical specialization of the expected-free-energy algebra discussed
-by Friston et al. <span class="citation">(Friston et al. 2024)</span>. It decomposes the expected
+by Friston et al. [friston2024federated]. It decomposes the expected
 free energy of a policy <span
 class="math inline">\(\boldsymbol{\pi}\)</span> into two equivalent
 two-term forms. The risk-plus-ambiguity (cost) view and the negated
 pragmatic-plus-epistemic (value) view are the same scalar <span
 class="math inline">\(G(\boldsymbol{\pi})\)</span> rearranged
-<span class="citation">(Da Costa et al. 2020; Friston et al. 2024)</span>:</p>
+[dacosta2020active; friston2024federated]:</p>
 <p><span class="math display">\[\begin{aligned}
 G(\boldsymbol{\pi})
 &amp;= \underbrace{\text{risk} + \text{ambiguity}}_{\text{cost view}}\\
@@ -836,9 +879,9 @@ proposition below):</p>
 <p><strong>Proposition 1</strong> (Expected-free-energy decomposition
 identity). For the categorical model in
 <code>expected_free_energy.py</code>, the cost and negated-value forms
-of (<a class="xref" href="index.html#eq:efe-decomposition">Eq. (22)</a>)
+of (<span class="math inline">\(\ref{eq:efe-decomposition}\)</span>)
 give the same <span class="math inline">\(G(\boldsymbol{\pi})\)</span>;
-hence (<a class="xref" href="index.html#eq:efe-identity">Eq. (23)</a>) holds
+hence (<span class="math inline">\(\ref{eq:efe-identity}\)</span>) holds
 to machine precision. Cross-entropy and entropy splits establish the
 equality.</p>
 </div>
@@ -856,7 +899,8 @@ class="math inline">\(\mathbb{E}_{q_{\boldsymbol{\pi}}(o)}[\ln
 p_C(o)]\)</span>. Epistemic value is the state-outcome mutual
 information <span class="math inline">\(H[q_{\boldsymbol{\pi}}(o)] -
 \mathbb{E}_{q(s)}[H[p(o\mid s)]]\)</span>.</p>
-<p>The executed formal-specialization diagnostic of <a class="xref" href="index.html#fig:efe-decomp">Figure 11</a>
+<p>The executed formal-specialization diagnostic of <span
+class="citation" data-cites="fig:efe-decomp">[@fig:efe-decomp]</span>
 uses a uniform prior over the nine locations. This is intentional: the
 canonical sentinel-world <span class="math inline">\(D_0\)</span> is a
 point mass at the den, and under that fully resolved prior the
@@ -866,13 +910,15 @@ for an observation to reduce.</p>
 without changing the canonical <span class="math inline">\(D_0\)</span>
 used by the inference and recovery studies. Thus a near-zero epistemic
 value is a meaningful null condition, not a missing term.</p>
-<p><a class="xref" href="index.html#fig:efe-decomp">Figure 11</a> shows the additive
+<p><span class="citation"
+data-cites="fig:efe-decomp">[@fig:efe-decomp]</span> shows the additive
 risk-plus-ambiguity view beside a signed pragmatic/epistemic waterfall
 whose terminal endpoint is <span
 class="math inline">\(G(\boldsymbol{\pi})\)</span>, labels epistemic
 value as <span
 class="math inline">\(I(s;o\mid\boldsymbol{\pi})\)</span>, and annotates
-the identity residual; it visualizes <a class="xref" href="index.html#prop:efe-decomposition">Proposition 7</a>, not a
+the identity residual; it visualizes Proposition <span
+class="math inline">\(\ref{prop:efe-decomposition}\)</span>, not a
 fitted result, so it carries no error bars.</p>
 <figure id="fig:efe-decomp">
 <a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Expected-free-energy decomposition for the categorical generative model"><img src="../figures/efe_decomposition.png" style="width:85.0%"
@@ -897,7 +943,8 @@ precision. This deterministic algebraic check has no error bars or
 independent sample size, and it does not reproduce every
 parameter-learning term in the source equation.</figcaption>
 </figure>
-<p>The expected-free-energy identity of <a class="xref" href="index.html#eq:efe-identity">Eq. (23)</a> is the
+<p>The expected-free-energy identity of <span class="citation"
+data-cites="eq:efe-identity">[@eq:efe-identity]</span> is the
 action-selection counterpart of the inference-side recovery limits
 collected above: both are exact, closed-form, machine-checkable
 identities over the same categorical generative model.</p>
@@ -906,7 +953,8 @@ colony of this work is built on verified algebra throughout — the
 per-agent generalized-Bayes update recovers standard Bayes, the
 aggregation recovers the project log-linear pool under its qualified
 categorical bridge, and the policy scoring decomposes exactly — so every
-robustness result in <a class="xref" href="index.html#sec:results">Section 10</a> is a controlled departure
+robustness result in <span class="citation"
+data-cites="sec:results">[@sec:results]</span> is a controlled departure
 from a known, tested fixed point rather than an unmoored claim.</p>
 <h2 id="sec:formalism-tempered">Tempered aggregation free energy and the
 accuracy-guarantee trade</h2>
@@ -914,7 +962,8 @@ accuracy-guarantee trade</h2>
 <em>endpoints</em> of the aggregation family; the remaining formal
 question is what a controlled departure from the unit-entropy server
 buys and what it costs. The objective-backed variational aggregator of
-<a class="xref" href="index.html#sec:supp-variational">Section 15</a> holds
+<span class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span> holds
 its consensus-entropy term at unit weight.</p>
 <p>Freeing that single coefficient produces a one-parameter family whose
 only moving part is the sharpness of the consensus, and whose raw
@@ -925,9 +974,11 @@ empirical accuracy question the algebra cannot settle on its own.</p>
 <div id="prop:tempered-aggregation" class="theorem-box proposition">
 <p><strong>Proposition 2</strong> (Tempered aggregation free energy).
 Let <span class="math inline">\(\lambda &gt; 0\)</span> and let <span
-class="math inline">\(F_\lambda\)</span> be (<a class="xref" href="index.html#eq:tempered-family">Eq. (30)</a>). At fixed <span
+class="math inline">\(F_\lambda\)</span> be (<span
+class="math inline">\(\ref{eq:tempered-family}\)</span>). At fixed <span
 class="math inline">\(a\)</span>, the <span
-class="math inline">\(q\)</span>-minimizer is (<a class="xref" href="index.html#eq:tempered-updates">Eq. (31)</a>). At <span
+class="math inline">\(q\)</span>-minimizer is (<span
+class="math inline">\(\ref{eq:tempered-updates}\)</span>). At <span
 class="math inline">\(\lambda = 1.0\)</span>, <span
 class="math inline">\(F_\lambda\)</span> and both updates equal the
 standard variational aggregate bit-for-bit. The <span
@@ -937,20 +988,25 @@ class="math inline">\(\lambda\)</span> and hold for every <span
 class="math inline">\(\lambda &gt; 0\)</span>.</p>
 </div>
 <p>At that default, the endpoint-selection rule also reduces bit-for-bit
-to the standard variational aggregate (<a class="xref" href="index.html#def:aggregation-free-energy">Definition 10</a>; <a class="xref" href="index.html#sec:supp-variational">Section 15</a>).</p>
+to the standard variational aggregate (Definition <span
+class="math inline">\(\ref{def:aggregation-free-energy}\)</span>; <span
+class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span>).</p>
 <p>The proposition is intentionally more specific than the phrase
 “temperature improves robustness.” It identifies exactly which part of
 the variational server changes when the entropy coefficient changes, and
 it separates that algebra from the empirical accuracy question.</p>
 <p>The objective and its update rules are a generalized-Bayes
-construction in the sense of <span class="citation">(Bissiri et al. 2016; Knoblauch et al. 2022)</span>, while the particular client/server
+construction in the sense of [bissiri2016general;
+knoblauch2022generalized], while the particular client/server
 decomposition is the one implemented and tested here.</p>
 <h3 id="sec:formalism-tempered-interpretation">What the entropy weight
 controls</h3>
 <p>For a fixed effective-weight vector <span
 class="math inline">\(a\)</span> and <span
 class="math inline">\(\lambda&gt;0\)</span>, the <span
-class="math inline">\(q\)</span>-block in <a class="xref" href="index.html#eq:tempered-updates">Eq. (31)</a> is a
+class="math inline">\(q\)</span>-block in <span class="citation"
+data-cites="eq:tempered-updates">[@eq:tempered-updates]</span> is a
 weighted geometric pool of the local posteriors with inverse temperature
 <span class="math inline">\(1/\lambda\)</span>. Lower <span
 class="math inline">\(\lambda\)</span> concentrates more sharply on
@@ -990,12 +1046,15 @@ its block updates and its endpoint-selection rule.</p>
 <p>Turning the robustness strength <span
 class="math inline">\(c\)</span> to zero then sets every server weight
 to its base value and gives the tempered log-linear pool. At the default
-temperature this is the ordinary log-linear pool of <a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>.</p>
+temperature this is the ordinary log-linear pool of <span
+class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>.</p>
 <p>Under the shared-support, posterior-log-potential, and fixed-weight
-assumptions of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+assumptions of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 that is the categorical specialization of Eq. 7’s message-combination
 term; it is not the complete belief-sharing protocol of
-<span class="citation">(Friston et al. 2024)</span>. Away from that default, the result is a tempered
+[friston2024federated]. Away from that default, the result is a tempered
 generalization of the pool and should not be described as Friston’s Eq.
 7 itself.</p>
 <p>This nested limit is useful for interpretation. The <span
@@ -1006,7 +1065,8 @@ objective-backed implementation used in the main server comparison.</p>
 <p>Neither limit grants the server-side <code>robust_aggregate</code>
 heuristic a variational objective or a bounded-influence guarantee. The
 FedGVI literature’s rate and robustness results remain attached to their
-stated loss, divergence, and sampling assumptions <span class="citation">(Mildner et al. 2025; Mildner et al. 2025)</span>.</p>
+stated loss, divergence, and sampling assumptions [mildner2025fedgvi;
+mildner2025rates].</p>
 <h3 id="sec:formalism-tempered-evidence">What the accuracy–guarantee
 trade can establish</h3>
 <p>The executed grid over <span class="math inline">\(\lambda\in\{0.1,
@@ -1032,7 +1092,7 @@ temperature, establish minimax robustness, or transfer the variational
 raw weight bound to a different estimator. Generalized-Bayes calibration
 and robust-loss theory motivate the family, but only the executed
 categorical design supports the present finite-grid statement
-<span class="citation">(Bissiri et al. 2016; Knoblauch et al. 2022; Mildner et al. 2025)</span>.</p>
+[bissiri2016general; knoblauch2022generalized; mildner2025fedgvi].</p>
 <h3
 id="sec:formalism-tempered-interpretation-summary">Publication-facing
 interpretation</h3>

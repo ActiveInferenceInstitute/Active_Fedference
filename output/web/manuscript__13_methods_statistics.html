@@ -666,7 +666,9 @@ illustrative runs; we treat every headline contrast as a paired
 hypothesis test with effect-size estimation, multiple-testing deflation,
 confidence intervals, and an observed-effect design-power calculation —
 the reporting discipline expected by robust statistics and applied
-inference <span class="citation">(Huber and Ronchetti 2009; Efron and Tibshirani 1993; Koehler et al. 2009; Morris et al. 2019; Loy and Korobova 2021; Nakagawa and Cuthill 2007; Benjamini and Hochberg 1995; Wasserstein and Lazar 2016)</span>.</p>
+inference [huber2009robust; efron1993bootstrap; koehler2009mcse;
+morris2019simulation; loy2021lmeresampler; nakagawa2007effect;
+benjamini1995controlling; wasserstein2016asa].</p>
 <p>The protocol lives in <code>statistics.py</code>, sits at the
 analysis tier above the locked FedGVI core, and emits every number the
 results sections report; nothing is hard-coded (ISC-30).</p>
@@ -687,20 +689,23 @@ group means.</p>
 panel and has its own seed-level contrast, interval, and test; no
 pooled-selected curve or pooled-selected inferential member enters that
 grid.</p>
-<p>The naive comparator is the project’s log-linear pool <a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>. Under the
+<p>The naive comparator is the project’s log-linear pool <span
+class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>. Under the
 shared-support, posterior-log-potential, and fixed-weight assumptions of
-<a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>, it
+<span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>, it
 specializes the message-combination term of Friston et al.’s Eq. 7
-<span class="citation">(Friston et al. 2024)</span>, rather than reconstructing the complete source
+[friston2024federated], rather than reconstructing the complete source
 protocol.</p>
 <p>We test it with the matched-pairs Wilcoxon signed-rank test
-<span class="citation">(Wilcoxon 1945)</span> (<code>statistics.paired_test</code>, ISC-28),
+[wilcoxon1945individual] (<code>statistics.paired_test</code>, ISC-28),
 interpreted under the usual signed-rank conditions: seed-level paired
 differences are independent across the declared seed schedule, while the
 primary sweep’s trial-level diagnostic remains conditional on its fixed
 world; the differences are ranked after zero differences are removed,
 and the null is a symmetric distribution of paired differences around
-zero rather than an equality-of-means claim <span class="citation">(Fay and Proschan 2010)</span>.</p>
+zero rather than an equality-of-means claim [fay2010wilcoxon].</p>
 <p>This is the right comparison for bounded, often non-Gaussian accuracy
 deltas, but it is not assumption-free. The test reports the primary
 matched-pairs rank-biserial effect <span class="math inline">\(r_{\rm
@@ -721,7 +726,7 @@ it.</p>
 <p>Every inferential mean — colony free energy, learning-curve KL,
 per-method accuracy, and the robust-minus-naive accuracy difference —
 carries a 95% percentile-bootstrap confidence interval
-<span class="citation">(Efron and Tibshirani 1993)</span> from <code>statistics.bootstrap_ci</code>,
+[efron1993bootstrap] from <code>statistics.bootstrap_ci</code>,
 resampled from the declared unit. For the review grid, the unit is the
 seed after the nested trials have been reduced; for the primary
 fixed-world sweep, the interval is explicitly trial-level and
@@ -732,7 +737,7 @@ class="math inline">\(n=1\)</span> per cell and is descriptive, not an
 inferential mean; its companion profile uses the declared nested design.
 This separation follows simulation-reporting guidance to declare the
 estimand and the independent Monte Carlo unit
-<span class="citation">(Morris et al. 2019)</span>.</p>
+[morris2019simulation].</p>
 <p>The interval quantifies variation over the declared resampling unit
 (seed, recorded step, or matched trial) and is conditional on this
 simulation design, not on unmodeled real-world deployment uncertainty or
@@ -749,7 +754,7 @@ seed}}\)</span>) and an approximate two-sided minimum detectable effect
 (MDE) at the configured target power. These are precision diagnostics
 over independent seeds, not claims about sampling a real population.</p>
 <p>The MDE uses a normal approximation conditional on the observed
-seed-level standard deviation <span class="citation">(Koehler et al. 2009)</span>; it is reported
+seed-level standard deviation [koehler2009mcse]; it is reported
 alongside the non-parametric interval rather than used to replace the
 paired test.</p>
 <h2 id="sec:methods-fdr">Multiple-testing deflation by BH-FDR</h2>
@@ -757,7 +762,7 @@ paired test.</p>
 an uncorrected <span class="math inline">\(p &lt; 0.05\)</span> across
 the family would manufacture false discoveries. We control the
 false-discovery rate with the Benjamini-Hochberg step-up procedure
-<span class="citation">(Benjamini and Hochberg 1995)</span> (<code>statistics.bh_fdr</code>, ISC-29) at
+[benjamini1995controlling] (<code>statistics.bh_fdr</code>, ISC-29) at
 <span class="math inline">\(\alpha = 0.05\)</span>.</p>
 <p>The verdict family owns one robust-versus-naive contrast per robust
 method at the predeclared verdict rate; each rate table owns its own
@@ -804,11 +809,18 @@ confirmatory power guarantee.</p>
 <h2 id="sec:methods-reporting">Reporting tables and the honesty
 boundary</h2>
 <p>The results sections render six statistics tables straight from these
-tokens: the per-rate accuracy sweep (<a class="xref" href="index.html#tbl:robustness_sweep">Table 3</a>), the
-robust-versus-naive verdict (<a class="xref" href="index.html#tbl:robustness_verdict">Table 6</a>),
-the standardized-effect estimates (<a class="xref" href="index.html#tbl:verdict-effect-estimates">Table 7</a>),
-their paired inference and observed-effect planning diagnostics (<a class="xref" href="index.html#tbl:verdict-inference-power">Table 8</a>),
-the per-method accuracy with bootstrap CIs at the verdict rate (<a class="xref" href="index.html#tbl:accuracy-at-verdict">Table 9</a>),
+tokens: the per-rate accuracy sweep (<span class="citation"
+data-cites="tbl:robustness_sweep">[@tbl:robustness_sweep]</span>), the
+robust-versus-naive verdict (<span class="citation"
+data-cites="tbl:robustness_verdict">[@tbl:robustness_verdict]</span>),
+the standardized-effect estimates (<span class="citation"
+data-cites="tbl:verdict-effect-estimates">[@tbl:verdict-effect-estimates]</span>),
+their paired inference and observed-effect planning diagnostics (<span
+class="citation"
+data-cites="tbl:verdict-inference-power">[@tbl:verdict-inference-power]</span>),
+the per-method accuracy with bootstrap CIs at the verdict rate (<span
+class="citation"
+data-cites="tbl:accuracy-at-verdict">[@tbl:accuracy-at-verdict]</span>),
 and the effect and inference projections of the per-contamination-rate
 paired tests (<span class="citation"
 data-cites="tbl:paired-by-rate tbl:paired-by-rate-inference">[@tbl:paired-by-rate;
@@ -819,13 +831,17 @@ and power enrichment above decorates the <em>server-side</em>
 <code>robust_aggregate</code> divergence-reweighting contrasts only.</p>
 <p>It does not certify the per-client <span
 class="math inline">\(\beta\)</span>/rcce generalized-Bayes (FedGVI)
-guarantees, which are pinned by the locked core (<a class="xref" href="index.html#prop:robust-loss-recovery">Proposition 4</a> of <a class="xref" href="index.html#sec:formalism">Section 9</a>)
+guarantees, which are pinned by the locked core (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span> of <span
+class="citation" data-cites="sec:formalism">[@sec:formalism]</span>)
 rather than by these aggregation-level statistics — the three robustness
-axes of <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a> kept
+axes of <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span> kept
 distinct.</p>
 <h2 id="sec:methods-evidence-map">Evidence classes and replication
 hierarchy</h2>
-<p>The reporting map in <a class="xref" href="index.html#fig:evidence-replication-map">Figure 9</a>
+<p>The reporting map in <span class="citation"
+data-cites="fig:evidence-replication-map">[@fig:evidence-replication-map]</span>
 makes the reporting rule explicit. Read each numbered row across its six
 fields: result and class, estimand and unit, independent unit, nesting,
 permitted support, and prohibited support. A formal identity,
@@ -839,7 +855,8 @@ ownership boundaries explicit. The external source-dataset lane stays
 open until a frozen design and source-bound confirmatory report exists.
 Fourteen rows cover the headline result families and public software
 boundaries; exact estimates and intervals remain in their typed reports
-and the native-unit cross-study summary (<a class="xref" href="index.html#fig:cross-study-summary">Figure 33</a>).</p>
+and the native-unit cross-study summary (<span class="citation"
+data-cites="fig:cross-study-summary">[@fig:cross-study-summary]</span>).</p>
 <figure id="fig:evidence-replication-map">
 <a class="figure-full-size-link" href="../figures/evidence_replication_map.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Evidence class and replication remain result-family specific"><img src="../figures/evidence_replication_map.png" style="width:98.0%"
 data-slide-manifest="../figures/evidence_replication_map.slides.json"
@@ -958,7 +975,8 @@ another BLAS, accelerator, process topology, or distributed network.</p>
 validation, allocation, cache, and interpreter overheads are material;
 the implementation-derived order is the governing claim, not equality
 between a finite-grid slope and its exponent.</p>
-<p>The timing plot in <a class="xref" href="index.html#fig:complexity-scaling">Figure 10</a>
+<p>The timing plot in <span class="citation"
+data-cites="fig:complexity-scaling">[@fig:complexity-scaling]</span>
 visualizes the implementation-derived orders and the corresponding
 finite-grid timing diagnostic.</p>
 <figure id="fig:complexity-scaling">

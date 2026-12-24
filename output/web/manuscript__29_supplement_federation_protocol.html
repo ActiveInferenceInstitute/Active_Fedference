@@ -663,7 +663,8 @@ bit-identity witness</h2>
 settles elsewhere: when belief sharing is routed through an actual
 transport channel instead of a direct function call, does the fused
 consensus change? It specifies that transport — the same single-host
-interface <a class="xref" href="index.html#sec:future-transport">Section 11.21</a> names
+interface <span class="citation"
+data-cites="sec:future-transport">[@sec:future-transport]</span> names
 as the anchor for eventual multi-machine federation — and establishes
 that, under a lossless round-trip, the answer is no.</p>
 <p>Concretely, the transport realizes belief sharing over a real
@@ -702,7 +703,8 @@ replay validation — and assert bit-identity against the in-process
 <p>A caller-owned SQLite guard rejects reused round IDs across local
 process restarts, but does not define a shared multi-host replay
 domain.</p>
-<p>This test surface is the API contract that <a class="xref" href="index.html#sec:future-transport">Section 11.21</a>
+<p>This test surface is the API contract that <span class="citation"
+data-cites="sec:future-transport">[@sec:future-transport]</span>
 identifies as the anchor for future network transport: the aggregation
 mathematics can remain unchanged, but true multi-machine work still
 requires cross-host transport, identity-bound mTLS, shared replay state,

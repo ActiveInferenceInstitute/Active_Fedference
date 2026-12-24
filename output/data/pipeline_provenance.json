@@ -2031,7 +2031,7 @@
       "dependencies": [
         "analysis"
       ],
-      "input_digest": "5d87a82a51dc7de0588e6889346a9c16006100939f0fb1c05643a64e7d4e9803",
+      "input_digest": "d8aa5ce61e8e2e911ce9f51277a6f1c464e68676b17051c4293fcfd27731d0f4",
       "input_hashes": {
         "ISA.md": "419bda5caab50cf343ba92729831988fb21587edd17979c6f23133e9136da2f1",
         "docs/manuscript/00_abstract.md": "a548727e798efe857410e77da64173246e14e5fe1b3da690b5a0b5e7a8b72ee8",
@@ -2093,7 +2093,7 @@
         "docs/manuscript/preamble.md": "e75ada000c3ceeb452e9a840d5469d747ebd616747864a08df3b94ba51a9942d",
         "docs/manuscript/references.bib": "4377e11c69c4a45a760ada15ed8da8e78c3ec6ffd32e763fbd958b10196045f4",
         "output/data/stage_timings.json": "973e160f1019fe9a79521c39e85802b57ba17a37701529427ece0d299a8233f0",
-        "output/data/test_coverage_receipt.json": "7901449c9e6bbeedfcd4a974c1da8a4e2c77f31e088f5f0c6a15fcd13b7e8fa3",
+        "output/data/test_coverage_receipt.json": "c756fc5c2062de15d662f29e1c2c55e89e97aec9377d5af87d758dacfde39d6e",
         "output/reports/application_integrity_flow.json": "f1e9a12e643e57d0d5bc0b668df6e39c3c1dbe38db0698cd1e11d294c2591a0c",
         "output/reports/belief_quality.json": "e4592f8d897a3fa6ed7fee617ef4bccb18873b7c0389cef2395687202a47ccb2",
         "output/reports/belief_sharing.json": "a8fec311d901ca1942a6343b77ab55fb2a5aa729cecc16a159a75063af12cab8",
@@ -2168,10 +2168,10 @@
         "output/data/stage_timings.json",
         "output/data/test_coverage_receipt.json"
       ],
-      "output_digest": "c260c7756d81218fb1cba2bae4374b87212948cb282ea6d8d7e591171901db1d",
+      "output_digest": "c350f82b813a8def395d83bb35106567d826be181e3c15acf19fe9acc7537505",
       "output_excluded_suffixes": [],
       "output_hashes": {
-        "output/data/manuscript_variables.json": "8e82aa83ac7c4b0e5ed8ce853aa2d2d0b9538b8b16daa20bed4051291658eef4",
+        "output/data/manuscript_variables.json": "d4b6d0f70ff0e82e9843ede7ee564184aff2614c8708c26a78c3856930c3ae9d",
         "output/manuscript/00_abstract.md": "9185aa6227b52d6ac8687564b81cb3d22e46ec4ee3544a782bc51853afe511a4",
         "output/manuscript/00a_graphical_model.md": "53898d2cf1b0d24c12baf82067508d939ba2955cf0611c4bbd3c218700b10c8a",
         "output/manuscript/00b_graphical_robustness.md": "7db88f2fdf2033cd2dd93dde7bf2648b43725bf31f1a49005d327fae0c09fb22",
@@ -2190,7 +2190,7 @@
         "output/manuscript/12_methods_experimental_design.md": "52debb0d3b95a6dd844626d9a4b570fc2afe9bc543c4d179e8d5e5423c05afa5",
         "output/manuscript/13_methods_statistics.md": "b850b58d5e93184a31b70eafe2d88d5626a9249335f3b972c9f0cfcc274b1e17",
         "output/manuscript/14_formalism.md": "2187b8c1f44acff0c151d20be1dc0d09b457642da955b847992c89a8a5fef768",
-        "output/manuscript/15_results_recovery.md": "1fd7fa1ab32389c2278d9ceec25a45a1feffc9fe049601d0013255503294a29d",
+        "output/manuscript/15_results_recovery.md": "26866061d9d7f00e97c37f089727a69904f089f92b0ce28f7fe93e4e145793ff",
         "output/manuscript/16_results_belief_sharing.md": "5d3a97bc904522422b3832e7e69559f1929aa23e0e2cae899055051d58fbdb97",
         "output/manuscript/17_results_language.md": "c70fa66076649ab039dadff36c691c7079af9639f2afa16792bc6453392f7f02",
         "output/manuscript/18_results_emergence.md": "7dca34999f5e81cb33a1e6b027a2fea4022e43e6c6db1584ff6b80a088873dd7",
@@ -2201,7 +2201,7 @@
         "output/manuscript/23_discussion_limitations.md": "891510c37b9bf052482c0bac15bcf917ff615846ff1f1bacf173e2c58f9ea5ee",
         "output/manuscript/24_discussion_future.md": "d7f6771ee3786c91839a8fdf53da1e74a6ec70f504dce4255de5eb9cf46fb2db",
         "output/manuscript/25_conclusion.md": "f8d9e109afe1c9c70abac164f50b82af11d7676895a42bb5d61d3124efc89d57",
-        "output/manuscript/26_reproducibility.md": "edc8a39f43bb5c4ccf3b6d9d6cb1a9ca83a1f1ebc911ec78affe01df5b6dc2b4",
+        "output/manuscript/26_reproducibility.md": "4ae0d3ae76edfc1dd6644f8dd20464524e1f5f896622caca5b1291087b6e9033",
         "output/manuscript/26_reproducibility_provenance.md": "269a6dc96e553d786e7cdc5b7836d6d6ca784f9dc9308a26712d9a3b49004fb9",
         "output/manuscript/27_supplement_aggregation_objective.md": "85079db58c581cf403851af384a633fecd98d4e21816beb8bc30e0b1e1eed2ef",
         "output/manuscript/28_supplement_extended_methods.md": "7f03de8a6a64ac093a66aa485d6066941a512773af3bbdb5fd4ac389708c0ce9",
@@ -2230,7 +2230,7 @@
         "output/manuscript/**/*.yaml",
         "output/manuscript/**/*.tex"
       ],
-      "recorded_at": "2026-12-13T00:33:04Z",
+      "recorded_at": "2026-12-15T18:15:06Z",
       "stage": "hydration",
       "timestamp_policy": "recorded"
     },

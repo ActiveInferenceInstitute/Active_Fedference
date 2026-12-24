@@ -3038,7 +3038,7 @@ without leaning on the heuristic.
 
 283 of 287 acceptance criteria are verified. The
 pure-NumPy/SciPy core carries project test coverage of
-92.41% (gate $\ge 90\%$), with every stochastic step threaded
+92.42% (gate $\ge 90\%$), with every stochastic step threaded
 through a single seeded `np.random.default_rng(0)`.
 [@sec:reproducibility] records the full environment fingerprint, and the
 expected-free-energy identity that underwrites the active-inference substrate is
@@ -4713,7 +4713,7 @@ rendered.
 | PyTorch (MLP complement) | 2.15.0 |
 | Platform | Darwin arm64 |
 | Config hash (SHA-256, first 16) | b6f30ddce65c6a18 |
-| Reproducible build epoch (UTC) | 2026-12-13T00:33:04Z |
+| Reproducible build epoch (UTC) | 2026-12-15T18:15:06Z |
 
 : Software and configuration fingerprint for the hydrated manuscript. The build epoch is derived from `SOURCE_DATE_EPOCH`; an unreleased build records an explicit omitted sentinel rather than wall-clock time. {#tbl:repro_env}
 
@@ -4759,7 +4759,7 @@ insufficient.
 receipt records zero failed cases. The project no-mocks policy remains a
 separately executable source contract.
 
-**Combined line and branch coverage on `src/`.** 92.41%,
+**Combined line and branch coverage on `src/`.** 92.42%,
 achieved by the bound full gate with branch measurement enabled. The shared
 coverage threshold is $\ge 90\%$ on this combined measure.
 

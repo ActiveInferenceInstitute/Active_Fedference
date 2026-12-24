@@ -2115,7 +2115,9 @@ source-theorem-backed</h3>
 <code>generalized_posterior</code> (eq. <a href="#eq:beta-loss">7</a>,
 eq. <a href="#eq:rcce-loss">8</a>). It is derived from eq. <a
 href="#eq:gen-bayes">2</a> and limits to NLL/Bayes as the loss parameter
-approaches zero (Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a>; <a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>).
+approaches zero (Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>; Proposition
+<span class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>).
 FedGVI’s bounded-influence result transfers only under the source
 theorem’s loss, model, and contamination assumptions <span
 class="citation" data-cites="mildner2025fedgvi">(<a
@@ -2127,7 +2129,8 @@ class="header-section-number">6.3.2</span> Server-side: heuristic</h3>
 class="math inline">\(\exp(-c\,\mathrm{KL}(q_n \,\|\, q))\)</span>. Its
 proved positive property is the recovery limit: at <span
 class="math inline">\(c=0\)</span>, it equals the standard log-linear
-pool (eq. <a href="#eq:robust-identity">10</a>, <a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>). It is
+pool (eq. <a href="#eq:robust-identity">10</a>, Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>). It is
 not a closed-form FedGVI-objective minimizer and does not inherit the
 client-side bounded-influence result.</p>
 <h3 data-number="6.3.3"
@@ -2174,7 +2177,8 @@ that active inference <span class="citation"
 data-cites="dacosta2020active">(<a href="#ref-dacosta2020active"
 role="doc-biblioref">Da Costa et al. 2020</a>)</span> uses.</p>
 <p>The objective (eq. <a href="#eq:gen-bayes">2</a>) and its closed-form
-tempered-softmax solution are stated in <a class="xref" href="#def:generalized-bayes">Definition 1</a> and tested by
+tempered-softmax solution are stated in Definition <span
+class="math inline">\(\ref{def:generalized-bayes}\)</span> and tested by
 the recovery-limit probes. The whole core is zero-mock and reproducible
 <span class="citation" data-cites="peng2011reproducible">(<a
 href="#ref-peng2011reproducible" role="doc-biblioref">Peng
@@ -2194,14 +2198,18 @@ data-cites="friston2024federated">(<a href="#ref-friston2024federated"
 role="doc-biblioref">Friston et al. 2024</a>)</span>, not the complete
 source protocol.</p>
 <p>Three recovery limits are pinned to bit-level residuals. The bounded
-losses recover NLL/Bayes (Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a> + <a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>;
+losses recover NLL/Bayes (Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span> + Proposition
+<span class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>;
 <span class="math inline">\(\le 0\)</span> and <span
 class="math inline">\(\le 0\)</span> maximum residual, eq. <a
 href="#eq:standard-bayes">11</a>).</p>
-<p>The Rényi divergence recovers KL (<a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>; <span
+<p>The Rényi divergence recovers KL (Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>; <span
 class="math inline">\(\le 0\)</span> residual, eq. <a
 href="#eq:renyi-limit">6</a>). The server-side reweighting pool recovers
-the naive pool in its trusting limit (<a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>; <span
+the naive pool in its trusting limit (Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>; <span
 class="math inline">\(\le 0\)</span> residual, eq. <a
 href="#eq:robust-identity">10</a>).</p>
 <p>Robustness is thereby a tested recovery-limit extension, not a
@@ -2570,9 +2578,11 @@ Given loss <span class="math inline">\(L\)</span>, prior <span
 class="math inline">\(\pi_0\)</span>, learning rate <span
 class="math inline">\(\tau&gt;0\)</span>, and divergence <span
 class="math inline">\(\mathcal D\)</span>, the generalized-Bayes
-posterior <span class="math inline">\(q_n^\ast\)</span> minimizes (<a class="xref" href="#eq:gen-bayes">Eq. (2)</a>). When <span
+posterior <span class="math inline">\(q_n^\ast\)</span> minimizes (<span
+class="math inline">\(\ref{eq:gen-bayes}\)</span>). When <span
 class="math inline">\(\mathcal D=\mathrm{KL}\)</span>, its exact
-categorical minimizer is the tempered softmax in (<a class="xref" href="#eq:tempered-softmax">Eq. (3)</a>).</p>
+categorical minimizer is the tempered softmax in (<span
+class="math inline">\(\ref{eq:tempered-softmax}\)</span>).</p>
 </div>
 <p><span id="eq:tempered-softmax"><span
 class="math display">\[q_n^\ast(s) \;\propto\;
@@ -2593,7 +2603,7 @@ exponential in that tempered softmax becomes a product of likelihoods
 and the minimizer is <em>exactly</em> standard Bayes; eq. <a
 href="#eq:standard-bayes">11</a> in sec. <a
 href="#sec:method-aggregation">8.8</a> states that corner, and Corollary
-<a class="xref" href="#cor:closed-form-bayes">Corollary 6</a> there
+<span class="math inline">\(\ref{cor:closed-form-bayes}\)</span> there
 pins it to the closed-form prior-times-likelihood product.</p>
 <p>The largest observed discrepancy between
 <code>generalized_posterior</code> in this regime and the analytic Bayes
@@ -2607,8 +2617,10 @@ its own previous message. We name that operation.</p>
 <p><strong>Definition 2</strong> (Cavity / PVI factor update). The
 cavity is the normalized removal of agent <span
 class="math inline">\(n\)</span>’s site factor from the colony posterior
-in natural-parameter space, as in (<a class="xref" href="#eq:cavity">Eq. (4)</a>). PVI replaces the site
-factor and recombines it with that cavity according to (<a class="xref" href="#eq:factor-replacement">Eq. (5)</a>).</p>
+in natural-parameter space, as in (<span
+class="math inline">\(\ref{eq:cavity}\)</span>). PVI replaces the site
+factor and recombines it with that cavity according to (<span
+class="math inline">\(\ref{eq:factor-replacement}\)</span>).</p>
 </div>
 <p><span id="eq:cavity"><span class="math display">\[\begin{aligned}
 q_{-n}(s)
@@ -2751,7 +2763,8 @@ For finite-support categorical pmfs <span class="math inline">\(q,
 p\)</span>, <span class="math inline">\(D_\alpha(q\,\|\,p) =
 (\alpha-1)^{-1}\log\sum_k q_k^\alpha p_k^{1-\alpha}\)</span> tends to
 <span class="math inline">\(\mathrm{KL}(q\,\|\,p)\)</span> as <span
-class="math inline">\(\alpha\to1\)</span>, the limit (<a class="xref" href="#eq:renyi-limit">Eq. (6)</a>). Near <span
+class="math inline">\(\alpha\to1\)</span>, the limit (<span
+class="math inline">\(\ref{eq:renyi-limit}\)</span>). Near <span
 class="math inline">\(\alpha=1\)</span>, <code>divergences.py</code>
 returns the KL closed form, making equality exact there rather than
 asymptotic.</p>
@@ -2765,7 +2778,7 @@ belief-sharing protocol of Friston et al. <span class="citation"
 data-cites="friston2024federated">(<a href="#ref-friston2024federated"
 role="doc-biblioref">Friston et al. 2024</a>)</span>.</p>
 <p>Everything robust is a controlled departure from that fixed point;
-<a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a> is
+Lemma <span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span> is
 the formal hinge, and the largest observed Rényi-versus-KL discrepancy
 in the recovery band is 0 (reported in sec. <a
 href="#sec:results-recovery">10.1</a>).</p>
@@ -2846,8 +2859,8 @@ finite exactly where NLL diverges.</p>
 <div id="prop:robust-loss-recovery" class="theorem-box proposition">
 <p><strong>Proposition 4</strong> (<span
 class="math inline">\(\beta\)</span>-loss and rcce recover NLL). The
-losses in (<a class="xref" href="#eq:beta-loss">Eq. (7)</a>) and
-(<a class="xref" href="#eq:rcce-loss">Eq. (8)</a>) recover NLL as
+losses in (<span class="math inline">\(\ref{eq:beta-loss}\)</span>) and
+(<span class="math inline">\(\ref{eq:rcce-loss}\)</span>) recover NLL as
 their respective loss parameters tend to zero. Both limits are exact in
 the implementation. At their bounded endpoints, both losses remain
 finite where NLL diverges.</p>
@@ -2868,7 +2881,9 @@ href="#ref-friston2024federated"
 role="doc-biblioref">2024</a>)</span>.</p>
 <p>This is the <strong>per-agent rigorous robustness axis</strong>: it
 is derived from eq. <a href="#eq:gen-bayes">2</a> and provably limits to
-Bayes through <a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a> and <a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>, and it is
+Bayes through Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span> and Lemma
+<span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, and it is
 the axis that carries FedGVI’s bounded-influence guarantee under the
 cited matching assumptions.</p>
 <p>The complementary server-side divergence-reweighting heuristic of
@@ -3021,9 +3036,9 @@ class="math inline">\(m_n(s)=\log q_n(s)+\kappa_n\)</span>, with
 state-constant <span class="math inline">\(\kappa_n\)</span> and fixed
 <span class="math inline">\(w_n\)</span>. <span
 class="math inline">\(\operatorname{softmax}(\sum_n w_n m_n)\)</span>
-equals (<a class="xref" href="#eq:log-linear-pool">Eq. (9)</a>).
+equals (<span class="math inline">\(\ref{eq:log-linear-pool}\)</span>).
 At <span class="math inline">\(c=0\)</span>, the server returns it by
-(<a class="xref" href="#eq:robust-identity">Eq. (10)</a>). This
+(<span class="math inline">\(\ref{eq:robust-identity}\)</span>). This
 identifies categorical combination and recovery only, not the protocol
 or <span class="math inline">\(c&gt;0\)</span> behavior.</p>
 </div>
@@ -3032,10 +3047,13 @@ multiplier is <span class="math inline">\(\exp(0)=1\)</span>, the
 iteration is skipped, and the same pool code path returns.</p>
 <div id="cor:closed-form-bayes" class="theorem-box corollary">
 <p><strong>Corollary 6</strong> (Closed-form Bayes recovery). With
-KL/NLL, the posterior of (<a class="xref" href="#eq:gen-bayes">Eq. (2)</a>) is the
-prior-times-likelihood product in (<a class="xref" href="#eq:standard-bayes">Eq. (11)</a>). Thus
+KL/NLL, the posterior of (<span
+class="math inline">\(\ref{eq:gen-bayes}\)</span>) is the
+prior-times-likelihood product in (<span
+class="math inline">\(\ref{eq:standard-bayes}\)</span>). Thus
 <code>generalized_posterior(KLD, NLL)</code> reproduces Bayes. Under
-<a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>,
+Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>,
 pooling those posteriors specializes Eq. 7’s categorical combination
 term, not its complete protocol.</p>
 </div>
@@ -3271,7 +3289,8 @@ href="#sec:results-robustness">10.5</a> and the variational supplement
 in sec. <a href="#sec:supp-variational">15</a> keep the three axes
 distinct. The federation transport (sec. <a
 href="#sec:supp-federation">16.4</a>) realizes this sharing over
-queue-backed worker channels; by <a class="xref" href="#prop:federation-bit-identity">Proposition 12</a>, the
+queue-backed worker channels; by Proposition <span
+class="math inline">\(\ref{prop:federation-bit-identity}\)</span>, the
 federation bit-identity result, the consensus is bit-identical to the
 in-process call, so the channel adds no precision loss while leaving
 multi-machine network transport as future work.</p>
@@ -3670,7 +3689,8 @@ lower risk).</p>
 <p>fig. <a href="#fig:efe-decomp">11</a> visualizes the additive cost
 view and the signed pragmatic/epistemic waterfall terminating at <span
 class="math inline">\(G(\boldsymbol{\pi})\)</span> — a deterministic
-identity (<a class="xref" href="#prop:efe-decomposition">Proposition 7</a>), not a
+identity (Proposition <span
+class="math inline">\(\ref{prop:efe-decomposition}\)</span>), not a
 fitted result.</p>
 <h2 data-number="8.18" id="sec:methods-bmr"><span
 class="header-section-number">8.18</span> Bayesian model reduction for
@@ -4384,7 +4404,8 @@ and power enrichment above decorates the <em>server-side</em>
 <code>robust_aggregate</code> divergence-reweighting contrasts only.</p>
 <p>It does not certify the per-client <span
 class="math inline">\(\beta\)</span>/rcce generalized-Bayes (FedGVI)
-guarantees, which are pinned by the locked core (<a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a> of
+guarantees, which are pinned by the locked core (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span> of
 sec. <a href="#sec:formalism">9</a>) rather than by these
 aggregation-level statistics — the three robustness axes of sec. <a
 href="#sec:robustness-axes">6.3</a> kept distinct.</p>
@@ -4568,15 +4589,22 @@ and tempered aggregation</h1>
 <p>The primitives of sec. <a href="#sec:methods">8</a> are governed by a
 compact set of machine-checkable identities.</p>
 <p>Their counter is monotone across the methods and this section.
-<a class="xref" href="#def:generalized-bayes">Definition 1</a> and <a class="xref" href="#def:cavity">Definition 2</a> cover the posterior and
-cavity / PVI update (sec. <a href="#sec:method-genbayes">8.3</a>). <a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a> gives the
+Definitions <span
+class="math inline">\(\ref{def:generalized-bayes}\)</span> and <span
+class="math inline">\(\ref{def:cavity}\)</span> cover the posterior and
+cavity / PVI update (sec. <a href="#sec:method-genbayes">8.3</a>). Lemma
+<span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span> gives the
 Rényi KL limit (sec. <a href="#sec:method-divergences">8.6</a>).</p>
-<p><a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a> gives the
+<p>Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span> gives the
 <span class="math inline">\(\beta\)</span>-loss and rcce NLL limits
-(sec. <a href="#sec:method-losses">8.7</a>). <a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a> and
-Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a> give
+(sec. <a href="#sec:method-losses">8.7</a>). Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span> and
+Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span> give
 belief-sharing and Bayes recovery (sec. <a
-href="#sec:method-aggregation">8.8</a>). <a class="xref" href="#prop:efe-decomposition">Proposition 7</a> below gives
+href="#sec:method-aggregation">8.8</a>). Proposition <span
+class="math inline">\(\ref{prop:efe-decomposition}\)</span> below gives
 the expected-free-energy identity.</p>
 <p>Each carries a tested residual. None grants a bounded-influence
 guarantee to the server-side <code>robust_aggregate</code> heuristic;
@@ -4649,34 +4677,39 @@ sec. <a href="#sec:results-recovery">10.1</a>.</caption>
 </thead>
 <tbody>
 <tr>
-<td>Rényi <span class="math inline">\(\to\)</span> KL (<a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>, eq. <a
+<td>Rényi <span class="math inline">\(\to\)</span> KL (Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, eq. <a
 href="#eq:renyi-limit">6</a>)</td>
 <td><span class="math inline">\(\alpha \to 1\)</span></td>
 <td>0</td>
 </tr>
 <tr>
-<td>rcce <span class="math inline">\(\to\)</span> NLL (<a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>, eq. <a
+<td>rcce <span class="math inline">\(\to\)</span> NLL (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>, eq. <a
 href="#eq:rcce-loss">8</a>)</td>
 <td><span class="math inline">\(q_{\text{loss}} \to 0\)</span></td>
 <td>0</td>
 </tr>
 <tr>
 <td><span class="math inline">\(\beta\)</span>-loss <span
-class="math inline">\(\to\)</span> NLL (<a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>, eq. <a
+class="math inline">\(\to\)</span> NLL (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>, eq. <a
 href="#eq:beta-loss">7</a>)</td>
 <td><span class="math inline">\(\beta \to 0\)</span></td>
 <td>0</td>
 </tr>
 <tr>
 <td>generalized posterior <span class="math inline">\(\to\)</span> Bayes
-(Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a>, eq. <a
+(Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>, eq. <a
 href="#eq:standard-bayes">11</a>)</td>
 <td>KL, NLL</td>
 <td>5.55e-17</td>
 </tr>
 <tr>
 <td><code>robust_aggregate</code> <span
-class="math inline">\(\to\)</span> log-linear pool (<a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>, eq. <a
+class="math inline">\(\to\)</span> log-linear pool (Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>, eq. <a
 href="#eq:robust-identity">10</a>)</td>
 <td><span class="math inline">\(c = 0\)</span></td>
 <td>0</td>
@@ -4701,18 +4734,21 @@ project pool.</p>
 <p>This identifies only the source equation’s message-combination term;
 it does not identify source message construction, cavity/exclusion
 policy, scheduling, generative factors, or the complete protocol.
-<a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>
+Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>
 (sec. <a href="#sec:method-aggregation">8.8</a>) states that
 specialization and the local <span class="math inline">\(c=0\)</span>
 identity; the residual 0 above pins the latter.</p>
-<p>Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a> establishes
+<p>Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span> establishes
 the separate client result: <code>generalized_posterior(KLD, NLL)</code>
 reproduces the closed-form prior-times-likelihood Bayes posterior of
 eq. <a href="#eq:standard-bayes">11</a> to residual 5.55e-17. Pooling
 such local posteriors has the stated categorical specialization only
 under the theorem’s assumptions.</p>
 <p>The honesty contract binds here: the theorem and corollary cover only
-the recovery identity and the per-agent rigorous axis (<a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>); no
+the recovery identity and the per-agent rigorous axis (Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>); no
 statement transfers the bounded-influence guarantee to the server-side
 divergence-reweighting heuristic, whose positive property is the <span
 class="math inline">\(\texttt{robustness}=0\)</span> limit of eq. <a
@@ -4760,9 +4796,9 @@ class="math display">\[\begin{aligned}
 <p><strong>Proposition 7</strong> (Expected-free-energy decomposition
 identity). For the categorical model in
 <code>expected_free_energy.py</code>, the cost and negated-value forms
-of (<a class="xref" href="#eq:efe-decomposition">Eq. (22)</a>)
+of (<span class="math inline">\(\ref{eq:efe-decomposition}\)</span>)
 give the same <span class="math inline">\(G(\boldsymbol{\pi})\)</span>;
-hence (<a class="xref" href="#eq:efe-identity">Eq. (23)</a>) holds
+hence (<span class="math inline">\(\ref{eq:efe-identity}\)</span>) holds
 to machine precision. Cross-entropy and entropy splits establish the
 equality.</p>
 </div>
@@ -4796,7 +4832,8 @@ whose terminal endpoint is <span
 class="math inline">\(G(\boldsymbol{\pi})\)</span>, labels epistemic
 value as <span
 class="math inline">\(I(s;o\mid\boldsymbol{\pi})\)</span>, and annotates
-the identity residual; it visualizes <a class="xref" href="#prop:efe-decomposition">Proposition 7</a>, not a
+the identity residual; it visualizes Proposition <span
+class="math inline">\(\ref{prop:efe-decomposition}\)</span>, not a
 fitted result, so it carries no error bars.</p>
 <figure id="fig:efe-decomp">
 <a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Expected-free-energy decomposition for the categorical generative model"><img src="../figures/efe_decomposition.png" style="width:85.0%"
@@ -4852,9 +4889,11 @@ empirical accuracy question the algebra cannot settle on its own.</p>
 <div id="prop:tempered-aggregation" class="theorem-box proposition">
 <p><strong>Proposition 8</strong> (Tempered aggregation free energy).
 Let <span class="math inline">\(\lambda &gt; 0\)</span> and let <span
-class="math inline">\(F_\lambda\)</span> be (<a class="xref" href="#eq:tempered-family">Eq. (30)</a>). At fixed <span
+class="math inline">\(F_\lambda\)</span> be (<span
+class="math inline">\(\ref{eq:tempered-family}\)</span>). At fixed <span
 class="math inline">\(a\)</span>, the <span
-class="math inline">\(q\)</span>-minimizer is (<a class="xref" href="#eq:tempered-updates">Eq. (31)</a>). At <span
+class="math inline">\(q\)</span>-minimizer is (<span
+class="math inline">\(\ref{eq:tempered-updates}\)</span>). At <span
 class="math inline">\(\lambda = 1.0\)</span>, <span
 class="math inline">\(F_\lambda\)</span> and both updates equal the
 standard variational aggregate bit-for-bit. The <span
@@ -4864,7 +4903,8 @@ class="math inline">\(\lambda\)</span> and hold for every <span
 class="math inline">\(\lambda &gt; 0\)</span>.</p>
 </div>
 <p>At that default, the endpoint-selection rule also reduces bit-for-bit
-to the standard variational aggregate (<a class="xref" href="#def:aggregation-free-energy">Definition 10</a>;
+to the standard variational aggregate (Definition <span
+class="math inline">\(\ref{def:aggregation-free-energy}\)</span>;
 sec. <a href="#sec:supp-variational">15</a>).</p>
 <p>The proposition is intentionally more specific than the phrase
 “temperature improves robustness.” It identifies exactly which part of
@@ -5035,7 +5075,10 @@ class="math inline">\(\beta\to0\)</span> and <span
 class="math inline">\(q_{\text{loss}}\to0\)</span> limits plus the
 project-local server recovery to the log-linear pool at <span
 class="math inline">\(c=0\)</span> — the scoped claims of sec. <a
-href="#sec:formalism">9</a> (Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a>, <a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>, <a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>).</p>
+href="#sec:formalism">9</a> (Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>, Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>).</p>
 <p>These are not figures but exact equalities, pinned by the locked core
 test suite.</p>
 <p>Under the theorem’s shared-support, posterior-log-potential, and
@@ -5053,26 +5096,31 @@ where the implementation evaluates the closed form at the limit (the
 Rényi/loss switch) and otherwise a tiny floating-point residual:</p>
 <p><strong>Server recovery.</strong> The server-side aggregator at zero
 robustness equals the log-linear pool (eq. <a
-href="#eq:robust-identity">10</a>, <a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>):
+href="#eq:robust-identity">10</a>, Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>):
 maximum absolute deviation 0. This is the <em>naive-recovery</em> limit
 of the server-side heuristic — the only property proven for that axis
 (see sec. <a href="#sec:robustness-axes">6.3</a>).</p>
 <p><strong>Posterior recovery.</strong> The generalized posterior under
 the KL divergence and the NLL loss equals the closed-form prior<span
 class="math inline">\(\times\)</span>likelihood Bayes posterior (eq. <a
-href="#eq:standard-bayes">11</a>, Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a>): maximum
+href="#eq:standard-bayes">11</a>, Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>): maximum
 absolute deviation 5.55e-17.</p>
 <p><strong>Divergence recovery.</strong> The Rényi divergence recovers
 KL as <span class="math inline">\(\alpha\to1\)</span> (eq. <a
-href="#eq:renyi-limit">6</a>, <a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>): residual
+href="#eq:renyi-limit">6</a>, Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>): residual
 0.</p>
 <p><strong>Loss recoveries.</strong> The <span
 class="math inline">\(\beta\)</span>-loss recovers the NLL as <span
 class="math inline">\(\beta\to 0\)</span> (eq. <a
-href="#eq:beta-loss">7</a>, <a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>):
+href="#eq:beta-loss">7</a>, Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>):
 residual 0. The robust categorical cross-entropy recovers the NLL as
 <span class="math inline">\(q_{\text{loss}}\to 0\)</span> (eq. <a
-href="#eq:rcce-loss">8</a>, <a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>):
+href="#eq:rcce-loss">8</a>, Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>):
 residual 0.</p>
 <p>Because the Rényi divergence and the two categorical losses switch to
 their exact closed form inside narrow numerical-stability bands around
@@ -5101,11 +5149,14 @@ the switch band. The verification is in
 standard-Bayes limit, not merely that the implementation switches to it
 exactly at the corner.</p>
 <p>The first residual is the naive-aggregate limit of the
-<em>server-side</em> heuristic (<a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>); the
+<em>server-side</em> heuristic (Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>); the
 latter four are the per-agent generalized-Bayes recoveries (Corollary
-<a class="xref" href="#cor:closed-form-bayes">Corollary 6</a> +
-<a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>) and the
-divergence-family recovery in the Rényi limit (<a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>, eq. <a
+<span class="math inline">\(\ref{cor:closed-form-bayes}\)</span> +
+Proposition <span
+class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>) and the
+divergence-family recovery in the Rényi limit (Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, eq. <a
 href="#eq:renyi-limit">6</a>) that define the theorem-bearing FedGVI
 axis under matching assumptions.</p>
 <p>Keeping the three axes distinct at the level of the recovery limits
@@ -5114,7 +5165,7 @@ href="#sec:results-robustness">10.5</a> and sec. <a
 href="#sec:results-baseline">10.6</a> rest on the per-agent axis without
 leaning on the heuristic.</p>
 <p>283 of 287 acceptance criteria are verified. The pure-NumPy/SciPy
-core carries project test coverage of 92.41% (gate <span
+core carries project test coverage of 92.42% (gate <span
 class="math inline">\(\ge 90\%\)</span>), with every stochastic step
 threaded through a single seeded <code>np.random.default_rng(0)</code>.
 sec. <a href="#sec:reproducibility">13</a> records the full environment
@@ -5252,7 +5303,7 @@ flat-prior value and declines monotonically toward zero as the
 configured conjugate counts accumulate.</p>
 <p>The KL here is the same divergence whose <span
 class="math inline">\(\alpha\to1\)</span> Rényi limit is established by
-<a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>
+Lemma <span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>
 (eq. <a href="#eq:renyi-limit">6</a>), so the learning curve and the
 recovery limits measure the same object.</p>
 <p>The endpoint summary is: initial KL (flat prior), 3.4231; final KL
@@ -6165,7 +6216,8 @@ sec. <a href="#sec:robustness-axes">6.3</a>. fig. <a
 href="#fig:robust-weights">18</a> visualizes the
 <code>robust_aggregate</code> divergence-reweighting that down-weights
 agents at pooling time. Its positive formal property is the
-naive-recovery limit of <a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a> (eq. <a
+naive-recovery limit of Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span> (eq. <a
 href="#eq:robust-identity">10</a>, the 0 residual of sec. <a
 href="#sec:results-recovery">10.1</a>), and it has a scoped no-go result
 for a declared separable objective class, not an objective
@@ -6443,8 +6495,12 @@ generalized posterior returns the closed-form Bayes update with
 deviation 5.55e-17; and the Rényi divergence, <span
 class="math inline">\(\beta\)</span>-loss, and robust cross-entropy
 recover their KL/NLL limits with residuals 0, 0, and 0.</p>
-<p><a class="xref" href="#thm:belief-sharing-recovery">Theorem 5</a>,
-Corollary <a class="xref" href="#cor:closed-form-bayes">Corollary 6</a>, <a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>, and <a class="xref" href="#prop:robust-loss-recovery">Proposition 4</a>
+<p>Theorem <span
+class="math inline">\(\ref{thm:belief-sharing-recovery}\)</span>,
+Corollary <span
+class="math inline">\(\ref{cor:closed-form-bayes}\)</span>, Lemma <span
+class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>, and Proposition
+<span class="math inline">\(\ref{prop:robust-loss-recovery}\)</span>
 state the formal limits; the recovery checks in sec. <a
 href="#sec:results-recovery">10.1</a> are the executable falsification
 harness.</p>
@@ -7280,7 +7336,8 @@ the context prior (L2) which in turn gates the location prior (L1).</p>
 href="#eq:l3-to-l2-message">38</a>, eq. <a
 href="#eq:l2-to-l1-message">39</a>) remain valid variational steps at
 every depth, and the log-linear-pool federation at each level is
-bit-identical to the in-process result (<a class="xref" href="#prop:federation-bit-identity">Proposition 12</a>).</p>
+bit-identical to the in-process result (Proposition <span
+class="math inline">\(\ref{prop:federation-bit-identity}\)</span>).</p>
 <p>The natural next question is whether the limit-as-proof contract of
 sec. <a href="#sec:limitations">11.13</a> survives still deeper
 hierarchies: does the recovery corner (context prior → uniform) remain
@@ -7313,7 +7370,8 @@ to true multi-machine federation</h2>
 loopback sockets. Promotion to cross-host workers would address the
 remaining deployment caveat of sec. <a
 href="#sec:limitations">11.13</a>. That extension must preserve the
-bit-identical consensus property proved in <a class="xref" href="#prop:federation-bit-identity">Proposition 12</a>.</p>
+bit-identical consensus property proved in Proposition <span
+class="math inline">\(\ref{prop:federation-bit-identity}\)</span>.</p>
 <p>The <code>federation/</code> package and federation tests already
 establish the API contract: a server collects serialized beliefs from 5
 worker channels, fuses them with <code>robust_aggregate</code> at
@@ -7726,7 +7784,7 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>Reproducible build epoch (UTC)</td>
-<td>2026-12-13T00:33:04Z</td>
+<td>2026-12-15T18:15:06Z</td>
 </tr>
 </tbody>
 </table></div>
@@ -7768,7 +7826,7 @@ the claim surface</h2>
 successful receipt records zero failed cases. The project no-mocks
 policy remains a separately executable source contract.</p>
 <p><strong>Combined line and branch coverage on
-<code>src/</code>.</strong> 92.41%, achieved by the bound full gate with
+<code>src/</code>.</strong> 92.42%, achieved by the bound full gate with
 branch measurement enabled. The shared coverage threshold is <span
 class="math inline">\(\ge 90\%\)</span> on this combined measure.</p>
 <p>To regenerate this evidence from a clean checkout, run the project
@@ -7968,7 +8026,8 @@ F(q,a;s,w)
 \end{aligned}\qquad{(25)}\]</span></span></p>
 <div id="prop:raw-log-pool-no-go" class="theorem-box proposition">
 <p><strong>Proposition 9</strong> (Scoped separable raw-log-pool no-go).
-For <span class="math inline">\(K\geq2\)</span>, no objective in (<a class="xref" href="#eq:separable-server-objective">Eq. (25)</a>)
+For <span class="math inline">\(K\geq2\)</span>, no objective in (<span
+class="math inline">\(\ref{eq:separable-server-objective}\)</span>)
 satisfying the declared separability and differentiability conditions
 has <span class="math inline">\(Q(a;s)\)</span> as its <span
 class="math inline">\(q\)</span>-coordinate minimizer for every positive
@@ -8064,7 +8123,8 @@ its block minimizers</h2>
 class="math inline">\(c,\lambda&gt;0\)</span>, consensus <span
 class="math inline">\(q\)</span>, and nonnegative effective weights
 <span class="math inline">\(a=(a_n)\)</span>, define <span
-class="math inline">\(F_\lambda(q,a)\)</span> by (<a class="xref" href="#eq:agg-free-energy">Eq. (12)</a>), where <span
+class="math inline">\(F_\lambda(q,a)\)</span> by (<span
+class="math inline">\(\ref{eq:agg-free-energy}\)</span>), where <span
 class="math inline">\(\mathrm{CE}(q,q_n)=-\sum_i q_i\log
 q_{n,i}\)</span>, <span class="math inline">\(H(q)\)</span> is entropy,
 and <span class="math inline">\(\mathrm{KL}_{\rm gen}(a\|w)=\sum_n
@@ -8136,20 +8196,24 @@ class="header-section-number">15.3</span> Conservative-server
 properties</h2>
 <div class="theorem-box theorem">
 <p><strong>Theorem 11</strong> (Properties). For <span
-class="math inline">\(c,\lambda&gt;0\)</span>, (<a class="xref" href="#eq:agg-q-min">Eq. (28)</a>)–(<a class="xref" href="#eq:agg-a-min">Eq. (29)</a>) make <span
+class="math inline">\(c,\lambda&gt;0\)</span>, (<span
+class="math inline">\(\ref{eq:agg-q-min}\)</span>)–(<span
+class="math inline">\(\ref{eq:agg-a-min}\)</span>) make <span
 class="math inline">\(F\)</span> non-increasing. At convergence, <span
 class="math inline">\((q^*,a^*)\)</span> is coordinatewise stationary.
 As <span class="math inline">\(c\to0\)</span>, <span
 class="math inline">\(a_n\to w_n\)</span> and <span
 class="math inline">\(q\)</span> tends to the tempered log-linear pool;
-<span class="math inline">\(\lambda=1.0\)</span> gives (<a class="xref" href="#eq:log-linear-pool">Eq. (9)</a>). Finally, <span
+<span class="math inline">\(\lambda=1.0\)</span> gives (<span
+class="math inline">\(\ref{eq:log-linear-pool}\)</span>). Finally, <span
 class="math inline">\(a_n=w_n\exp[-c\,\mathrm{CE}(q,q_n)]\le
 w_n\)</span>, and <span
 class="math inline">\(\mathrm{KL}(q\,\|\,q_n)\to\infty\)</span> gives
 <span class="math inline">\(a_n\to0\)</span>.</p>
 </div>
 <p>The variational aggregator therefore shares the project
-log-linear-pool corner of (<a class="xref" href="#eq:robust-identity">Eq. (10)</a>). Under the
+log-linear-pool corner of (<span
+class="math inline">\(\ref{eq:robust-identity}\)</span>). Under the
 qualified bridge of sec. <a href="#sec:method-aggregation">8.8</a>, this
 is only the categorical message-combination specialization, not the
 complete source protocol.</p>
@@ -8380,7 +8444,7 @@ class="math display">\[\begin{aligned}
 {\sigma_q^{2(1-\alpha)}\sigma_p^{2\alpha}}.
 \end{aligned}\qquad{(33)}\]</span></span></p>
 <p>As in the categorical case (eq. <a href="#eq:renyi-limit">6</a> and
-<a class="xref" href="#lem:renyi-kl-limit">Lemma 3</a>),
+Lemma <span class="math inline">\(\ref{lem:renyi-kl-limit}\)</span>),
 eq. <a href="#eq:gaussian-renyi">33</a> recovers eq. <a
 href="#eq:gaussian-kl">32</a> in the <span
 class="math inline">\(\alpha\to1\)</span> limit, and the closed form is

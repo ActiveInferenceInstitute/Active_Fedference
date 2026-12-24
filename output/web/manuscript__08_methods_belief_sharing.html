@@ -660,34 +660,41 @@ mjx-container[display="true"] {
 <h2 id="sec:method-belief-sharing">Belief sharing: the standard
 aggregation corner</h2>
 <p><code>belief_sharing.share_round</code> lifts the aggregation rule of
-<a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a> to
+<span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span> to
 a colony of categorical sentinel agents.</p>
 <p>Each agent has a private sensory outcome and a local posterior over
 the same shared latent location; it broadcasts the posterior, not its
 raw observation. Following the sensory attenuation that the
 active-inference formulation of belief sharing imposes
-<span class="citation">(Friston et al. 2024)</span> — “agents do not hear themselves” — an agent’s
+[friston2024federated] — “agents do not hear themselves” — an agent’s
 heard consensus excludes its own message:</p>
 <p><span class="math display">\[q_{-n} \;=\;
 \mathrm{normalize}\!\left(q/t_n\right),\]</span> {#eq:belief-round}</p>
-<p>so the round in <a class="xref" href="index.html#eq:belief-round">Eq. (14)</a> implements the
+<p>so the round in <span class="citation"
+data-cites="eq:belief-round">[@eq:belief-round]</span> implements the
 declared categorical colony-hive-mind mechanism. With the naive fusion
-rule of <a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>, <a class="xref" href="index.html#eq:belief-round">Eq. (14)</a>
+rule of <span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>, <span
+class="citation" data-cites="eq:belief-round">[@eq:belief-round]</span>
 is the project’s standard log-linear-pool consensus.</p>
 <p>Under the explicit shared-support, posterior-log-potential, and
-fixed-weight assumptions of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>, it
+fixed-weight assumptions of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>, it
 specializes Eq. 7’s message-combination term; it does not reconstruct
 the complete source protocol.</p>
 <p>With the server-side robust rule it yields a hive-mind that can
 down-weight a contaminated sentinel — an effect the contamination sweep
-of <a class="xref" href="index.html#sec:results-robustness">Section 10.5</a>
+of <span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span>
 measures rather than assumes, and one that carries no guarantee beyond
 the recovery limit.</p>
 <p>The per-round diagnostics — the post-sharing belief matrix, the
 global consensus, and the mean surprise and accuracy against a known
 ground-truth state — are returned by <code>share_round</code> and drive
 Studies 1 and 4.</p>
-<p><a class="xref" href="index.html#fig:message-passing">Figure 6</a> makes
+<p><span class="citation"
+data-cites="fig:message-passing">[@fig:message-passing]</span> makes
 this concrete: three sentinel cards begin with different private
 categorical views of the nine-cell world, convert those views into local
 posteriors, and send only those posteriors to a fusion route. The return
@@ -696,37 +703,55 @@ class="math inline">\(n\)</span> excludes the local posterior <span
 class="math inline">\(q_n\)</span>.</p>
 <p>The figure remains a protocol map rather than a new result; the
 empirical belief matrix and free-energy comparison remain the evidence
-surfaces in <a class="xref" href="index.html#fig:belief-heatmap">Figure 13</a> and <a class="xref" href="index.html#fig:free-energy">Figure 12</a>.</p>
-<p>Because <a class="xref" href="index.html#eq:belief-round">Eq. (14)</a> calls the
-aggregation rule of <a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a> or its
-robust generalization, the recovery identity of <a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a> propagates
+surfaces in <span class="citation"
+data-cites="fig:belief-heatmap">[@fig:belief-heatmap]</span> and <span
+class="citation"
+data-cites="fig:free-energy">[@fig:free-energy]</span>.</p>
+<p>Because <span class="citation"
+data-cites="eq:belief-round">[@eq:belief-round]</span> calls the
+aggregation rule of <span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span> or its
+robust generalization, the recovery identity of <span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span> propagates
 upward: a colony running <code>share_round</code> at zero server
 robustness is bit-identical to a colony running the project’s standard
 log-linear-pool round.</p>
 <p>Under the qualified categorical bridge, the pool realizes only the
 source message-combination specialization; the robust round is a project
 extension, not a reconstruction of the active-inference ensemble
-literature <span class="citation">(Friston et al. 2024; Heins et al. 2024)</span>.</p>
-<p><a class="xref" href="index.html#sec:results-belief_sharing">Section 10.2</a>
+literature [friston2024federated; heins2023collective].</p>
+<p><span class="citation"
+data-cites="sec:results-belief_sharing">[@sec:results-belief_sharing]</span>
 reports that communicating colonies reach a mean variational free energy
 of 13.2190 nats against 16.5298 nats for incommunicado colonies across
 480 seeds, with the per-agent belief matrix before and after a round
-shown in <a class="xref" href="index.html#fig:belief-heatmap">Figure 13</a> and the
-colony comparison in <a class="xref" href="index.html#fig:free-energy">Figure 12</a>.</p>
-<p>The honesty boundary of <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a> carries
-through the lift unchanged. The robustness that <a class="xref" href="index.html#eq:belief-round">Eq. (14)</a> inherits when the
+shown in <span class="citation"
+data-cites="fig:belief-heatmap">[@fig:belief-heatmap]</span> and the
+colony comparison in <span class="citation"
+data-cites="fig:free-energy">[@fig:free-energy]</span>.</p>
+<p>The honesty boundary of <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span> carries
+through the lift unchanged. The robustness that <span class="citation"
+data-cites="eq:belief-round">[@eq:belief-round]</span> inherits when the
 colony fuses with the server-side heuristic is the
-divergence-reweighting device of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+divergence-reweighting device of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 whose positive property is the naive-recovery limit and whose declared
 separable objective class has a scoped no-go result.</p>
 <p>The per-agent FedGVI bounded-influence result enters the colony only
-through the rcce/AR client losses of <a class="xref" href="index.html#sec:method-losses">Section 8.7</a>, under the
+through the rcce/AR client losses of <span class="citation"
+data-cites="sec:method-losses">[@sec:method-losses]</span>, under the
 source theorem’s matching assumptions, applied inside each agent’s local
 generalized-Bayes update.</p>
-<p>The robustness sweep in <a class="xref" href="index.html#sec:results-robustness">Section 10.5</a> and
-the variational supplement in <a class="xref" href="index.html#sec:supp-variational">Section 15</a> keep
-the three axes distinct. The federation transport (<a class="xref" href="index.html#sec:supp-federation">Section 16.4</a>) realizes
-this sharing over queue-backed worker channels; by <a class="xref" href="index.html#prop:federation-bit-identity">Proposition 12</a>, the
+<p>The robustness sweep in <span class="citation"
+data-cites="sec:results-robustness">[@sec:results-robustness]</span> and
+the variational supplement in <span class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span> keep
+the three axes distinct. The federation transport (<span
+class="citation"
+data-cites="sec:supp-federation">[@sec:supp-federation]</span>) realizes
+this sharing over queue-backed worker channels; by Proposition <span
+class="math inline">\(\ref{prop:federation-bit-identity}\)</span>, the
 federation bit-identity result, the consensus is bit-identical to the
 in-process call, so the channel adds no precision loss while leaving
 multi-machine network transport as future work.</p>

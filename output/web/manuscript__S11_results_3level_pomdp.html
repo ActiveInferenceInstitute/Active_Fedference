@@ -659,7 +659,8 @@ mjx-container[display="true"] {
 <main id="main-content" tabindex="-1">
 <h2 id="sec:results-3level">Three-level hierarchical POMDP: an executed
 test of the N-level template</h2>
-<p>The 2-level hierarchical POMDP (<a class="xref" href="index.html#sec:results-hierarchical">Section 17.9</a>)
+<p>The 2-level hierarchical POMDP (<span class="citation"
+data-cites="sec:results-hierarchical">[@sec:results-hierarchical]</span>)
 couples location inference to a single global context. The N-level
 architecture uses <code>build_nlevel_world</code> from the
 <code>fedference.pomdp</code> module and provides a parameterized stack
@@ -676,7 +677,11 @@ q_{\text{L2}}[c]\,p_{\text{L1|L2}}[c]\]</span>
 {#eq:l2-to-l1-message}</p>
 <p>The inference algorithm (<code>fedference.pomdp.nlevel_infer</code>)
 performs 4 passes of top-down / bottom-up alternating minimization: the
-top-down pass propagates empirical priors from L3 → L2 → L1 via <a class="xref" href="index.html#eq:l3-to-l2-message">Eq. (38)</a> and <a class="xref" href="index.html#eq:l2-to-l1-message">Eq. (39)</a>; the
+top-down pass propagates empirical priors from L3 → L2 → L1 via <span
+class="citation"
+data-cites="eq:l3-to-l2-message">[@eq:l3-to-l2-message]</span> and <span
+class="citation"
+data-cites="eq:l2-to-l1-message">[@eq:l2-to-l1-message]</span>; the
 bottom-up pass updates each level’s belief from the marginal evidence
 contributed by the level below.</p>
 <p>We compare two conditions over 960 seeded trials with 4 agents at
@@ -710,10 +715,13 @@ federates end-to-end and recovers the fastest (location) and
 intermediate (context) latents; full recovery of the slowest
 (meta-context) level is left open.</p>
 <p>The full figure comparing 2-level and 3-level belief dynamics is
-<a class="xref" href="index.html#fig:hierarchical-pomdp">Figure 31</a>.
+<span class="citation"
+data-cites="fig:hierarchical-pomdp">[@fig:hierarchical-pomdp]</span>.
 The declarative layer specification used by the generic constructor is
-documented in the supplement (<a class="xref" href="index.html#sec:supp-3level">Section 17.12</a>). For the effect
-of acuity and colony size on these results, see <a class="xref" href="index.html#sec:results-sensitivity">Section 17.13</a>.</p>
+documented in the supplement (<span class="citation"
+data-cites="sec:supp-3level">[@sec:supp-3level]</span>). For the effect
+of acuity and colony size on these results, see <span class="citation"
+data-cites="sec:results-sensitivity">[@sec:results-sensitivity]</span>.</p>
 </main>
 </body>
 </html>

@@ -659,17 +659,18 @@ mjx-container[display="true"] {
 <main id="main-content" tabindex="-1">
 <h2 id="sec:future">Future work: testing the open boundaries</h2>
 <p>The staged research program follows directly from the boundaries in
-<a class="xref" href="index.html#sec:limitations">Section 11.13</a>. It separates
+<span class="citation"
+data-cites="sec:limitations">[@sec:limitations]</span>. It separates
 public-library reproducibility, server theory, portable source-protocol
 work, task generalization, and deployment validation so that success in
 one lane cannot silently certify another.</p>
 <p>The order is deliberate. Simulation-study guidance recommends
 declaring the estimand, data-generating mechanism, and Monte Carlo
 precision before treating replication as evidence
-<span class="citation">(Morris et al. 2019)</span>, while Monte Carlo error should be reported
-separately from an interval or a hypothesis test <span class="citation">(Koehler et al. 2009)</span>.</p>
+[morris2019simulation], while Monte Carlo error should be reported
+separately from an interval or a hypothesis test [koehler2009mcse].</p>
 <p>For nested agents, trials, and seeds, the resampling unit must
-respect the dependence structure <span class="citation">(Loy and Korobova 2021)</span>. Accordingly, the
+respect the dependence structure [loy2021lmeresampler]. Accordingly, the
 phase plan records a primary unit and a falsifier for each extension; a
 larger sample or more elaborate diagram is not itself a stronger
 claim.</p>
@@ -689,25 +690,30 @@ recovered, that lane will be described as a paper-constrained
 reconstruction rather than an exact replication.</p>
 <h2 id="sec:future-server">Make the sharp server heuristic
 variational</h2>
-<p>The asymmetry between the robustness axes (<a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>)
+<p>The asymmetry between the robustness axes (<span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>)
 motivates a consequential theoretical design question that is explicitly
 parked outside the authorized roadmap. The client-side <span
 class="math inline">\(\beta\)</span>/rcce update carries a derived,
 loss-specific bounded-influence result under the matching assumptions;
 the sharp server-side <code>robust_aggregate</code> carries only its
-recovery limit (<a class="xref" href="index.html#eq:robust-identity">Eq. (10)</a>).</p>
-<p>The new variational aggregator (<a class="xref" href="index.html#sec:method-variational">Section 8.8.2</a>,
-<a class="xref" href="index.html#sec:supp-variational">Section 15</a>)
+recovery limit (<span class="citation"
+data-cites="eq:robust-identity">[@eq:robust-identity]</span>).</p>
+<p>The new variational aggregator (<span class="citation"
+data-cites="sec:method-variational">[@sec:method-variational]</span>,
+<span class="citation"
+data-cites="sec:supp-variational">[@sec:supp-variational]</span>)
 supplies a <em>rigorous</em> server-side rule — exact block updates
-descending the stated free energy <a class="xref" href="index.html#eq:agg-free-energy">Eq. (12)</a> through
+descending the stated free energy <span class="citation"
+data-cites="eq:agg-free-energy">[@eq:agg-free-energy]</span> through
 non-increasing block updates, with a proven raw effective-weight bound
 and the same recovery corner. What it costs is conservatism: it is the
 maximum-entropy consensus, not the sharp accuracy-maximizer.</p>
 <p>That parked question is sharper than before: write down a generalized
-variational objective in the FedGVI family <span class="citation">(Mildner et al. 2025)</span>, informed
-by recent closed-form GVI characterizations <span class="citation">(Nguyen and Westerhout 2026)</span>,
-logarithmic-pool weighting theory <span class="citation">(Carvalho et al. 2023)</span>, and robust
-divergence-weighted federated aggregation <span class="citation">(Li et al. 2022)</span>, whose
+variational objective in the FedGVI family [mildner2025fedgvi], informed
+by recent closed-form GVI characterizations [nguyen2026closedformgvi],
+logarithmic-pool weighting theory [carvalho2023logpooling], and robust
+divergence-weighted federated aggregation [li2022gammafl], whose
 closed-form minimizer is competitive with the empirical reweighting
 across declared contamination regimes.</p>
 <p>That would combine axis 3’s effective-weight bound with axis 2’s
@@ -726,17 +732,19 @@ robust-federated-learning guarantee merely by operating on beliefs.</p>
 <h2 id="sec:future-scale">Promote the baseline to original FedGVI
 scale</h2>
 <p>The bounded-influence result is anchored locally by the small NumPy
-logistic-regression baseline (<a class="xref" href="index.html#fig:bnn-robustness">Figure 21</a>). Promoting
+logistic-regression baseline (<span class="citation"
+data-cites="fig:bnn-robustness">[@fig:bnn-robustness]</span>). Promoting
 it to the GPU-scale Bayesian-neural-network experiments of the source
-paper <span class="citation">(Mildner et al. 2025)</span> — the experiments deferred here (<a class="xref" href="index.html#sec:limitations">Section 11.13</a>)
+paper [mildner2025fedgvi] — the experiments deferred here (<span
+class="citation" data-cites="sec:limitations">[@sec:limitations]</span>)
 — would test whether the per-client robustness curve holds at the model
 capacity and contamination regimes where federated learning
-<span class="citation">(McMahan et al. 2017)</span> actually operates.</p>
+[mcmahan2017communication] actually operates.</p>
 <p>It would connect the discrete-POMDP result to the partitioned-VI line
-<span class="citation">(Ashman et al. 2022; Bui et al. 2018)</span>. The planned comparison
+[ashman2022partitioned; bui2018partitioned]. The planned comparison
 would also require posterior-parameterization parity with Bayesian
 neural-network work, rather than treating the current deterministic
-point-mass MLP as a posterior <span class="citation">(Mildner et al. 2025)</span>.</p>
+point-mass MLP as a posterior [mildner2025fedgvi].</p>
 <p>The portable lane preserves the source protocol’s site factors,
 client cavity, factor-replacement update in natural coordinates. A
 synthetic CPU/MPS pilot already exercises the cavity-conditioned local
@@ -756,31 +764,43 @@ the current stack</h2>
 <p>The governing caveat here is that added depth must be shown to
 <em>earn</em> generalization, not merely to execute: on the current
 sentinel task the deeper stacks match rather than beat the flat baseline
-on location (<a class="xref" href="index.html#sec:limitations-scope">Section 11.15</a>). The
+on location (<span class="citation"
+data-cites="sec:limitations-scope">[@sec:limitations-scope]</span>). The
 extension therefore has two distinct fronts — carrying the recovery
 contract to deeper stacks, and finding a task family in which depth
 actually pays.</p>
-<p>The 2-level hierarchical POMDP (<a class="xref" href="index.html#sec:results-hierarchical">Section 17.9</a>)
+<p>The 2-level hierarchical POMDP (<span class="citation"
+data-cites="sec:results-hierarchical">[@sec:results-hierarchical]</span>)
 couples location inference to a single global context. The generic
 N-level architecture uses <code>build_nlevel_world</code> from the
 <code>fedference.pomdp</code> module and has already been exercised with
-a 3-level stack (<a class="xref" href="index.html#sec:results-3level">Section 17.11</a>, <a class="xref" href="index.html#sec:supp-3level">Section 17.12</a>): a meta-context
+a 3-level stack (<span class="citation"
+data-cites="sec:results-3level">[@sec:results-3level]</span>, <span
+class="citation"
+data-cites="sec:supp-3level">[@sec:supp-3level]</span>): a meta-context
 variable (L3) gates the context prior (L2) which in turn gates the
 location prior (L1).</p>
-<p>The empirical-prior top-down messages (<a class="xref" href="index.html#eq:l3-to-l2-message">Eq. (38)</a>, <a class="xref" href="index.html#eq:l2-to-l1-message">Eq. (39)</a>) remain
+<p>The empirical-prior top-down messages (<span class="citation"
+data-cites="eq:l3-to-l2-message">[@eq:l3-to-l2-message]</span>, <span
+class="citation"
+data-cites="eq:l2-to-l1-message">[@eq:l2-to-l1-message]</span>) remain
 valid variational steps at every depth, and the log-linear-pool
 federation at each level is bit-identical to the in-process result
-(<a class="xref" href="index.html#prop:federation-bit-identity">Proposition 12</a>).</p>
+(Proposition <span
+class="math inline">\(\ref{prop:federation-bit-identity}\)</span>).</p>
 <p>The natural next question is whether the limit-as-proof contract of
-<a class="xref" href="index.html#sec:limitations">Section 11.13</a> survives still
+<span class="citation"
+data-cites="sec:limitations">[@sec:limitations]</span> survives still
 deeper hierarchies: does the recovery corner (context prior → uniform)
 remain checkable to machine precision when the L2 → L1 message is itself
 a function of an L3 belief coupled to an L4 belief, and can
-message-passing engines such as RxInfer <span class="citation">(Bagaev et al. 2023)</span> carry the
+message-passing engines such as RxInfer [bagaev2023rxinfer] carry the
 generic alternating-minimization at scale?</p>
 <p>The current hierarchical diagnostic asks a narrower question. Under
 one configured surprise threshold, it classifies the non-gating top
-level below the threshold and the informative top level above it (<a class="xref" href="index.html#sec:results-hierarchical-bmr">Section 18.1</a>).
+level below the threshold and the informative top level above it (<span
+class="citation"
+data-cites="sec:results-hierarchical-bmr">[@sec:results-hierarchical-bmr]</span>).
 This is an implementation control, not a posterior refit or an
 autonomous depth-selection result.</p>
 <p>A future breadth-and- depth search must define its candidate family,
@@ -797,8 +817,11 @@ not begin until the hybrid representation recovery gates pass.</p>
 multi-machine federation</h2>
 <p>The current deployment uses queue-backed single-machine processes and
 loopback sockets. Promotion to cross-host workers would address the
-remaining deployment caveat of <a class="xref" href="index.html#sec:limitations">Section 11.13</a>. That extension
-must preserve the bit-identical consensus property proved in <a class="xref" href="index.html#prop:federation-bit-identity">Proposition 12</a>.</p>
+remaining deployment caveat of <span class="citation"
+data-cites="sec:limitations">[@sec:limitations]</span>. That extension
+must preserve the bit-identical consensus property proved in Proposition
+<span
+class="math inline">\(\ref{prop:federation-bit-identity}\)</span>.</p>
 <p>The <code>federation/</code> package and federation tests already
 establish the API contract: a server collects serialized beliefs from 5
 worker channels, fuses them with <code>robust_aggregate</code> at
@@ -816,11 +839,12 @@ orchestration across process restarts, but it does not require changing
 the mathematics.</p>
 <p>Secure aggregation, differential privacy, and Byzantine tolerance are
 separate future threat models; transport integrity alone would not
-establish any of them <span class="citation">(Blanchard et al. 2017; Pillutla et al. 2022)</span>.</p>
+establish any of them [blanchard2017krum; pillutla2022robust].</p>
 <h2 id="sec:future-continuous">Move beyond categorical state spaces</h2>
 <p>This work is discrete-categorical, matching the community’s worked
-POMDP <span class="citation">(Da Costa et al. 2020)</span>. A first step is already in place: the
-closed-form Gaussian KL and Rényi divergences of <a class="xref" href="index.html#sec:supp-extended">Section 16</a> show the
+POMDP [dacosta2020active]. A first step is already in place: the
+closed-form Gaussian KL and Rényi divergences of <span class="citation"
+data-cites="sec:supp-extended">[@sec:supp-extended]</span> show the
 divergence family — and its <span
 class="math inline">\(\alpha\to1\)</span> recovery — carries over
 verbatim to Gaussian beliefs, scoped out of the categorical
@@ -829,9 +853,10 @@ experiments.</p>
 limit-as-proof contract survives the move off categorical state spaces —
 whether the recovery corner remains checkable to machine precision when
 the belief simplex is replaced by a Gaussian belief, and whether
-message-passing engines such as RxInfer <span class="citation">(Bagaev et al. 2023)</span> can carry
+message-passing engines such as RxInfer [bagaev2023rxinfer] can carry
 the robust update at scale.</p>
-<p>Extending the structure-learning study <span class="citation">(Smith et al. 2022; Friston and Penny 2011)</span> into continuous models would, in parallel, test whether
+<p>Extending the structure-learning study [smith2020active;
+friston2011post] into continuous models would, in parallel, test whether
 robust belief fusion and robust <em>structure</em> fusion compose.</p>
 <p>A minimal executable fixture now gates a discrete dynamics context
 over continuous position and velocity, Gaussian observations, and

@@ -671,21 +671,26 @@ methods for inference under misspecification or contamination.</p>
 <p>The cited literatures do not, however, provide a single tested
 treatment of robust categorical belief fusion for active-inference
 agents. This introduction states the problem and its evidence boundary;
-<a class="xref" href="index.html#sec:gap">Section 6</a> scopes the
-reviewed gap, and <a class="xref" href="index.html#sec:contributions">Section 7</a> lists the
+<span class="citation" data-cites="sec:gap">[@sec:gap]</span> scopes the
+reviewed gap, and <span class="citation"
+data-cites="sec:contributions">[@sec:contributions]</span> lists the
 contributions together with what each result does not establish.</p>
 <p>The opening graphical abstracts provide a reading map: the generative
-model and belief-exchange cycle in <a class="xref" href="index.html#fig:frontmatter-model">Figure 1</a>, the
-distinct client and server robustness boundaries in <a class="xref" href="index.html#fig:frontmatter-robustness">Figure 2</a>,
-and the model-to-execution evidence chain in <a class="xref" href="index.html#fig:frontmatter-execution">Figure 3</a>.
+model and belief-exchange cycle in <span class="citation"
+data-cites="fig:frontmatter-model">[@fig:frontmatter-model]</span>, the
+distinct client and server robustness boundaries in <span
+class="citation"
+data-cites="fig:frontmatter-robustness">[@fig:frontmatter-robustness]</span>,
+and the model-to-execution evidence chain in <span class="citation"
+data-cites="fig:frontmatter-execution">[@fig:frontmatter-execution]</span>.
 These conceptual schematics orient the detailed assumptions, methods,
 and evidence that follow.</p>
 <h2 id="sec:intro-active-inference">Active inference supplies generative
 agents and shared beliefs</h2>
 <p>Active inference casts perception, learning, and action as the
 minimization of variational free energy under a generative model, a
-program that grew out of the free-energy principle <span class="citation">(Friston 2010)</span> and
-its process-theory implementation <span class="citation">(Friston et al. 2017)</span>.</p>
+program that grew out of the free-energy principle [friston2010free] and
+its process-theory implementation [friston2017active].</p>
 <p>In the discrete state-space setting the formalism is now
 standardized. An agent carries the categorical tensors <span
 class="math inline">\(A\)</span> (likelihood), <span
@@ -695,57 +700,64 @@ class="math inline">\(D_0\)</span> (initial priors), and infers hidden
 states by minimizing variational free energy. It selects actions by
 minimizing <em>expected</em> free energy — the sum of a risk term and an
 ambiguity term that together trade off goal-seeking against
-uncertainty-resolving behavior <span class="citation">(Da Costa et al. 2020)</span>.</p>
+uncertainty-resolving behavior [dacosta2020active].</p>
 <p>This synthesis is the substrate we build on. Mature toolboxes make it
 executable at scale: pymdp provides discrete-state active inference in
-Python <span class="citation">(Heins et al. 2022)</span>, and RxInfer delivers reactive message passing
-for exact Bayesian inference <span class="citation">(Bagaev et al. 2023)</span>.</p>
+Python [heins2022pymdp], and RxInfer delivers reactive message passing
+for exact Bayesian inference [bagaev2023rxinfer].</p>
 <p>The community has also moved from single agents to
 <em>collectives</em>. Surprise-minimizing ensembles reproduce collective
-animal behavior such as schooling and flocking <span class="citation">(Heins et al. 2024)</span>;
+animal behavior such as schooling and flocking [heins2023collective];
 epistemic communities form when agents share a generative model and
-exchange evidence <span class="citation">(Albarracin et al. 2022)</span>; and collective intelligence
+exchange evidence [albarracin2022epistemic]; and collective intelligence
 has been framed directly in active-inference terms
-<span class="citation">(Kaufmann et al. 2021)</span>.</p>
+[kaufmann2021collective].</p>
 <p>The narrow bridge studied here starts from posterior broadcasts over
 one shared categorical factor — a predator’s location, say — and forms a
-project log-linear pool (<a class="xref" href="index.html#eq:log-linear-pool">Eq. (9)</a>). Under the
+project log-linear pool (<span class="citation"
+data-cites="eq:log-linear-pool">[@eq:log-linear-pool]</span>). Under the
 explicit finite-shared-support, posterior-log-potential, and
-fixed-weight assumptions of <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>,
+fixed-weight assumptions of <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>,
 that weighted geometric pool is a specialization of Friston et al.’s Eq.
-7 message-combination term <span class="citation">(Friston et al. 2024)</span>.</p>
+7 message-combination term [friston2024federated].</p>
 <p>It is not a reconstruction of the source message construction,
 scheduling, cavity policy, generative factors, or complete protocol.
 That representation connects the qualified categorical bridge to the
-classical logarithmic-pooling literature <span class="citation">(Genest and Zidek 1986; Genest et al. 1986)</span>, to modern Bayesian treatments of log-pool weights
-<span class="citation">(Carvalho et al. 2023)</span>, to product-of-experts geometry in machine
-learning <span class="citation">(Hinton 2002)</span>, and to distributed Bayesian estimators
-<span class="citation">(Tresp 2000)</span>. In the reproduced baseline, communication lowers
-mean free energy relative to the matched incommunicado condition (<a class="xref" href="index.html#sec:results-belief_sharing">Section 10.2</a>).</p>
-<p>Friston et al. <span class="citation">(Friston et al. 2024)</span> crystallized the colony
+classical logarithmic-pooling literature [genest1986combining;
+genest1986externally], to modern Bayesian treatments of log-pool weights
+[carvalho2023logpooling], to product-of-experts geometry in machine
+learning [hinton2002products], and to distributed Bayesian estimators
+[tresp2000bayesian]. In the reproduced baseline, communication lowers
+mean free energy relative to the matched incommunicado condition (<span
+class="citation"
+data-cites="sec:results-belief_sharing">[@sec:results-belief_sharing]</span>).</p>
+<p>Friston et al. [friston2024federated] crystallized the colony
 mechanism into three worked simulations — communicating-colony
 free-energy convergence, Dirichlet language acquisition, and Bayesian
 model reduction structure emergence — whose mechanisms motivate three
-reduced categorical analogues in this repository (<a class="xref" href="index.html#sec:results-recovery">Section 10.1</a>). They
+reduced categorical analogues in this repository (<span class="citation"
+data-cites="sec:results-recovery">[@sec:results-recovery]</span>). They
 are not numerical or exact protocol replications; a source-parity
 reconstruction remains future work before evaluating source-level
 equivalence.</p>
 <p>Alongside fusion, the community has tools for growing the model
 itself: active inference connects naturally to Bayesian optimal
-experimental design and model selection <span class="citation">(Smith et al. 2022)</span>, and post-hoc
+experimental design and model selection [smith2020active], and post-hoc
 Bayesian model reduction prunes redundant structure by comparing
-free-energy bounds <span class="citation">(Friston and Penny 2011)</span> — the algebra used by our
-configured BMR sign control (<a class="xref" href="index.html#sec:results-emergence">Section 10.4</a>).</p>
+free-energy bounds [friston2011post] — the algebra used by our
+configured BMR sign control (<span class="citation"
+data-cites="sec:results-emergence">[@sec:results-emergence]</span>).</p>
 <p>The reviewed active-inference belief-sharing work does not
 systematically characterize fusion under explicit contamination or
 intentionally wrong belief broadcasts.</p>
 <p>The log-linear pool assumes reports are compatible with the shared
 generative model, while the opinion-pooling literature makes the
 assumptions about independence, weights, and external Bayesian coherence
-explicit <span class="citation">(Genest and Zidek 1986; Genest et al. 1986)</span>. Fully Bayesian
+explicit [genest1986combining; genest1986externally]. Fully Bayesian
 aggregation sharpens the point: geometric pooling is normatively
 compelling under dynamic-Bayesian rationality assumptions, not an
-assumption-free robustness procedure <span class="citation">(Dietrich 2021)</span>.</p>
+assumption-free robustness procedure [dietrich2021fully].</p>
 <p>The same product geometry can be brittle: if a report assigns zero or
 near-zero mass to the true state, the product can assign near-zero mass
 there too. That is the failure mode tested here, not a claim that every
@@ -755,11 +767,12 @@ bounded-influence updating</h2>
 <p>A separate literature studies bounded-influence updating outside
 active inference. <strong>Federated learning</strong> aggregates models
 trained on decentralized data without pooling the data itself, the
-canonical algorithm being FedAvg <span class="citation">(McMahan et al. 2017)</span>.</p>
+canonical algorithm being FedAvg [mcmahan2017communication].</p>
 <p>Cast probabilistically, federated and continual learning unify under
 <strong>partitioned variational inference</strong>, in which each client
 owns a factor of a global approximate posterior and the server combines
-factors in natural-parameter space <span class="citation">(Bui et al. 2018; Ashman et al. 2022)</span>. This is a closely related factor algebra
+factors in natural-parameter space [bui2018partitioned;
+ashman2022partitioned]. This is a closely related factor algebra
 expressed in a different vocabulary; the implementation tests the
 correspondence in the categorical recovery limit rather than assuming
 that the two settings are interchangeable.</p>
@@ -767,16 +780,19 @@ that the two settings are interchangeable.</p>
 Bayesian inference</strong>, which replaces the likelihood with a
 <em>loss</em> and the KL regularizer with a <em>general divergence</em>,
 so that the posterior minimizes a generalized objective rather than
-applying Bayes’ rule literally <span class="citation">(Bissiri et al. 2016; Jewson et al. 2018; Knoblauch et al. 2022)</span>.</p>
-<p>This includes Gibbs-posterior updates <span class="citation">(Jiang and Tanner 2008)</span>, coarsened or
+applying Bayes’ rule literally [bissiri2016general;
+jewson2018divergence; knoblauch2022generalized].</p>
+<p>This includes Gibbs-posterior updates [jiang2008gibbs], coarsened or
 tempered posteriors that condition on neighborhoods rather than exact
-data <span class="citation">(Miller and Dunson 2018)</span>, and learning-rate/temperature choices
-designed for safe updating under misspecification <span class="citation">(Grunwald 2012; Kleijn and van der Vaart 2012)</span>. Choosing a loss or divergence with a
+data [miller2018coarsening], and learning-rate/temperature choices
+designed for safe updating under misspecification [grunwald2012safe;
+kleijn2012misspecification]. Choosing a loss or divergence with a
 bounded-influence property — for example, the density-power <span
-class="math inline">\(\beta\)</span>-loss <span class="citation">(Basu et al. 1998; Fujisawa and Eguchi 2008; Ghosh and Basu 2015)</span> or generalized cross-entropy
-<span class="citation">(Zhang and Sabuncu 2018)</span> — can cap the influence of a contaminated
+class="math inline">\(\beta\)</span>-loss [basu1998robust;
+fujisawa2008robust; ghosh2015robust] or generalized cross-entropy
+[zhang2018generalized] — can cap the influence of a contaminated
 observation under the corresponding assumptions.</p>
-<p><strong>FedGVI</strong> <span class="citation">(Mildner et al. 2025)</span> federates this idea: each
+<p><strong>FedGVI</strong> [mildner2025fedgvi] federates this idea: each
 client runs a robust generalized-Bayes update against a <em>cavity</em>
 (the global posterior with the client’s own factor removed), and the
 server aggregates the refreshed factors under a chosen server
@@ -791,12 +807,16 @@ this manuscript supplies the recasting.</p>
 <p>Robust generalized Bayes therefore does not replace exact-Bayes
 belief fusion; it contains the standard pool as a tested zero-robustness
 recovery limit. That containment is the hinge this paper tests, and the
-recovery limits are stated formally as numbered results in <a class="xref" href="index.html#sec:formalism">Section 9</a> and
-the central identity in <a class="xref" href="index.html#sec:method-aggregation">Section 8.8</a>.</p>
+recovery limits are stated formally as numbered results in <span
+class="citation" data-cites="sec:formalism">[@sec:formalism]</span> and
+the central identity in <span class="citation"
+data-cites="sec:method-aggregation">[@sec:method-aggregation]</span>.</p>
 <p>The historical framing is deliberately modest. The manuscript uses
 early probability, inverse-probability, utility, and collective-judgment
 sources as a conceptual genealogy for belief, evidence, expectation, and
-aggregation <span class="citation">(Pascal and Fermat 1654; Huygens 1657; Bernoulli 1713; de Moivre 1718; Bayes 1763; Laplace 1774; Bernoulli 1738; Condorcet 1785)</span>. These
+aggregation [pascal1654probability; huygens1657ratiociniis;
+bernoulli1713ars; demoivre1718doctrine; bayes1763essay;
+laplace1774memoire; bernoulli1738mensura; condorcet1785essai]. These
 sources do not anticipate KL divergence, product-of-experts learning,
 variational Bayes, or federated optimization; the modern correspondence
 to FedGVI is the formal construction proved and tested here.</p>
@@ -820,32 +840,41 @@ recovery behave in the accompanying categorical extensions?</p>
 <p>The first question is answered algebraically and by machine-precision
 checks; the others are conditional simulation results. The independent
 unit, resampling scheme, and fixed hidden-state/attack-target estimand
-are specified in <a class="xref" href="index.html#sec:methods-experimental-design">Section 8.22</a>
-and <a class="xref" href="index.html#sec:methods-statistics">Section 8.27</a>.</p>
+are specified in <span class="citation"
+data-cites="sec:methods-experimental-design">[@sec:methods-experimental-design]</span>
+and <span class="citation"
+data-cites="sec:methods-statistics">[@sec:methods-statistics]</span>.</p>
 <h3 id="sec:intro-visual-map">How to read the visual architecture</h3>
 <p>The manuscript uses two complementary visual layers. The formal
 schematics adapt the generative-model and posterior-sharing perspective
-of Friston et al. <span class="citation">(Friston et al. 2024)</span> to the categorical
-implementation: <a class="xref" href="index.html#fig:generative-model-schema">Figure 7</a>
+of Friston et al. [friston2024federated] to the categorical
+implementation: <span class="citation"
+data-cites="fig:generative-model-schema">[@fig:generative-model-schema]</span>
 shows the private sensory report and <span
-class="math inline">\(A/B/C/D\)</span> substrate, <a class="xref" href="index.html#fig:message-passing">Figure 6</a> shows how
-three local posterior messages become server inputs, and <a class="xref" href="index.html#fig:pomdp-loop">Figure 8</a>
+class="math inline">\(A/B/C/D\)</span> substrate, <span class="citation"
+data-cites="fig:message-passing">[@fig:message-passing]</span> shows how
+three local posterior messages become server inputs, and <span
+class="citation" data-cites="fig:pomdp-loop">[@fig:pomdp-loop]</span>
 shows the hidden-state, agent, and active-control context. These
 diagrams are explanatory maps, not additional empirical
 observations.</p>
 <p>The data-bearing figures then report the executed recovery checks,
 conditional contamination sweep, and objective/descent diagnostics;
 their captions identify the relevant uncertainty and resampling unit.
-The graphical abstract in <a class="xref" href="index.html#fig:graphical-abstract">Figure 4</a>
+The graphical abstract in <span class="citation"
+data-cites="fig:graphical-abstract">[@fig:graphical-abstract]</span>
 compresses the same logic into a recovery anchor, a federation pathway,
 and three explicitly non-transferable robustness axes.</p>
-<p><a class="xref" href="index.html#fig:system-overview">Figure 5</a>
+<p><span class="citation"
+data-cites="fig:system-overview">[@fig:system-overview]</span>
 illustrates one configured failure-and-repair case: a partially
 contaminated colony broadcasts beliefs (Panel A), the equal-weight
 log-linear pool is pulled toward the attack target (Panel B), and the
 server-side heuristic reweights the broadcasts (Panel C). It is a
 deterministic schematic, not a universal robustness claim; the three
-axes and their distinct guarantees are defined in <a class="xref" href="index.html#sec:gap">Section 6</a> and <a class="xref" href="index.html#sec:robustness-axes">Section 6.3</a>.</p>
+axes and their distinct guarantees are defined in <span class="citation"
+data-cites="sec:gap">[@sec:gap]</span> and <span class="citation"
+data-cites="sec:robustness-axes">[@sec:robustness-axes]</span>.</p>
 <figure id="fig:system-overview">
 <a class="figure-full-size-link" href="../figures/system_overview.png" target="_blank" rel="noopener" aria-label="Open full-size figure, System overview of one configured failure-and-repair diagnostic."><img src="../figures/system_overview.png" style="width:100.0%"
 data-slide-manifest="../figures/system_overview.slides.json"
