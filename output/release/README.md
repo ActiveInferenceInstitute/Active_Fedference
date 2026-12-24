@@ -7,7 +7,7 @@ Pipeline profile: `publication`; generator version: `6`.
 
 Artifact scope: `publication-payload-v1`.
 
-Artifacts: 2859 files, 151758114 bytes, over:
+Artifacts: 2859 files, 151535422 bytes, over:
 
 - `.zenodo.json`: 1 file(s)
 - `CITATION.cff`: 1 file(s)

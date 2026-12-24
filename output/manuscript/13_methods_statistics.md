@@ -276,14 +276,14 @@ The fixed input seed is $20260728$ on the $arm64$
 machine using Python $3.12.15$ and NumPy $2.4.6$.
 
 The measured log--log slopes are descriptive checks of the expected orders, not
-performance guarantees: agent-axis slopes are 0.95
-(log-linear), 0.94 (iterative robust),
-0.26 (variational), 1.63
-(naive self-excluding sharing), and 1.91
+performance guarantees: agent-axis slopes are 0.94
+(log-linear), 0.95 (iterative robust),
+0.33 (variational), 1.69
+(naive self-excluding sharing), and 1.96
 (robust self-excluding sharing); state-axis slopes
-are 0.94, 0.97, and
-0.95; the modality-axis inference slope is
-0.72.
+are 0.96, 0.97, and
+0.94; the modality-axis inference slope is
+0.84.
 
 The slope fit is a timing diagnostic on this
 machine, not an inferential test and not evidence that the same constants hold

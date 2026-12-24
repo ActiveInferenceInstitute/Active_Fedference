@@ -4515,11 +4515,11 @@ on the <span class="math inline">\(arm64\)</span> machine using Python
 <span class="math inline">\(3.12.15\)</span> and NumPy <span
 class="math inline">\(2.4.6\)</span>.</p>
 <p>The measured log–log slopes are descriptive checks of the expected
-orders, not performance guarantees: agent-axis slopes are 0.95
-(log-linear), 0.94 (iterative robust), 0.26 (variational), 1.63 (naive
-self-excluding sharing), and 1.91 (robust self-excluding sharing);
-state-axis slopes are 0.94, 0.97, and 0.95; the modality-axis inference
-slope is 0.72.</p>
+orders, not performance guarantees: agent-axis slopes are 0.94
+(log-linear), 0.95 (iterative robust), 0.33 (variational), 1.69 (naive
+self-excluding sharing), and 1.96 (robust self-excluding sharing);
+state-axis slopes are 0.96, 0.97, and 0.94; the modality-axis inference
+slope is 0.84.</p>
 <p>The slope fit is a timing diagnostic on this machine, not an
 inferential test and not evidence that the same constants hold under
 another BLAS, accelerator, process topology, or distributed network.</p>
@@ -5114,7 +5114,7 @@ href="#sec:results-robustness">10.5</a> and sec. <a
 href="#sec:results-baseline">10.6</a> rest on the per-agent axis without
 leaning on the heuristic.</p>
 <p>283 of 287 acceptance criteria are verified. The pure-NumPy/SciPy
-core carries project test coverage of 92.41% (gate <span
+core carries project test coverage of 92.47% (gate <span
 class="math inline">\(\ge 90\%\)</span>), with every stochastic step
 threaded through a single seeded <code>np.random.default_rng(0)</code>.
 sec. <a href="#sec:reproducibility">13</a> records the full environment
@@ -7726,7 +7726,7 @@ omitted sentinel rather than wall-clock time.</caption>
 </tr>
 <tr>
 <td>Reproducible build epoch (UTC)</td>
-<td>2026-12-13T00:33:04Z</td>
+<td>2026-12-21T21:37:51Z</td>
 </tr>
 </tbody>
 </table></div>
@@ -7764,11 +7764,11 @@ extraction alone are insufficient.</p>
 class="header-section-number">13.5</span> Test and coverage evidence for
 the claim surface</h2>
 <p><strong>Acceptance criteria.</strong> 287 total, 283 passing.</p>
-<p><strong>Project test suite.</strong> 4156 collected cases; the bound
+<p><strong>Project test suite.</strong> 4189 collected cases; the bound
 successful receipt records zero failed cases. The project no-mocks
 policy remains a separately executable source contract.</p>
 <p><strong>Combined line and branch coverage on
-<code>src/</code>.</strong> 92.41%, achieved by the bound full gate with
+<code>src/</code>.</strong> 92.47%, achieved by the bound full gate with
 branch measurement enabled. The shared coverage threshold is <span
 class="math inline">\(\ge 90\%\)</span> on this combined measure.</p>
 <p>To regenerate this evidence from a clean checkout, run the project
