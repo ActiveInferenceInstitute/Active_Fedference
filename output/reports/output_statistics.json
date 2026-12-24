@@ -3,13 +3,13 @@
     "pdf": {
       "exists": true,
       "file_count": 1,
-      "size_mb": "12.21",
-      "total_size_bytes": 12802712,
+      "size_mb": "12.02",
+      "total_size_bytes": 12607040,
       "largest_files": [
         {
           "name": "active_fedference_combined.pdf",
-          "size_mb": "12.21",
-          "size_bytes": 12802712,
+          "size_mb": "12.02",
+          "size_bytes": 12607040,
           "path": "pdf/active_fedference_combined.pdf"
         }
       ],
@@ -21,7 +21,7 @@
       "exists": true,
       "file_count": 1337,
       "size_mb": "48.25",
-      "total_size_bytes": 50590034,
+      "total_size_bytes": 50592879,
       "largest_files": [
         {
           "name": "source-web-fonts.js",
@@ -38,7 +38,7 @@
         {
           "name": "index.html",
           "size_mb": "0.58",
-          "size_bytes": 611420,
+          "size_bytes": 612144,
           "path": "web/index.html"
         }
       ],
@@ -55,8 +55,8 @@
     "slides": {
       "exists": true,
       "file_count": 94,
-      "size_mb": "33.49",
-      "total_size_bytes": 35111573,
+      "size_mb": "33.48",
+      "total_size_bytes": 35111498,
       "largest_files": [
         {
           "name": "13_methods_statistics_slides.pdf",
@@ -130,7 +130,7 @@
       "exists": true,
       "file_count": 5,
       "size_mb": "1.04",
-      "total_size_bytes": 1090313,
+      "total_size_bytes": 1090360,
       "largest_files": [
         {
           "name": "pipeline_provenance.json",
@@ -141,7 +141,7 @@
         {
           "name": "test_coverage_receipt.json",
           "size_mb": "0.22",
-          "size_bytes": 232816,
+          "size_bytes": 232863,
           "path": "data/test_coverage_receipt.json"
         },
         {
@@ -291,13 +291,13 @@
     "root": {
       "exists": true,
       "file_count": 1,
-      "size_mb": "12.21",
-      "total_size_bytes": 12802712,
+      "size_mb": "12.02",
+      "total_size_bytes": 12607040,
       "largest_files": [
         {
           "name": "active_fedference_combined.pdf",
-          "size_mb": "12.21",
-          "size_bytes": 12802712,
+          "size_mb": "12.02",
+          "size_bytes": 12607040,
           "path": "active_fedference_combined.pdf"
         }
       ],
@@ -307,19 +307,19 @@
     }
   },
   "total_files": 2808,
-  "total_size_mb": 155.95137977600098,
+  "total_size_mb": 155.5808515548706,
   "largest_files": [
     {
       "name": "active_fedference_combined.pdf",
-      "size_mb": "12.21",
-      "size_bytes": 12802712,
+      "size_mb": "12.02",
+      "size_bytes": 12607040,
       "category": "root",
       "path": "active_fedference_combined.pdf"
     },
     {
       "name": "active_fedference_combined.pdf",
-      "size_mb": "12.21",
-      "size_bytes": 12802712,
+      "size_mb": "12.02",
+      "size_bytes": 12607040,
       "category": "pdf",
       "path": "pdf/active_fedference_combined.pdf"
     },
@@ -382,16 +382,16 @@
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 12.209617614746094,
-    "web": 48.246416091918945,
-    "slides": 33.485005378723145,
+    "pdf": 12.02301025390625,
+    "web": 48.24912929534912,
+    "slides": 33.484933853149414,
     "figures": 43.83324432373047,
-    "data": 1.0398035049438477,
+    "data": 1.0398483276367188,
     "reports": 3.0627193450927734,
     "docs": 0.07242774963378906,
     "manuscript": 0.8374814987182617,
     "release": 0.9550466537475586,
-    "root": 12.209617614746094
+    "root": 12.02301025390625
   },
   "inventory_mode": "stable-local-output-v1",
   "inventory_scope": "stage5-delivery-mirror",

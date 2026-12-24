@@ -1,13 +1,13 @@
 # Active Fedference — release bundle provenance
 
-Generated at: omitted for a byte-reproducible unreleased build.
+Generated at: 2026-12-15T18:15:06Z by `src/publication/release_manifest.py`
 (invoked via `uv run --locked python scripts/build_release.py`).
 
 Pipeline profile: `publication`; generator version: `6`.
 
 Artifact scope: `publication-payload-v1`.
 
-Artifacts: 2859 files, 151758114 bytes, over:
+Artifacts: 2859 files, 151562414 bytes, over:
 
 - `.zenodo.json`: 1 file(s)
 - `CITATION.cff`: 1 file(s)
