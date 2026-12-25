@@ -6,6 +6,17 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    # Decision (#108): keep Python 3.11 as the supported floor. NumPy >=2.5.5
+    # and SciPy >=1.18.1 require Python >=3.12, so Dependabot must not propose
+    # them for the Python 3.11 resolution profile. The universal lock still
+    # carries the newer versions for Python >=3.12 via resolution markers;
+    # refresh those explicitly when needed, and revisit these ignores only
+    # when Python 3.11 support is dropped.
+    ignore:
+      - dependency-name: "numpy"
+        versions: [">=2.5.5"]
+      - dependency-name: "scipy"
+        versions: [">=1.18.1"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

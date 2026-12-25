@@ -94,9 +94,16 @@ unverified. These boundaries are detailed in
 ## Fastest own-data path
 
 The default runtime supports Python 3.11 or newer and does not import Torch.
-The workflow tests 3.12 and 3.13. In a source checkout `.python-version` selects
-3.12. To use another version, pass it explicitly, for example
+The workflow tests 3.11, 3.12 and 3.13. In a source checkout `.python-version`
+selects 3.12. To use another version, pass it explicitly, for example
 `uv sync --locked --python 3.13`.
+
+Python 3.11 remains the supported floor (#108). Because NumPy 2.5.5 and SciPy
+1.18.1 require Python 3.12 or newer, the universal lock resolves NumPy 2.4.6
+and SciPy 1.17.1 for Python 3.11 and NumPy 2.5.5 / SciPy 1.18.1 for Python
+3.12+. Dependabot skips NumPy `>=2.5.5` and SciPy `>=1.18.1` to stay compatible
+with the Python 3.11 profile; update the split lock explicitly if the floor is
+ever raised.
 From the source checkout:
 
 ```bash
