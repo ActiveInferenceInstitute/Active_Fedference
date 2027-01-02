@@ -203,6 +203,97 @@ def test_confirmatory_profile_is_blocked_until_pilot_freezes_it(
     assert not output.exists()
 
 
+def test_executed_profile_must_match_the_requested_receipt_profile() -> None:
+    from fedference_cli._commands import _require_executed_profile
+
+    _require_executed_profile({"profile": "pilot"}, "pilot")
+    _require_executed_profile({"status": "ok"}, "smoke")
+    with pytest.raises(ValueError, match="does not match"):
+        _require_executed_profile({"profile": "smoke"}, "pilot")
+    with pytest.raises(ValueError, match="does not match"):
+        _require_executed_profile({"profile": "smoke"}, "m4_confirmatory")
+
+
+def test_unlocked_m4_confirmatory_is_rejected_instead_of_running_smoke(
+    tmp_path,
+    monkeypatch,
+    capsys,
+) -> None:
+    """Once the confirmatory lock lifts, the CLI must not relabel the smoke pilot."""
+    from dataclasses import replace
+
+    from fedference.research_registry import get_experiment_spec
+
+    unlocked = replace(get_experiment_spec("fedgvi-bnn"), confirmatory_ready=True)
+
+    def lookup(experiment_id: str):
+        if experiment_id == "fedgvi-bnn":
+            return unlocked
+        return get_experiment_spec(experiment_id)
+
+    monkeypatch.setattr("fedference_cli._commands.get_experiment_spec", lookup)
+    output = tmp_path / "m4"
+    with pytest.raises(SystemExit) as exc_info:
+        main(
+            [
+                "run",
+                "fedgvi-bnn",
+                "--profile",
+                "m4_confirmatory",
+                "--seed",
+                "0",
+                "--output-dir",
+                str(output),
+                "--project-root",
+                str(ROOT),
+            ]
+        )
+    assert exc_info.value.code == 2
+    err = capsys.readouterr().err
+    assert "smoke" in err and "pilot" in err
+    assert "blocked until its pilot freezes" not in err
+    assert not output.exists()
+
+
+def test_unlocked_calibration_confirmatory_is_not_executed_as_smoke(
+    tmp_path,
+    monkeypatch,
+    capsys,
+) -> None:
+    from dataclasses import replace
+
+    from fedference.research_registry import get_experiment_spec
+
+    unlocked = replace(get_experiment_spec("robustness-calibration"), confirmatory_ready=True)
+
+    def lookup(experiment_id: str):
+        if experiment_id == "robustness-calibration":
+            return unlocked
+        return get_experiment_spec(experiment_id)
+
+    monkeypatch.setattr("fedference_cli._commands.get_experiment_spec", lookup)
+    output = tmp_path / "calibration-confirmatory"
+    with pytest.raises(SystemExit) as exc_info:
+        main(
+            [
+                "run",
+                "robustness-calibration",
+                "--profile",
+                "confirmatory",
+                "--seed",
+                "0",
+                "--output-dir",
+                str(output),
+                "--project-root",
+                str(ROOT),
+            ]
+        )
+    assert exc_info.value.code == 2
+    err = capsys.readouterr().err
+    assert "smoke" in err and "pilot" in err
+    assert not output.exists()
+
+
 def test_cli_validates_before_creating_output_directory(tmp_path, capsys) -> None:
     output = tmp_path / "invalid"
     with pytest.raises(SystemExit):

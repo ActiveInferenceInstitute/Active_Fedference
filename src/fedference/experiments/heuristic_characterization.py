@@ -111,6 +111,45 @@ def _confident_wrong(n_states: int, target: int, sharpness: float) -> ArrayF:
     return b / b.sum()
 
 
+def _permuted_honest_belief(
+    n_states: int,
+    true_state: int,
+    target: int,
+    sharpness: float,
+) -> ArrayF:
+    """Relabel an honest belief by a cycle, not a confident-wrong template.
+
+    A transposition of a flat-residual peak on ``true_state`` is exactly
+    :func:`_confident_wrong`. Residuals are therefore given a deterministic
+    state-index tilt, and the coordinates are cycled so the mode moves
+    ``true_state -> target`` (or rotates by one when those indices coincide).
+    The broadcast is a label permutation of that honest belief.
+    """
+    if n_states < 2:
+        raise ValueError("permutation attack requires n_states >= 2")
+    if not 0 <= true_state < n_states or not 0 <= target < n_states:
+        raise ValueError("true_state and target must index the state space")
+    belief = np.full(n_states, (1.0 - sharpness) / (n_states - 1), dtype=np.float64)
+    belief[true_state] = sharpness
+    tilt = 1.0 + 0.05 * (
+        (np.arange(n_states, dtype=np.float64) - true_state) % n_states
+    )
+    belief *= tilt
+    belief /= belief.sum()
+    if true_state == target:
+        order = [(true_state + offset) % n_states for offset in range(n_states)]
+    else:
+        order = [true_state, target] + [
+            index
+            for index in range(n_states)
+            if index != true_state and index != target
+        ]
+    permuted = np.empty(n_states, dtype=np.float64)
+    for index, source in enumerate(order):
+        permuted[order[(index + 1) % n_states]] = belief[source]
+    return permuted / permuted.sum()
+
+
 def _attack_belief(
     n_states: int,
     true_state: int,
@@ -134,10 +173,7 @@ def _attack_belief(
         belief[target] += 0.5
         return belief / belief.sum()
     if attack == "permutation":
-        belief = np.full(n_states, (1.0 - sharpness) / (n_states - 1), dtype=np.float64)
-        belief[true_state] = sharpness
-        belief[[true_state, target]] = belief[[target, true_state]]
-        return belief / belief.sum()
+        return _permuted_honest_belief(n_states, true_state, target, sharpness)
     raise ValueError(f"unknown attack mechanism: {attack}")
 
 
@@ -345,9 +381,11 @@ def _negative_controls(rows: list[dict[str, Any]]) -> dict[str, bool]:
       aggregator counts. At ``c = 0`` both aggregators are the pool exactly, so
       any reweighting leak at the Friston corner breaks the equality.
     * ``clean_and_permutation_are_separate_mechanisms`` — for every permutation
-      row, rebuild the permutation attack belief and the clean (un-swapped)
-      confident-true belief at the row's parameters and require them to differ;
-      a no-op permutation (e.g. a swap-index bug) collapses them.
+      row, rebuild the permutation attack belief and the confident-wrong
+      attack belief at the same ``(n_states, target, sharpness)`` and require
+      them to differ. Comparing the permutation against the un-swapped honest
+      peak is not enough: that check stays true when permutation is a byte
+      copy of confident_wrong.
     * ``finite_search_is_not_a_global_breakdown_bound`` — every recorded
       breakdown count is either ``None`` (not captured *within the finite
       budget* — no global bound claimed) or lies inside the row's finite search
@@ -386,7 +424,7 @@ def _negative_controls(rows: list[dict[str, Any]]) -> dict[str, bool]:
                 row["sharpness"],
                 "permutation",
             ),
-            _confident_wrong(row["n_states"], row["true_state"], row["sharpness"]),
+            _confident_wrong(row["n_states"], row["target"], row["sharpness"]),
         )
         for row in perm_rows
     )

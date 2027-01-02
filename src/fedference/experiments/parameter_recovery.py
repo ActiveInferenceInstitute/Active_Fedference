@@ -10,7 +10,6 @@ import numpy as np
 def run_parameter_recovery(
     seed: int,
     *,
-    n_agents: int = 4,
     acuity_grid: tuple[float, ...] = (0.60, 0.70, 0.80, 0.90),
     n_observations: int = 50,
     n_trials: int = 20,
@@ -22,7 +21,9 @@ def run_parameter_recovery(
 
     1. Builds a deterministic sentinel world at that acuity and draws
        ``n_trials`` independent sets of ``n_observations`` synthetic observations
-       from the data-generating likelihood ``A_true``. The deterministic model
+       from the data-generating likelihood ``A_true``. Each trial is one
+       single-agent observation set; colony size is not a parameter of this
+       diagnostic and is not estimated. The deterministic model
        construction keeps the declared acuity equal to the data-generating
        acuity rather than adding the colony-heterogeneity jitter used by other
        experiments.
@@ -62,8 +63,6 @@ def run_parameter_recovery(
     """
     from fedference.pomdp import build_sentinel_world
 
-    if isinstance(n_agents, bool) or not isinstance(n_agents, int) or n_agents < 1:
-        raise ValueError("n_agents must be a positive integer")
     if isinstance(n_observations, bool) or not isinstance(n_observations, int) or n_observations < 1:
         raise ValueError("n_observations must be a positive integer")
     if isinstance(n_trials, bool) or not isinstance(n_trials, int) or n_trials < 1:

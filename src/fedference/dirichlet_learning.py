@@ -170,9 +170,10 @@ def learn_likelihood(
         Data-generating likelihood, shape ``(n_o, n_s)`` (columns are per-state
         outcome pmfs). Re-normalized on entry.
     num_steps:
-        Number of conjugate count batches to apply (>= 1). One KL value is
-        recorded per step, *before* that step's batch is applied (index 0 is the
-        prior), giving a length-``num_steps`` trajectory.
+        Number of conjugate count batches to apply (>= 1). The returned KL
+        trajectory has ``num_steps + 1`` points: index 0 is the prior
+        (recorded before any batch), each later index is the state after that
+        many batches, and index ``num_steps`` is the post-final-batch state.
     count_scale:
         Mass of the expected-sufficient-statistics batch ``count_scale * target_A``
         added each step. Must be positive.

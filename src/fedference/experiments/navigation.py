@@ -47,6 +47,23 @@ def run_disjoint_fov_world(
         Dict with ``isolated_accuracy``, ``communicating_accuracy``, ``gap``
         (communicating minus isolated), ``n_agents``, and ``fov_width``.
     """
+    if isinstance(n_agents, bool) or not isinstance(n_agents, int) or n_agents < 2:
+        raise ValueError("n_agents must be an integer >= 2")
+    if isinstance(n_positions, bool) or not isinstance(n_positions, int) or n_positions < 1:
+        raise ValueError("n_positions must be a positive integer")
+    if isinstance(fov_width, bool) or not isinstance(fov_width, int) or fov_width < 1:
+        raise ValueError("fov_width must be a positive integer")
+    if n_positions % n_agents != 0:
+        raise ValueError(
+            f"n_agents ({n_agents}) must evenly divide n_positions ({n_positions})"
+        )
+    if fov_width * n_agents != n_positions:
+        raise ValueError(
+            "fov_width * n_agents must equal n_positions "
+            f"({fov_width} * {n_agents} != {n_positions}); "
+            "FOVs must tile the grid without overlap or gaps"
+        )
+
     _EPS = 1e-12
     rng = np.random.default_rng(seed)
     n_states = n_positions  # threat position = hidden state

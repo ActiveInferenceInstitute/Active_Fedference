@@ -103,19 +103,29 @@ def test_efe_navigation_strictly_outperforms_random_on_longer_horizon():
     )
 
 
-def test_disjoint_fov_non_tiling_fov_width():
-    """run_disjoint_fov_world handles fov_width that does not tile evenly.
+def test_disjoint_fov_rejects_non_tiling_and_accepts_default():
+    """Documented FOV tiling is enforced; the default 3x6 width-2 world runs."""
+    import pytest
 
-    When n_agents * fov_width != n_positions some states fall outside all
-    agent FOVs (n_out > 0 branch). The function must still return a valid
-    result dict without error.
-    """
     from fedference.experiments import run_disjoint_fov_world
 
-    # 3 agents x fov_width=3 = 9 != n_positions=8: partial coverage
-    result = run_disjoint_fov_world(seed=42, n_agents=3, n_positions=8, fov_width=3, n_steps=5)
+    with pytest.raises(ValueError, match="fov_width \\* n_agents"):
+        run_disjoint_fov_world(seed=42, n_agents=3, n_positions=6, fov_width=3, n_steps=1)
+    with pytest.raises(ValueError, match="evenly divide"):
+        run_disjoint_fov_world(seed=0, n_agents=4, n_positions=6, fov_width=2, n_steps=1)
+    with pytest.raises(ValueError, match="evenly divide"):
+        run_disjoint_fov_world(seed=42, n_agents=3, n_positions=8, fov_width=3, n_steps=1)
+    with pytest.raises(ValueError, match="n_agents"):
+        run_disjoint_fov_world(seed=0, n_agents=1, n_positions=2, fov_width=2, n_steps=1)
+    with pytest.raises(ValueError, match="fov_width"):
+        run_disjoint_fov_world(seed=0, n_agents=3, n_positions=6, fov_width=0, n_steps=1)
 
-    for key in ("isolated_accuracy", "communicating_accuracy", "gap", "n_agents", "fov_width"):
-        assert key in result, f"missing key: {key}"
+    result = run_disjoint_fov_world(seed=0, n_agents=3, n_positions=6, fov_width=2, n_steps=1)
+    assert result["n_agents"] == 3
+    assert result["n_positions"] == 6
+    assert result["fov_width"] == 2
     assert 0.0 <= result["isolated_accuracy"] <= 1.0
     assert 0.0 <= result["communicating_accuracy"] <= 1.0
+    assert result["gap"] == pytest.approx(
+        result["communicating_accuracy"] - result["isolated_accuracy"]
+    )
