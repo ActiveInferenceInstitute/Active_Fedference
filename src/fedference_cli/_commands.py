@@ -84,6 +84,23 @@ def _load_numeric_json_array(path: str, *, name: str, ndim: int) -> np.ndarray:
     return array
 
 
+def _require_executed_profile(report: dict[str, Any], requested_profile: str) -> None:
+    """Refuse a receipt whose embedded report ran a different profile.
+
+    Runners that do not echo ``profile`` are unchanged. Runners that do
+    (the single-machine BNN and calibration pilots) must have executed the
+    profile named on the receipt; a silent remap to smoke is a failed run.
+    """
+    executed = report.get("profile")
+    if not isinstance(executed, str):
+        return
+    if executed != requested_profile:
+        raise ValueError(
+            f"executed report profile {executed!r} does not match requested "
+            f"profile {requested_profile!r}"
+        )
+
+
 def _run_command(args: argparse.Namespace) -> int:
     """Run one registry-declared executable experiment and write its receipt."""
     project_root = _resolve_project_root(args.project_root)
@@ -132,10 +149,12 @@ def _run_command(args: argparse.Namespace) -> int:
             raise ValueError("source_5090 is declarative and is not executed on this workstation")
         if len(seeds) != 1:
             raise ValueError("fedgvi-bnn runner accepts one seed per evidence directory")
-        bnn_profile = "pilot" if args.profile == "pilot" else "smoke"
+        # Pass the requested profile through. ``run_fedgvi_bnn_pilot`` accepts
+        # only smoke/pilot and rejects m4_confirmatory immediately, instead of
+        # this command silently executing the smoke pilot under that label.
         report = run_fedgvi_bnn_pilot(
             seed=seeds[0],
-            profile=bnn_profile,
+            profile=args.profile,
             requested_device=args.device,
         )
     elif args.experiment_id == "hybrid-tracking":
@@ -160,6 +179,7 @@ def _run_command(args: argparse.Namespace) -> int:
         report = run_friston_protocol_audit()
     else:
         raise ValueError(f"{args.experiment_id!r} is registry-declared but has no executable CLI runner")
+    _require_executed_profile(report, args.profile)
     with _prepare_output_dir(args.output_dir, project_root) as output_dir:
         report["experiment_spec"] = _experiment_summary(spec.experiment_id)
         report_path, receipt_path = _write_evidence_run(

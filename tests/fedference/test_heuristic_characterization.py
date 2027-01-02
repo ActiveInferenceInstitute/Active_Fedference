@@ -21,6 +21,7 @@ import numpy as np
 
 from fedference.aggregation import log_linear_pool, robust_aggregate
 from fedference.experiments.heuristic_characterization import (
+    _attack_belief,
     _confident_wrong,
     _honest_colony,
     characterization_grid,
@@ -106,25 +107,45 @@ def test_report_is_json_serialisable_and_deterministic() -> None:
     assert formal["normalized_weight_companion"]["forward_difference_gap"] > 0.0
 
 
+def test_permutation_attack_is_not_confident_wrong() -> None:
+    """A label permutation must not be a second draw of the confident-wrong belief."""
+    for n_states, true_state, target, sharpness in (
+        (8, 3, 6, 0.97),
+        (4, 1, 3, 0.9),
+        (8, 2, 6, 0.8),
+    ):
+        permutation = _attack_belief(n_states, true_state, target, sharpness, "permutation")
+        confident = _attack_belief(n_states, true_state, target, sharpness, "confident_wrong")
+        assert permutation.shape == (n_states,)
+        assert np.isclose(permutation.sum(), 1.0)
+        assert not np.allclose(permutation, confident)
+        assert not np.array_equal(permutation, confident)
+
+
 def test_characterization_grid_records_attack_and_weight_controls() -> None:
     report = characterization_grid(
         3,
         n_states_grid=(4,),
         n_honest_grid=(3,),
         robustness_grid=(0.0, 1.5),
-        attacks=("confident_wrong", "uniform"),
+        attacks=("confident_wrong", "uniform", "permutation"),
         weight_scenarios=(("balanced", 1.0, 1.0),),
     )
     assert report["claim_level"] == "scoped_implementation_fact"
     assert report["theory_status"] == "open_no_global_objective"
-    assert report["n_rows"] == 4
-    assert {row["attack"] for row in report["rows"]} == {"confident_wrong", "uniform"}
+    assert report["n_rows"] == 6
+    assert {row["attack"] for row in report["rows"]} == {
+        "confident_wrong",
+        "uniform",
+        "permutation",
+    }
     assert {row["robustness"] for row in report["rows"]} == {0.0, 1.5}
     # The negative-control flags are COMPUTED from the grid rows (SYN-7): the
     # c=0 rows must re-measure identically under the plain log-linear pool, the
-    # permutation mechanism must differ from the clean belief, and every
-    # breakdown count must respect the finite search budget. A regression in
-    # any of those mechanisms flips the corresponding flag to False here.
+    # permutation belief must differ from the confident-wrong belief at the
+    # same target and sharpness, and every breakdown count must respect the
+    # finite search budget. A regression in any of those mechanisms flips the
+    # corresponding flag to False here.
     controls = report["negative_controls"]
     assert controls["robustness_zero_recovers_log_pool"] is True
     assert controls["clean_and_permutation_are_separate_mechanisms"] is True

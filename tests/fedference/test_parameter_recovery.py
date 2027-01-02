@@ -6,6 +6,8 @@ All computations use a small but real seeded run:
 
 from __future__ import annotations
 
+import inspect
+
 import pytest
 
 from fedference.experiments import run_parameter_recovery
@@ -173,12 +175,29 @@ def test_parameter_recovery_raw_trials_generate_display_summaries(result):
         ({"n_trials": 0}, "n_trials"),
         ({"n_observations": 0}, "n_observations"),
         ({"fit_resolution": 1}, "fit_resolution"),
-        ({"n_agents": True}, "n_agents"),
     ),
 )
 def test_parameter_recovery_rejects_invalid_design(kwargs, message):
     with pytest.raises(ValueError, match=message):
         run_parameter_recovery(0, **kwargs)
+
+
+def test_parameter_recovery_is_single_agent_and_rejects_colony_size():
+    """Colony size is not a parameter: one likelihood is estimated per trial."""
+    assert "n_agents" not in inspect.signature(run_parameter_recovery).parameters
+    with pytest.raises(TypeError, match="n_agents"):
+        run_parameter_recovery(0, n_agents=4, **_COMMON_KWARGS)  # type: ignore[call-arg]
+    report = run_parameter_recovery(
+        0,
+        acuity_grid=(0.7,),
+        n_observations=4,
+        n_trials=2,
+        fit_resolution=4,
+    )
+    assert "n_agents" not in report
+    assert report["estimator"] == "finite_grid_maximum_marginal_likelihood"
+    assert report["n_observations"] == 4
+    assert all(len(row) == 2 for row in report["recovered_acuity_by_trial"])
 
 
 # ---------------------------------------------------------------------------

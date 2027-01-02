@@ -125,6 +125,20 @@ def test_seeded_rng_is_reproducible():
     assert np.array_equal(a.expected_a, b.expected_a)
 
 
+def test_kl_trajectory_length_is_num_steps_plus_one():
+    """The trajectory includes the prior and the post-final-batch point.
+
+    ``learn_likelihood`` records index 0 before any batch and one point after
+    every batch, so the length is ``num_steps + 1``, not ``num_steps``.
+    """
+    for num_steps in (1, 5, 12):
+        res = learn_likelihood(TRUE_A, num_steps=num_steps)
+        assert len(res.kl_trajectory) == num_steps + 1
+        assert len(res.concentration_totals) == num_steps + 1
+        assert res.kl_trajectory[0] == res.initial_kl
+        assert res.kl_trajectory[num_steps] == res.final_kl
+
+
 def test_default_run_uses_documented_defaults():
     res = learn_likelihood(TRUE_A, num_steps=5)
     assert res.count_scale == DEFAULT_COUNT_SCALE
