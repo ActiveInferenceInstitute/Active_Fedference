@@ -304,3 +304,57 @@ with subprocess.Popen([sys.executable, "-ISc", "import sys; print(1, flush=True)
         check=True,
         timeout=30,
     )
+
+
+def test_ps_probe_timeout_is_not_a_scientific_worker_failure() -> None:
+    """Classify a probe TimeoutExpired without a macOS ps or a live supervisor."""
+    from analysis.stage_process import StageCancelled
+    from analysis.stage_runner import _record_supervisor_exception
+
+    probe = subprocess.TimeoutExpired(["ps", "-p", "1", "-o", "rss="], 2)
+    wrapped = StageError("worker rss observation failed")
+    wrapped.__cause__ = probe
+    inner = StageError("missing observation for live worker")
+    inner.__cause__ = subprocess.TimeoutExpired(cmd="ps", timeout=2)
+    nested = StageError("worker rss observation failed")
+    nested.__cause__ = inner
+    missing = StageError("worker rss observation failed")
+    missing.__cause__ = FileNotFoundError("ps")
+
+    assert _record_supervisor_exception("failed", probe) == ("observation_timeout", "TimeoutExpired")
+    assert _record_supervisor_exception("failed", wrapped) == ("observation_timeout", "TimeoutExpired")
+    assert _record_supervisor_exception("failed", nested) == ("observation_timeout", "TimeoutExpired")
+    assert _record_supervisor_exception("failed", missing) == ("failed", "StageError")
+    assert _record_supervisor_exception("failed", StageError("worker completion mismatch")) == (
+        "failed",
+        "StageError",
+    )
+    assert _record_supervisor_exception("timed_out", StageError("worker completion mismatch")) == (
+        "timed_out",
+        "StageError",
+    )
+    assert _record_supervisor_exception("memory_budget", OSError("disk")) == ("memory_budget", "OSError")
+    assert _record_supervisor_exception("failed", StageCancelled("stage supervisor received signal 15")) == (
+        "cancelled",
+        "StageCancelled",
+    )
+    cancelled = _record_supervisor_exception("timed_out", KeyboardInterrupt())
+    assert cancelled == ("cancelled", "KeyboardInterrupt")
+    assert _record_supervisor_exception("failed", probe)[0] not in {"complete", "failed", "timed_out"}
+    # The classified timeout is still incomplete evidence and cannot be reused.
+    from analysis.stage_process import _require_worker_observations
+
+    reason, failure_type = _record_supervisor_exception("failed", wrapped)
+    with pytest.raises(StageError, match="incomplete or invalid worker observations"):
+        _require_worker_observations(
+            {
+                "status": reason,
+                "failure_type": failure_type,
+                "pid": 1,
+                "process_start": "observed-start",
+                "rss_samples": 1,
+                "max_rss_mb": 1024,
+                "last_sampled_rss_kb": 10,
+                "peak_sampled_rss_kb": 10,
+            }
+        )

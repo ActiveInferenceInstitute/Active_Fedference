@@ -130,14 +130,17 @@ signals currently require POSIX (the exercised environments are Darwin/Linux).
 These cooperative local-workspace controls do not qualify the unfinished native
 custody or hostile-filesystem race guarantees.
 
-The supervisor gives each `ps` query two seconds. A failed worker identity
+The supervisor gives each `ps` query two seconds. A timed-out probe is recorded
+as `observation_timeout` with failure type `TimeoutExpired`. That is not a
+scientific worker failure: the worker deadline, a measured memory breach, and
+cancellation keep their own terminal states. Any other failed worker identity
 (`lstart`) or memory (`rss`) observation leaves a failed attempt. Inspect
 `observation_failure` in its `result.json` for the field, exception type,
 timeout, monotonic deadline, elapsed seconds and child return code observed
 before cleanup. A null child code means the child was still running at that
 poll. The outer `returncode` records the reaped child. A successful exit alone
-cannot override a failed observation. Worker deadline expiry, measured excess
-RSS and cancellation retain their own terminal states.
+cannot override a failed or timed-out observation, and neither state is a
+reusable completion.
 
 Completion and reuse require a worker start identity, a positive `rss_samples`
 count and consistent `last_sampled_rss_kb` and `peak_sampled_rss_kb` within the

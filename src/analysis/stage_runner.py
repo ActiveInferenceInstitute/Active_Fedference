@@ -25,6 +25,40 @@ from analysis.stage_process import (
 from analysis.stage_workspace import admit_workspace
 
 
+def _supervisor_exception_reason(exc: BaseException) -> str | None:
+    """Classify supervisor exceptions that are not scientific worker results.
+
+    A ``ps`` probe ``TimeoutExpired``, including one later wrapped in
+    ``StageError``, is an observation timeout. Cancellation stays separate.
+    Any other exception returns ``None`` so the caller keeps the worker reason
+    it already selected. This classification never admits incomplete evidence.
+    """
+    if isinstance(exc, (StageCancelled, KeyboardInterrupt)):
+        return "cancelled"
+    current: BaseException | None = exc
+    seen: set[int] = set()
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        if isinstance(current, subprocess.TimeoutExpired):
+            return "observation_timeout"
+        current = current.__cause__
+    return None
+
+
+def _record_supervisor_exception(reason: str, exc: BaseException) -> tuple[str, str]:
+    """Return the terminal reason and failure type recorded for *exc*.
+
+    Observation-probe timeouts are not scientific worker failures. The attempt
+    remains incomplete and must not be promoted to a reusable completion.
+    """
+    observed = _supervisor_exception_reason(exc)
+    if observed is None:
+        return reason, type(exc).__name__
+    if observed == "observation_timeout":
+        return observed, "TimeoutExpired"
+    return observed, type(exc).__name__
+
+
 def run_stage(
     workspace: Path,
     stage: str,
@@ -157,9 +191,8 @@ def run_stage(
                 attempt = completed
                 reason = "complete"
         except BaseException as exc:
-            if isinstance(exc, (StageCancelled, KeyboardInterrupt)):
-                reason = "cancelled"
-            info["failure_type"] = type(exc).__name__
+            reason, failure_type = _record_supervisor_exception(reason, exc)
+            info["failure_type"] = failure_type
             if process is not None:
                 try:
                     _stop_owned(process)
